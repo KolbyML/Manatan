@@ -1,3 +1,52 @@
+## Release v6.3.38
+
+- Fix Android manga OCR and improve failure messages (71d872f04)
+- Adjust icons (b8d33edcb)
+- Add AnkiDroid card creation timing diagnostics (f66fe6d81)
+- Fix generated covers for local videos (7f8ba0aa7)
+- Fix novel reader drawer dismissal flicker (98a05cda8)
+- Improve remote Local Source browsing and downloads (4dedaaeac)
+- Fix backup reliability and make immersion stats optional (2b304aee0)
+- Skip empty folders in remote Local Source catalogs (93af4ae2e)
+- Fix Windows checkpoint release metadata (32adbfbf2)
+- Fix Windows release verifier imports (b74fe8d2c)
+- Refine dictionary popup spacing and word status compatibility (28a9cce17)
+- Add iOS Screen Lookup with local OCR (2a451bd2a)
+- Clarify Android Screen Lookup OCR setup (e78ed36fa)
+- Fix Manatan launch on Intel Macs (2e55eccb1)
+- Make Manatan AnkiConnect support opt-in (55ffa8bcc)
+- Restore Flashcards popup dictionary and add a setting (5eea19438)
+- Use one switch for Local Source sharing (9f52fe8a2)
+- Format OCR language tests (6e8281aef)
+- Fix Windows release packaging preflight (93bf7a743)
+- Add on-device OCR for more Android languages (ccf3c1574)
+- Fix release input recovery (884cefb31)
+- Fix browser extension dictionary search build (68aa73394)
+- Hide Manatan navigation inside mobile YouTube (8a5a1629b)
+### Downloads
+
+| System | Architecture | Download |
+|:---:|:---:|:---|
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg" width="50" alt="macOS"/> | aarch64 | [Manatan-v6.3.38-Mac-Silicon.dmg](https://github.com/KolbyML/Manatan/releases/download/v6.3.38/Manatan-v6.3.38-Mac-Silicon.dmg) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg" width="50" alt="macOS"/> | x86_64 | [Manatan-v6.3.38-Mac-Intel.dmg](https://github.com/KolbyML/Manatan/releases/download/v6.3.38/Manatan-v6.3.38-Mac-Intel.dmg) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows8/windows8-original.svg" width="50" alt="Windows"/> | x86_64 | [ManatanSetup-v6.3.38-Windows-x64.exe](https://github.com/KolbyML/Manatan/releases/download/v6.3.38/ManatanSetup-v6.3.38-Windows-x64.exe) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" width="50" alt="Linux"/> | x86_64 | [manatan_6.3.38_amd64.deb](https://github.com/KolbyML/Manatan/releases/download/v6.3.38/manatan_6.3.38_amd64.deb) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" width="50" alt="Linux"/> | aarch64 | [manatan_6.3.38_arm64.deb](https://github.com/KolbyML/Manatan/releases/download/v6.3.38/manatan_6.3.38_arm64.deb) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg" width="50" alt="Android"/> | ARM64 | [Manatan-Android-ARM64-v6.3.38.apk](https://github.com/KolbyML/Manatan/releases/download/v6.3.38/Manatan-Android-ARM64-v6.3.38.apk) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg" width="50" alt="Android"/> | ARM32 | [Manatan-Android-ARM32-v6.3.38.apk](https://github.com/KolbyML/Manatan/releases/download/v6.3.38/Manatan-Android-ARM32-v6.3.38.apk) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg" width="50" alt="iOS"/> | arm64 | [Manatan-v6.3.38-iOS.ipa](https://github.com/KolbyML/Manatan/releases/download/v6.3.38/Manatan-v6.3.38-iOS.ipa) |
+| Chrome | all | [Manatan-v6.3.38-Chrome.zip](https://github.com/KolbyML/Manatan/releases/download/v6.3.38/Manatan-v6.3.38-Chrome.zip) |
+|Firefox|Desktop|[Install from Mozilla Add-ons](https://addons.mozilla.org/firefox/addon/manatan/)|
+
+- The manatan-app and manatan-launcher archives are updater payloads, not the normal manual install path.
+- The legacy Manatan archives are one-time migration assets for older clients.
+- Android requires Android 8.0 or newer. Choose ARM64 for a 64-bit Android system, or ARM32 for a 32-bit Android system.
+- ARM32 support is experimental.
+- Chrome extension updates are subject to Google review; a release ZIP does not mean the store update is live.
+- Firefox store updates require Mozilla validation/review. The Firefox ZIP is an unsigned submission package, not an installable signed XPI; use the AMO listing.
+- Checksums: [Checksums.sha256](https://github.com/KolbyML/Manatan/releases/download/v6.3.38/Checksums.sha256)
+
+
 ## Release v6.3.37
 
 - Show compact word status controls in dictionary popups (b8731131f)
