@@ -1,3 +1,60 @@
+## Release v6.3.39
+
+- Keep installed sources current after catalog refresh (554cfa002)
+- Add navigation and ad blocking to source WebViews (d752e43e5)
+- Open the mining editor from card format buttons (f3e6ebd96)
+- Hide learning status controls on dictionary redirects (2e264781a)
+- Share manga downloads and saved OCR between devices (190b92f2c)
+- Remember the Manatan window size and mode on Windows (26d46b569)
+- Simplify flashcard mining and media editing (1406a2cfc)
+- Fix vertical manga OCR text with Auto Sans (4f96c7241)
+- Keep video paused while hovering the dictionary (63b8c3ee1)
+- Recover browser sync when site access is restricted (d62d3f282)
+- Choose translation languages for learning profiles (58fc8b404)
+- Record subtitle toggle timings in playback diagnostics (e62337eda)
+- Let readers edit comments and add emoji (1d2bd0e78)
+- Use the shared popup layout on the Dictionary page (4601a4c2f)
+- Keep dictionary pronunciation glyphs inline (099a34ecb)
+- Speed up Android manga card saves and improve diagnostics (5b62face5)
+- Let Flashcards start the study day at a custom hour (fd39ad245)
+- Fix flashcard-based learning status eligibility and promotion (e62902953)
+- Restore Windows novel reading time (bd2d8e56c)
+- Fix Windows workspace Clippy failures (6c5169f86)
+- Adjust icons (e726a3a10)
+- Fix dictionary lookup in web EPUB readers and local files (f96d519de)
+- Repair older Manatan installs from the Mac installer (417e41556)
+- Clarify dictionary popup word status controls (c86b61786)
+- Remove the gray strip below mobile YouTube (62310de97)
+- Dismiss novel import notifications automatically (f7bda2344)
+- Edit local manga and novel metadata (6d99c747d)
+- Recognize installed recommended dictionaries (6f78425c3)
+- Restore browser connections to older AnkiConnect releases (f7abcc9c9)
+- Convert committed romaji as users type in dictionary search (bbfb0d36b)
+- Use fixed-size pixel slices for local video covers (8928b4bed)
+### Downloads
+
+| System | Architecture | Download |
+|:---:|:---:|:---|
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg" width="50" alt="macOS"/> | aarch64 | [Manatan-v6.3.39-Mac-Silicon.dmg](https://github.com/KolbyML/Manatan/releases/download/v6.3.39/Manatan-v6.3.39-Mac-Silicon.dmg) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg" width="50" alt="macOS"/> | x86_64 | [Manatan-v6.3.39-Mac-Intel.dmg](https://github.com/KolbyML/Manatan/releases/download/v6.3.39/Manatan-v6.3.39-Mac-Intel.dmg) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows8/windows8-original.svg" width="50" alt="Windows"/> | x86_64 | [ManatanSetup-v6.3.39-Windows-x64.exe](https://github.com/KolbyML/Manatan/releases/download/v6.3.39/ManatanSetup-v6.3.39-Windows-x64.exe) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" width="50" alt="Linux"/> | x86_64 | [manatan_6.3.39_amd64.deb](https://github.com/KolbyML/Manatan/releases/download/v6.3.39/manatan_6.3.39_amd64.deb) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" width="50" alt="Linux"/> | aarch64 | [manatan_6.3.39_arm64.deb](https://github.com/KolbyML/Manatan/releases/download/v6.3.39/manatan_6.3.39_arm64.deb) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg" width="50" alt="Android"/> | ARM64 | [Manatan-Android-ARM64-v6.3.39.apk](https://github.com/KolbyML/Manatan/releases/download/v6.3.39/Manatan-Android-ARM64-v6.3.39.apk) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg" width="50" alt="Android"/> | ARM32 | [Manatan-Android-ARM32-v6.3.39.apk](https://github.com/KolbyML/Manatan/releases/download/v6.3.39/Manatan-Android-ARM32-v6.3.39.apk) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg" width="50" alt="iOS"/> | arm64 | [Manatan-v6.3.39-iOS.ipa](https://github.com/KolbyML/Manatan/releases/download/v6.3.39/Manatan-v6.3.39-iOS.ipa) |
+| Chrome | all | [Manatan-v6.3.39-Chrome.zip](https://github.com/KolbyML/Manatan/releases/download/v6.3.39/Manatan-v6.3.39-Chrome.zip) |
+|Firefox|Desktop|[Install from Mozilla Add-ons](https://addons.mozilla.org/firefox/addon/manatan/)|
+
+- The manatan-app and manatan-launcher archives are updater payloads, not the normal manual install path.
+- The legacy Manatan archives are one-time migration assets for older clients.
+- Android requires Android 8.0 or newer. Choose ARM64 for a 64-bit Android system, or ARM32 for a 32-bit Android system.
+- ARM32 support is experimental.
+- Chrome extension updates are subject to Google review; a release ZIP does not mean the store update is live.
+- Firefox store updates require Mozilla validation/review. The Firefox ZIP is an unsigned submission package, not an installable signed XPI; use the AMO listing.
+- Checksums: [Checksums.sha256](https://github.com/KolbyML/Manatan/releases/download/v6.3.39/Checksums.sha256)
+
+
 ## Release v6.3.38
 
 - Fix Android manga OCR and improve failure messages (71d872f04)
