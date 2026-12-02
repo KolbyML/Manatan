@@ -42,8 +42,7 @@ jobs:
 
       - name: Install Flatpak tooling
         run: |
-          sudo apt-get update
-          sudo apt-get install -y appstream desktop-file-utils flatpak flatpak-builder gnupg ostree zstd
+          bash packaging/flatpak/install-ci-packages.sh appstream desktop-file-utils flatpak flatpak-builder gnupg ostree zstd
           flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
 
       - name: Cache immutable sources
@@ -133,9 +132,7 @@ jobs:
         uses: actions/checkout@v5
 
       - name: Install repository tooling
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y flatpak gnupg ostree zstd
+        run: bash packaging/flatpak/install-ci-packages.sh flatpak gnupg ostree zstd
 
       - name: Download architecture repositories
         uses: actions/download-artifact@v8

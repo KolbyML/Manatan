@@ -23,9 +23,16 @@ RUN set -eux; \
       echo "Unsupported architecture: $TARGETARCH" >&2; exit 1; \
     fi
 
+FROM --platform=$BUILDPLATFORM alpine:3.23 AS archive-ca
+
 FROM ubuntu:24.04
 
-RUN apt-get update && apt-get install -y --no-install-recommends \
+# Use HTTPS even during bootstrap, before Ubuntu's CA package is installed.
+RUN --mount=from=archive-ca,source=/etc/ssl/certs/ca-certificates.crt,target=/run/archive-ca.crt \
+    sed -i 's|^URIs: http://|URIs: https://|' /etc/apt/sources.list.d/ubuntu.sources \
+ && printf 'Acquire::https::CAInfo "/run/archive-ca.crt";\nAcquire::Retries "3";\n' > /etc/apt/apt.conf.d/99manatan-bootstrap \
+ && apt-get update --error-on=any \
+ && apt-get install -y --no-install-recommends \
     ca-certificates \
     tini \
     lsof \
@@ -52,7 +59,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libdrm2 \
     libgbm1 \
     fuse \
- && rm -rf /var/lib/apt/lists/*
+ && rm -rf /var/lib/apt/lists/* /etc/apt/apt.conf.d/99manatan-bootstrap
 
 # Create the user + home
 RUN userdel -r ubuntu || true && \
