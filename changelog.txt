@@ -1,3 +1,55 @@
+## Release v6.4.3
+
+### Flashcards & Mining
+- Faster creation of animated flashcards from HLS video playback.
+- Video mining drafts are now preserved, and animated capture has been restored.
+- Flashcard reviews now restore the previous card immediately when using Undo.
+- The More tab shows the number of due flashcards.
+- Video vocabulary stats are now prepared in the background during playback.
+
+### Video & Subtitles
+- Added diagnostic native thread stack capture for Linux playback freezes.
+
+### Reading & Dictionaries
+- Fixed an issue causing a blank dictionary popup style editor on Windows.
+- EPUB files containing UTF-8 byte-order marks can now be imported.
+- Compacted the in-app browser toolbar for a cleaner reading view.
+- Improved diagnostic logging for AnkiDroid dictionary images.
+
+### Navigation & Platforms
+- Android Local OCR remains available when switching across learning languages.
+- Duo navigation state is now preserved, with counts displayed in the More tab.
+
+### Manatan Browser Extension
+- More stable Netflix playback during subtitle lookups.
+- Added advanced diagnostic logging for Netflix playback.
+
+### Downloads
+
+| System | Architecture | Download |
+|:---:|:---:|:---|
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg" width="50" alt="macOS"/> | aarch64 | [Manatan-v6.4.3-Mac-Silicon.dmg](https://github.com/KolbyML/Manatan/releases/download/v6.4.3/Manatan-v6.4.3-Mac-Silicon.dmg) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg" width="50" alt="macOS"/> | x86_64 | [Manatan-v6.4.3-Mac-Intel.dmg](https://github.com/KolbyML/Manatan/releases/download/v6.4.3/Manatan-v6.4.3-Mac-Intel.dmg) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows8/windows8-original.svg" width="50" alt="Windows"/> | x86_64 | [ManatanSetup-v6.4.3-Windows-x64.exe](https://github.com/KolbyML/Manatan/releases/download/v6.4.3/ManatanSetup-v6.4.3-Windows-x64.exe) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" width="50" alt="Linux"/> | x86_64 | [manatan_6.4.3_amd64.deb](https://github.com/KolbyML/Manatan/releases/download/v6.4.3/manatan_6.4.3_amd64.deb) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" width="50" alt="Linux"/> | aarch64 | [manatan_6.4.3_arm64.deb](https://github.com/KolbyML/Manatan/releases/download/v6.4.3/manatan_6.4.3_arm64.deb) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg" width="50" alt="Android"/> | ARM64 | [Manatan-Android-ARM64-v6.4.3.apk](https://github.com/KolbyML/Manatan/releases/download/v6.4.3/Manatan-Android-ARM64-v6.4.3.apk) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg" width="50" alt="Android"/> | ARM32 | [Manatan-Android-ARM32-v6.4.3.apk](https://github.com/KolbyML/Manatan/releases/download/v6.4.3/Manatan-Android-ARM32-v6.4.3.apk) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg" width="50" alt="iOS"/> | arm64 | [Manatan-v6.4.3-iOS.ipa](https://github.com/KolbyML/Manatan/releases/download/v6.4.3/Manatan-v6.4.3-iOS.ipa) |
+| Chrome | all | [Manatan-v6.4.3-Chrome.zip](https://github.com/KolbyML/Manatan/releases/download/v6.4.3/Manatan-v6.4.3-Chrome.zip) |
+|Firefox|Desktop|[Install from Mozilla Add-ons](https://addons.mozilla.org/firefox/addon/manatan/)|
+
+- The manatan-app and manatan-launcher archives are updater payloads, not the normal manual install path.
+- The legacy Manatan archives are one-time migration assets for older clients.
+- Android requires Android 8.0 or newer. Choose ARM64 for a 64-bit Android system, or ARM32 for a 32-bit Android system.
+- ARM32 support is experimental.
+- Chrome extension updates are subject to Google review; a release ZIP does not mean the store update is live.
+- Firefox store updates require Mozilla validation/review. The Firefox ZIP is an unsigned submission package, not an installable signed XPI; use the AMO listing.
+- Checksums: [Checksums.sha256](https://github.com/KolbyML/Manatan/releases/download/v6.4.3/Checksums.sha256)
+
+<!-- manatan-approved-discord-v1 2a2a4d616e6174616e2076362e342e332a2a0a0a2a2a466c61736863617264732026204d696e696e672a2a0a2d20466173746572206372656174696f6e206f6620616e696d6174656420666c61736863617264732066726f6d20484c5320766964656f20706c61796261636b2e0a2d20566964656f206d696e696e672064726166747320617265206e6f77207072657365727665642c20616e6420616e696d61746564206361707475726520686173206265656e20726573746f7265642e0a2d20466c617368636172642072657669657773206e6f7720726573746f7265207468652070726576696f7573206361726420696d6d6564696174656c79207768656e207573696e6720556e646f2e0a2d20546865204d6f7265207461622073686f777320746865206e756d626572206f662064756520666c61736863617264732e0a2d20566964656f20766f636162756c61727920737461747320617265206e6f7720707265706172656420696e20746865206261636b67726f756e6420647572696e6720706c61796261636b2e0a0a2a2a566964656f2026205375627469746c65732a2a0a2d20416464656420646961676e6f73746963206e61746976652074687265616420737461636b206361707475726520666f72204c696e757820706c61796261636b20667265657a65732e0a0a2a2a52656164696e6720262044696374696f6e61726965732a2a0a2d20466978656420616e2069737375652063617573696e67206120626c616e6b2064696374696f6e61727920706f707570207374796c6520656469746f72206f6e2057696e646f77732e0a2d20455055422066696c657320636f6e7461696e696e67205554462d3820627974652d6f72646572206d61726b732063616e206e6f7720626520696d706f727465642e0a2d20436f6d7061637465642074686520696e2d6170702062726f7773657220746f6f6c62617220666f72206120636c65616e65722072656164696e6720766965772e0a2d20496d70726f76656420646961676e6f73746963206c6f6767696e6720666f7220416e6b6944726f69642064696374696f6e61727920696d616765732e0a0a2a2a4e617669676174696f6e202620506c6174666f726d732a2a0a2d20416e64726f6964204c6f63616c204f43522072656d61696e7320617661696c61626c65207768656e20737769746368696e67206163726f7373206c6561726e696e67206c616e6775616765732e0a2d2044756f206e617669676174696f6e207374617465206973206e6f77207072657365727665642c207769746820636f756e747320646973706c6179656420696e20746865204d6f7265207461622e0a0a2a2a4d616e6174616e2042726f7773657220457874656e73696f6e2a2a0a2d204d6f726520737461626c65204e6574666c697820706c61796261636b20647572696e67207375627469746c65206c6f6f6b7570732e0a2d20416464656420616476616e63656420646961676e6f73746963206c6f6767696e6720666f72204e6574666c697820706c61796261636b2e0a0a2a2a446f776e6c6f61643a2a2a2068747470733a2f2f6769746875622e636f6d2f4b6f6c62794d4c2f4d616e6174616e2f72656c65617365732f7461672f76362e342e330a -->
+
+
 ## Release v6.4.2
 
 - Pin extension server build dependency (d3d686045)
