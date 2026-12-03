@@ -1,3 +1,41 @@
+## Release v6.4.2
+
+- Pin extension server build dependency (d3d686045)
+- Preserve normalized multilingual SRS card identity (329e48a0d)
+- Standardize Rust release optimization (acb36f301)
+- Publish and deploy hosted SRS through the private registry (4b302c692)
+- Restore episode loading and expand release checks (00c333f3b)
+- Share Windows release build intermediates (bc2f9eb07)
+- Fix release checks (1496be1f8)
+- Preserve manga OCR columns and compact numbers (45af97317)
+- Improve Windows playback diagnostics (604f2a211)
+- Import dictionaries from URLs in app and extension (bb35c6143)
+- Use bundled FFprobe for video startup (5dcb27676)
+- Restore cached chapters and validate mobile releases (e52642a10)
+### Downloads
+
+| System | Architecture | Download |
+|:---:|:---:|:---|
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg" width="50" alt="macOS"/> | aarch64 | [Manatan-v6.4.2-Mac-Silicon.dmg](https://github.com/KolbyML/Manatan/releases/download/v6.4.2/Manatan-v6.4.2-Mac-Silicon.dmg) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg" width="50" alt="macOS"/> | x86_64 | [Manatan-v6.4.2-Mac-Intel.dmg](https://github.com/KolbyML/Manatan/releases/download/v6.4.2/Manatan-v6.4.2-Mac-Intel.dmg) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows8/windows8-original.svg" width="50" alt="Windows"/> | x86_64 | [ManatanSetup-v6.4.2-Windows-x64.exe](https://github.com/KolbyML/Manatan/releases/download/v6.4.2/ManatanSetup-v6.4.2-Windows-x64.exe) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" width="50" alt="Linux"/> | x86_64 | [manatan_6.4.2_amd64.deb](https://github.com/KolbyML/Manatan/releases/download/v6.4.2/manatan_6.4.2_amd64.deb) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" width="50" alt="Linux"/> | aarch64 | [manatan_6.4.2_arm64.deb](https://github.com/KolbyML/Manatan/releases/download/v6.4.2/manatan_6.4.2_arm64.deb) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg" width="50" alt="Android"/> | ARM64 | [Manatan-Android-ARM64-v6.4.2.apk](https://github.com/KolbyML/Manatan/releases/download/v6.4.2/Manatan-Android-ARM64-v6.4.2.apk) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg" width="50" alt="Android"/> | ARM32 | [Manatan-Android-ARM32-v6.4.2.apk](https://github.com/KolbyML/Manatan/releases/download/v6.4.2/Manatan-Android-ARM32-v6.4.2.apk) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg" width="50" alt="iOS"/> | arm64 | [Manatan-v6.4.2-iOS.ipa](https://github.com/KolbyML/Manatan/releases/download/v6.4.2/Manatan-v6.4.2-iOS.ipa) |
+| Chrome | all | [Manatan-v6.4.2-Chrome.zip](https://github.com/KolbyML/Manatan/releases/download/v6.4.2/Manatan-v6.4.2-Chrome.zip) |
+|Firefox|Desktop|[Install from Mozilla Add-ons](https://addons.mozilla.org/firefox/addon/manatan/)|
+
+- The manatan-app and manatan-launcher archives are updater payloads, not the normal manual install path.
+- The legacy Manatan archives are one-time migration assets for older clients.
+- Android requires Android 8.0 or newer. Choose ARM64 for a 64-bit Android system, or ARM32 for a 32-bit Android system.
+- ARM32 support is experimental.
+- Chrome extension updates are subject to Google review; a release ZIP does not mean the store update is live.
+- Firefox store updates require Mozilla validation/review. The Firefox ZIP is an unsigned submission package, not an installable signed XPI; use the AMO listing.
+- Checksums: [Checksums.sha256](https://github.com/KolbyML/Manatan/releases/download/v6.4.2/Checksums.sha256)
+
+
 ## Release v6.4.1
 
 - Fix browser extension release checks (1640b4b21)
