@@ -178,8 +178,8 @@ jobs:
           python3 packaging/flatpak/render_repository_files.py \
             --base-url="${PAGES_BASE_URL}" \
             --public-key=packaging/flatpak/manatan-flatpak.gpg \
+            --repo=site/repo \
             --output-dir=site
-          install -m 0644 packaging/flatpak/site-index.html site/index.html
           install -m 0644 "packaging/flatpak/${APP_ID}.png" "site/${APP_ID}.png"
           cp -a docs/assets/screenshots site/screenshots
 
