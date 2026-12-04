@@ -11,7 +11,7 @@ on:
         type: string
 
 concurrency:
-  group: flatpak-repository
+  group: ${{ github.event_name == 'release' && format('flatpak-release-dispatch-{0}', github.run_id) || 'flatpak-repository' }}
   cancel-in-progress: false
 
 permissions:
@@ -20,11 +20,30 @@ permissions:
 env:
   APP_ID: io.github.kolbyml.Manatan
   PAGES_BASE_URL: https://kolbyml.github.io/Manatan
-  RELEASE_TAG: ${{ github.event.release.tag_name || inputs.tag }}
+  RELEASE_TAG: ${{ inputs.tag }}
 
 jobs:
+  dispatch:
+    name: Queue Flatpak publish from the default branch
+    if: github.event_name == 'release'
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: write
+    steps:
+      # Tag-triggered Pages deployments can reuse a deployment and serve stale
+      # files even when the deploy step succeeds (actions/deploy-pages#383).
+      - name: Dispatch the published release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          PUBLISHED_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          gh workflow run flatpak-repository.yml --repo "$GITHUB_REPOSITORY" \
+            --ref "$DEFAULT_BRANCH" -f "tag=$PUBLISHED_TAG"
+
   build:
     name: Build ${{ matrix.arch }}
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 180
     strategy:
@@ -194,3 +213,43 @@ jobs:
       - name: Deploy GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Verify the live Flatpak repository
+        run: |
+          set -euo pipefail
+          paths=(
+            index.html
+            repo/summary
+            repo/summary.sig
+            "repo/refs/heads/app/${APP_ID}/x86_64/master"
+            "repo/refs/heads/app/${APP_ID}/aarch64/master"
+          )
+          for path in "${paths[@]}"; do
+            test -s "site/$path"
+          done
+          downloaded="${RUNNER_TEMP}/flatpak-pages-file"
+          # Allow the existing Pages cache entries to expire after deployment.
+          deadline=$((SECONDS + 720))
+          while true; do
+            pending=()
+            for path in "${paths[@]}"; do
+              public_path="$path"
+              if [[ "$path" == index.html ]]; then
+                public_path=""
+              fi
+              if ! curl --fail --silent --show-error --location --compressed --max-time 10 \
+                "${PAGES_BASE_URL%/}/$public_path" --output "$downloaded" ||
+                ! cmp -s "site/$path" "$downloaded"; then
+                pending+=("$path")
+              fi
+            done
+            if [[ -z "${pending[0]:-}" ]]; then
+              printf '%s\n' 'The live install page and signed repository match the deployed build.'
+              break
+            fi
+            if (( SECONDS >= deadline )); then
+              printf 'Live Flatpak file differs or is unavailable: %s\n' "${pending[@]}" >&2
+              exit 1
+            fi
+            sleep 15
+          done
