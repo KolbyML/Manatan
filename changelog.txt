@@ -1,3 +1,46 @@
+## Release v6.4.5
+
+### Reader & Lookup Improvements
+- Readers can now hide the novel page count.
+- Fixed Search Web functionality in the Android novel reader.
+- Kept Android Screen Lookup positioned beside highlighted text.
+- Restored MDX glyph images and variant layouts.
+
+### Study & Search
+- Kept mined example sentences out of SRS vocabulary.
+- Fixed a crash when using Global Search on Android.
+
+### Playback & Diagnostics
+- Subtitle contribution eligibility is now checked without blocking playback.
+- Added opt-in video resume tracing on Android.
+- Linux playback freeze reports now capture libmpv waits.
+
+### Downloads
+
+| System | Architecture | Download |
+|:---:|:---:|:---|
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg" width="50" alt="macOS"/> | aarch64 | [Manatan-v6.4.5-Mac-Silicon.dmg](https://github.com/KolbyML/Manatan/releases/download/v6.4.5/Manatan-v6.4.5-Mac-Silicon.dmg) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg" width="50" alt="macOS"/> | x86_64 | [Manatan-v6.4.5-Mac-Intel.dmg](https://github.com/KolbyML/Manatan/releases/download/v6.4.5/Manatan-v6.4.5-Mac-Intel.dmg) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows8/windows8-original.svg" width="50" alt="Windows"/> | x86_64 | [ManatanSetup-v6.4.5-Windows-x64.exe](https://github.com/KolbyML/Manatan/releases/download/v6.4.5/ManatanSetup-v6.4.5-Windows-x64.exe) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" width="50" alt="Linux"/> | x86_64 | [manatan_6.4.5_amd64.deb](https://github.com/KolbyML/Manatan/releases/download/v6.4.5/manatan_6.4.5_amd64.deb) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" width="50" alt="Linux"/> | aarch64 | [manatan_6.4.5_arm64.deb](https://github.com/KolbyML/Manatan/releases/download/v6.4.5/manatan_6.4.5_arm64.deb) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg" width="50" alt="Android"/> | ARM64 | [Manatan-Android-ARM64-v6.4.5.apk](https://github.com/KolbyML/Manatan/releases/download/v6.4.5/Manatan-Android-ARM64-v6.4.5.apk) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg" width="50" alt="Android"/> | ARM32 | [Manatan-Android-ARM32-v6.4.5.apk](https://github.com/KolbyML/Manatan/releases/download/v6.4.5/Manatan-Android-ARM32-v6.4.5.apk) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg" width="50" alt="iOS"/> | arm64 | [Manatan-v6.4.5-iOS.ipa](https://github.com/KolbyML/Manatan/releases/download/v6.4.5/Manatan-v6.4.5-iOS.ipa) |
+| Chrome | all | [Manatan-v6.4.5-Chrome.zip](https://github.com/KolbyML/Manatan/releases/download/v6.4.5/Manatan-v6.4.5-Chrome.zip) |
+|Firefox|Desktop|[Install from Mozilla Add-ons](https://addons.mozilla.org/firefox/addon/manatan/)|
+
+- The manatan-app and manatan-launcher archives are updater payloads, not the normal manual install path.
+- The legacy Manatan archives are one-time migration assets for older clients.
+- Android requires Android 8.0 or newer. Choose ARM64 for a 64-bit Android system, or ARM32 for a 32-bit Android system.
+- ARM32 support is experimental.
+- Chrome extension updates are subject to Google review; a release ZIP does not mean the store update is live.
+- Firefox store updates require Mozilla validation/review. The Firefox ZIP is an unsigned submission package, not an installable signed XPI; use the AMO listing.
+- Checksums: [Checksums.sha256](https://github.com/KolbyML/Manatan/releases/download/v6.4.5/Checksums.sha256)
+
+<!-- manatan-approved-discord-v1 2a2a4d616e6174616e2076362e342e352a2a0a0a2a2a5265616465722026204c6f6f6b757020496d70726f76656d656e74732a2a0a2d20526561646572732063616e206e6f77206869646520746865206e6f76656c207061676520636f756e742e0a2d20466978656420536561726368205765622066756e6374696f6e616c69747920696e2074686520416e64726f6964206e6f76656c207265616465722e0a2d204b65707420416e64726f69642053637265656e204c6f6f6b757020706f736974696f6e65642062657369646520686967686c69676874656420746578742e0a2d20526573746f726564204d445820676c79706820696d6167657320616e642076617269616e74206c61796f7574732e0a0a2a2a53747564792026205365617263682a2a0a2d204b657074206d696e6564206578616d706c652073656e74656e636573206f7574206f662053525320766f636162756c6172792e0a2d2046697865642061206372617368207768656e207573696e6720476c6f62616c20536561726368206f6e20416e64726f69642e0a0a2a2a506c61796261636b202620446961676e6f73746963732a2a0a2d205375627469746c6520636f6e747269627574696f6e20656c69676962696c697479206973206e6f7720636865636b656420776974686f757420626c6f636b696e6720706c61796261636b2e0a2d204164646564206f70742d696e20766964656f20726573756d652074726163696e67206f6e20416e64726f69642e0a2d204c696e757820706c61796261636b20667265657a65207265706f727473206e6f772063617074757265206c69626d70762077616974732e0a0a2a2a446f776e6c6f61643a2a2a2068747470733a2f2f6769746875622e636f6d2f4b6f6c62794d4c2f4d616e6174616e2f72656c65617365732f7461672f76362e342e350a -->
+
+
 ## Release v6.4.4
 
 ### Flashcards & Immersion
