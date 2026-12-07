@@ -1,3 +1,42 @@
+## Release v6.4.8
+
+### Flashcards
+
+* See installed versions for publisher-linked note types and manage their updates from one screen.
+* Create named copies of unmodified Manatan note types that receive publisher updates independently.
+* Link an existing note type to Manatan updates when it matches a recognized publisher version.
+
+### Dictionaries
+
+* Load compact `.mnaudio` packs for local word audio. Existing `.db` files still work.
+* Diagnostic traces now help identify slow dictionary lookups in the novel reader.
+
+### Downloads
+
+| System | Architecture | Download |
+|:---:|:---:|:---|
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg" width="50" alt="macOS"/> | aarch64 | [Manatan-v6.4.8-Mac-Silicon.dmg](https://github.com/KolbyML/Manatan/releases/download/v6.4.8/Manatan-v6.4.8-Mac-Silicon.dmg) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg" width="50" alt="macOS"/> | x86_64 | [Manatan-v6.4.8-Mac-Intel.dmg](https://github.com/KolbyML/Manatan/releases/download/v6.4.8/Manatan-v6.4.8-Mac-Intel.dmg) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows8/windows8-original.svg" width="50" alt="Windows"/> | x86_64 | [ManatanSetup-v6.4.8-Windows-x64.exe](https://github.com/KolbyML/Manatan/releases/download/v6.4.8/ManatanSetup-v6.4.8-Windows-x64.exe) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" width="50" alt="Linux"/> | x86_64 | [manatan_6.4.8_amd64.deb](https://github.com/KolbyML/Manatan/releases/download/v6.4.8/manatan_6.4.8_amd64.deb) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" width="50" alt="Linux"/> | aarch64 | [manatan_6.4.8_arm64.deb](https://github.com/KolbyML/Manatan/releases/download/v6.4.8/manatan_6.4.8_arm64.deb) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg" width="50" alt="Android"/> | ARM64 | [Manatan-Android-ARM64-v6.4.8.apk](https://github.com/KolbyML/Manatan/releases/download/v6.4.8/Manatan-Android-ARM64-v6.4.8.apk) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg" width="50" alt="Android"/> | ARM32 | [Manatan-Android-ARM32-v6.4.8.apk](https://github.com/KolbyML/Manatan/releases/download/v6.4.8/Manatan-Android-ARM32-v6.4.8.apk) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg" width="50" alt="iOS"/> | arm64 | [Manatan-v6.4.8-iOS.ipa](https://github.com/KolbyML/Manatan/releases/download/v6.4.8/Manatan-v6.4.8-iOS.ipa) |
+| Chrome | all | [Manatan-v6.4.8-Chrome.zip](https://github.com/KolbyML/Manatan/releases/download/v6.4.8/Manatan-v6.4.8-Chrome.zip) |
+|Firefox|Desktop|[Install from Mozilla Add-ons](https://addons.mozilla.org/firefox/addon/manatan/)|
+
+- The manatan-app and manatan-launcher archives are updater payloads, not the normal manual install path.
+- The legacy Manatan archives are one-time migration assets for older clients.
+- Android requires Android 8.0 or newer. Choose ARM64 for a 64-bit Android system, or ARM32 for a 32-bit Android system.
+- ARM32 support is experimental.
+- Chrome extension updates are subject to Google review; a release ZIP does not mean the store update is live.
+- Firefox store updates require Mozilla validation/review. The Firefox ZIP is an unsigned submission package, not an installable signed XPI; use the AMO listing.
+- Checksums: [Checksums.sha256](https://github.com/KolbyML/Manatan/releases/download/v6.4.8/Checksums.sha256)
+
+<!-- manatan-approved-discord-v1 2a2a4d616e6174616e2076362e342e382a2a0a0a2a2a466c61736863617264732a2a0a0a2a2053656520696e7374616c6c65642076657273696f6e7320666f72207075626c69736865722d6c696e6b6564206e6f746520747970657320616e64206d616e61676520746865697220757064617465732066726f6d206f6e652073637265656e2e0a2a20437265617465206e616d656420636f70696573206f6620756e6d6f646966696564204d616e6174616e206e6f746520747970657320746861742072656365697665207075626c6973686572207570646174657320696e646570656e64656e746c792e0a2a204c696e6b20616e206578697374696e67206e6f7465207479706520746f204d616e6174616e2075706461746573207768656e206974206d6174636865732061207265636f676e697a6564207075626c69736865722076657273696f6e2e0a0a2a2a44696374696f6e61726965732a2a0a0a2a204c6f616420636f6d7061637420602e6d6e617564696f60207061636b7320666f72206c6f63616c20776f726420617564696f2e204578697374696e6720602e6462602066696c6573207374696c6c20776f726b2e0a2a20446961676e6f7374696320747261636573206e6f772068656c70206964656e7469667920736c6f772064696374696f6e617279206c6f6f6b75707320696e20746865206e6f76656c207265616465722e0a0a2a2a446f776e6c6f61643a2a2a2068747470733a2f2f6769746875622e636f6d2f4b6f6c62794d4c2f4d616e6174616e2f72656c65617365732f7461672f76362e342e380a -->
+
+
 ## Release v6.4.7
 
 ### Library & Reading
