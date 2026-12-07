@@ -1,3 +1,52 @@
+## Release v6.4.7
+
+### Library & Reading
+
+* Set library-wide defaults for chapter and episode filters and sorting across manga, video, and novels.
+* Open novel chapter comments directly from the chapter list.
+
+### Media & Playback
+
+* Choose Local, Plus, or Max AI subtitles where supported. Local generation runs on your device.
+* Show or hide the Manatan navigation bar while browsing YouTube in the app.
+* Simultaneous subtitle lines keep their original order.
+* Improved GPU video playback on Wayland and Intel Linux systems.
+
+### Android
+
+* The dictionary restores hardware keyboard focus when you return to Manatan with a search open.
+* Android actions such as sign-in and screen lookup use the active profile’s backend.
+
+### Manatan Browser Extension
+
+* Choose Plus or Max AI subtitles on YouTube, set a default in Video Preferences, and load saved results from either tier.
+
+### Downloads
+
+| System | Architecture | Download |
+|:---:|:---:|:---|
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg" width="50" alt="macOS"/> | aarch64 | [Manatan-v6.4.7-Mac-Silicon.dmg](https://github.com/KolbyML/Manatan/releases/download/v6.4.7/Manatan-v6.4.7-Mac-Silicon.dmg) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg" width="50" alt="macOS"/> | x86_64 | [Manatan-v6.4.7-Mac-Intel.dmg](https://github.com/KolbyML/Manatan/releases/download/v6.4.7/Manatan-v6.4.7-Mac-Intel.dmg) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows8/windows8-original.svg" width="50" alt="Windows"/> | x86_64 | [ManatanSetup-v6.4.7-Windows-x64.exe](https://github.com/KolbyML/Manatan/releases/download/v6.4.7/ManatanSetup-v6.4.7-Windows-x64.exe) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" width="50" alt="Linux"/> | x86_64 | [manatan_6.4.7_amd64.deb](https://github.com/KolbyML/Manatan/releases/download/v6.4.7/manatan_6.4.7_amd64.deb) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" width="50" alt="Linux"/> | aarch64 | [manatan_6.4.7_arm64.deb](https://github.com/KolbyML/Manatan/releases/download/v6.4.7/manatan_6.4.7_arm64.deb) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg" width="50" alt="Android"/> | ARM64 | [Manatan-Android-ARM64-v6.4.7.apk](https://github.com/KolbyML/Manatan/releases/download/v6.4.7/Manatan-Android-ARM64-v6.4.7.apk) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg" width="50" alt="Android"/> | ARM32 | [Manatan-Android-ARM32-v6.4.7.apk](https://github.com/KolbyML/Manatan/releases/download/v6.4.7/Manatan-Android-ARM32-v6.4.7.apk) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg" width="50" alt="iOS"/> | arm64 | [Manatan-v6.4.7-iOS.ipa](https://github.com/KolbyML/Manatan/releases/download/v6.4.7/Manatan-v6.4.7-iOS.ipa) |
+| Chrome | all | [Manatan-v6.4.7-Chrome.zip](https://github.com/KolbyML/Manatan/releases/download/v6.4.7/Manatan-v6.4.7-Chrome.zip) |
+|Firefox|Desktop|[Install from Mozilla Add-ons](https://addons.mozilla.org/firefox/addon/manatan/)|
+
+- The manatan-app and manatan-launcher archives are updater payloads, not the normal manual install path.
+- The legacy Manatan archives are one-time migration assets for older clients.
+- Android requires Android 8.0 or newer. Choose ARM64 for a 64-bit Android system, or ARM32 for a 32-bit Android system.
+- ARM32 support is experimental.
+- Chrome extension updates are subject to Google review; a release ZIP does not mean the store update is live.
+- Firefox store updates require Mozilla validation/review. The Firefox ZIP is an unsigned submission package, not an installable signed XPI; use the AMO listing.
+- Checksums: [Checksums.sha256](https://github.com/KolbyML/Manatan/releases/download/v6.4.7/Checksums.sha256)
+
+<!-- manatan-approved-discord-v1 2a2a4d616e6174616e2076362e342e372a2a0a0a2a2a4c69627261727920262052656164696e672a2a0a0a2a20536574206c6962726172792d776964652064656661756c747320666f72206368617074657220616e6420657069736f64652066696c7465727320616e6420736f7274696e67206163726f7373206d616e67612c20766964656f2c20616e64206e6f76656c732e0a2a204f70656e206e6f76656c206368617074657220636f6d6d656e7473206469726563746c792066726f6d207468652063686170746572206c6973742e0a0a2a2a4d65646961202620506c61796261636b2a2a0a0a2a2043686f6f7365204c6f63616c2c20506c75732c206f72204d6178204149207375627469746c657320776865726520737570706f727465642e204c6f63616c2067656e65726174696f6e2072756e73206f6e20796f7572206465766963652e0a2a2053686f77206f72206869646520746865204d616e6174616e206e617669676174696f6e20626172207768696c652062726f7773696e6720596f755475626520696e20746865206170702e0a2a2053696d756c74616e656f7573207375627469746c65206c696e6573206b656570207468656972206f726967696e616c206f726465722e0a2a20496d70726f7665642047505520766964656f20706c61796261636b206f6e205761796c616e6420616e6420496e74656c204c696e75782073797374656d732e0a0a2a2a416e64726f69642a2a0a0a2a205468652064696374696f6e61727920726573746f726573206861726477617265206b6579626f61726420666f637573207768656e20796f752072657475726e20746f204d616e6174616e2077697468206120736561726368206f70656e2e0a2a20416e64726f696420616374696f6e732073756368206173207369676e2d696e20616e642073637265656e206c6f6f6b75702075736520746865206163746976652070726f66696c65e2809973206261636b656e642e0a0a2a2a4d616e6174616e2042726f7773657220457874656e73696f6e2a2a0a0a2a2043686f6f736520506c7573206f72204d6178204149207375627469746c6573206f6e20596f75547562652c2073657420612064656661756c7420696e20566964656f20507265666572656e6365732c20616e64206c6f616420736176656420726573756c74732066726f6d2065697468657220746965722e0a0a2a2a446f776e6c6f61643a2a2a2068747470733a2f2f6769746875622e636f6d2f4b6f6c62794d4c2f4d616e6174616e2f72656c65617365732f7461672f76362e342e370a -->
+
+
 ## Release v6.4.6
 
 ### Library & Reading
