@@ -1,3 +1,56 @@
+## Release v6.4.10
+
+### Dictionaries and flashcards
+
+* Use the selected Anki note type’s fields when editing card formats.
+* Look up dictionary entries faster on hard drives.
+* Choose which local pronunciation recording to play and set the order of your local audio sources.
+
+### Media and playback
+
+* Rewind podcasts by 15 seconds with headphone controls.
+* Subtitle dictionary lookups respect the setting for looking up other scripts.
+* Linux video playback uses DMA-BUF hardware rendering and requires a graphics driver that supports it.
+
+### Android
+
+* Move local media into your selected Manatan folder.
+* Open OCR setup directly from Screen Lookup shortcuts.
+
+### Windows
+
+* Windows setup requires an SSD.
+
+### Manatan Browser Extension
+
+* Keep the word status controls responsive while changes save.
+
+### Downloads
+
+| System | Architecture | Download |
+|:---:|:---:|:---|
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg" width="50" alt="macOS"/> | aarch64 | [Manatan-v6.4.10-Mac-Silicon.dmg](https://github.com/KolbyML/Manatan/releases/download/v6.4.10/Manatan-v6.4.10-Mac-Silicon.dmg) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg" width="50" alt="macOS"/> | x86_64 | [Manatan-v6.4.10-Mac-Intel.dmg](https://github.com/KolbyML/Manatan/releases/download/v6.4.10/Manatan-v6.4.10-Mac-Intel.dmg) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows8/windows8-original.svg" width="50" alt="Windows"/> | x86_64 | [ManatanSetup-v6.4.10-Windows-x64.exe](https://github.com/KolbyML/Manatan/releases/download/v6.4.10/ManatanSetup-v6.4.10-Windows-x64.exe) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" width="50" alt="Linux"/> | x86_64 | [manatan_6.4.10_amd64.deb](https://github.com/KolbyML/Manatan/releases/download/v6.4.10/manatan_6.4.10_amd64.deb) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" width="50" alt="Linux"/> | aarch64 | [manatan_6.4.10_arm64.deb](https://github.com/KolbyML/Manatan/releases/download/v6.4.10/manatan_6.4.10_arm64.deb) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg" width="50" alt="Android"/> | ARM64 | [Manatan-Android-ARM64-v6.4.10.apk](https://github.com/KolbyML/Manatan/releases/download/v6.4.10/Manatan-Android-ARM64-v6.4.10.apk) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg" width="50" alt="Android"/> | ARM32 | [Manatan-Android-ARM32-v6.4.10.apk](https://github.com/KolbyML/Manatan/releases/download/v6.4.10/Manatan-Android-ARM32-v6.4.10.apk) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg" width="50" alt="iOS"/> | arm64 | [Manatan-v6.4.10-iOS.ipa](https://github.com/KolbyML/Manatan/releases/download/v6.4.10/Manatan-v6.4.10-iOS.ipa) |
+| Chrome | all | [Manatan-v6.4.10-Chrome.zip](https://github.com/KolbyML/Manatan/releases/download/v6.4.10/Manatan-v6.4.10-Chrome.zip) |
+|Firefox|Desktop|[Install from Mozilla Add-ons](https://addons.mozilla.org/firefox/addon/manatan/)|
+
+- The manatan-app and manatan-launcher archives are updater payloads, not the normal manual install path.
+- The legacy Manatan archives are one-time migration assets for older clients.
+- Android requires Android 8.0 or newer. Choose ARM64 for a 64-bit Android system, or ARM32 for a 32-bit Android system.
+- ARM32 support is experimental.
+- Chrome extension updates are subject to Google review; a release ZIP does not mean the store update is live.
+- Firefox store updates require Mozilla validation/review. The Firefox ZIP is an unsigned submission package, not an installable signed XPI; use the AMO listing.
+- Checksums: [Checksums.sha256](https://github.com/KolbyML/Manatan/releases/download/v6.4.10/Checksums.sha256)
+
+<!-- manatan-approved-discord-v1 2a2a4d616e6174616e2076362e342e31302a2a0a0a2a2a44696374696f6e617269657320616e6420666c61736863617264732a2a0a0a2a20557365207468652073656c656374656420416e6b69206e6f74652074797065e2809973206669656c6473207768656e2065646974696e67206361726420666f726d6174732e0a2a204c6f6f6b2075702064696374696f6e61727920656e747269657320666173746572206f6e2068617264206472697665732e0a2a2043686f6f7365207768696368206c6f63616c2070726f6e756e63696174696f6e207265636f7264696e6720746f20706c617920616e642073657420746865206f72646572206f6620796f7572206c6f63616c20617564696f20736f75726365732e0a0a2a2a4d6564696120616e6420706c61796261636b2a2a0a0a2a20526577696e6420706f646361737473206279203135207365636f6e64732077697468206865616470686f6e6520636f6e74726f6c732e0a2a205375627469746c652064696374696f6e617279206c6f6f6b7570732072657370656374207468652073657474696e6720666f72206c6f6f6b696e67207570206f7468657220736372697074732e0a2a204c696e757820766964656f20706c61796261636b207573657320444d412d4255462068617264776172652072656e646572696e6720616e64207265717569726573206120677261706869637320647269766572207468617420737570706f7274732069742e0a0a2a2a416e64726f69642a2a0a0a2a204d6f7665206c6f63616c206d6564696120696e746f20796f75722073656c6563746564204d616e6174616e20666f6c6465722e0a2a204f70656e204f4352207365747570206469726563746c792066726f6d2053637265656e204c6f6f6b75702073686f7274637574732e0a0a2a2a57696e646f77732a2a0a0a2a2057696e646f777320736574757020726571756972657320616e205353442e0a0a2a2a4d616e6174616e2042726f7773657220457874656e73696f6e2a2a0a0a2a204b6565702074686520776f72642073746174757320636f6e74726f6c7320726573706f6e73697665207768696c65206368616e67657320736176652e0a0a2a2a446f776e6c6f61643a2a2a2068747470733a2f2f6769746875622e636f6d2f4b6f6c62794d4c2f4d616e6174616e2f72656c65617365732f7461672f76362e342e31300a -->
+
+
 ## Release v6.4.9
 
 ### Dictionaries and reading
