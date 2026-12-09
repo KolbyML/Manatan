@@ -139,9 +139,12 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     permissions:
+      actions: read
       contents: read
       pages: write
       id-token: write
+    env:
+      PAGES_ARTIFACT_NAME: github-pages-${{ github.run_attempt }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -206,13 +209,41 @@ jobs:
         uses: actions/configure-pages@v5
 
       - name: Upload GitHub Pages artifact
+        id: pages-artifact
         uses: actions/upload-pages-artifact@v4
         with:
+          name: ${{ env.PAGES_ARTIFACT_NAME }}
           path: site
+
+      - name: Wait for the uploaded Pages artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAGES_ARTIFACT_ID: ${{ steps.pages-artifact.outputs.artifact_id }}
+        run: |
+          set -euo pipefail
+          if [[ ! "$PAGES_ARTIFACT_ID" =~ ^[0-9]+$ ]]; then
+            echo "Pages upload did not return an artifact ID." >&2
+            exit 1
+          fi
+          # Deployment looks up the artifact by name. The upload can finish
+          # before that artifact appears in the current run's listing.
+          deadline=$((SECONDS + 180))
+          until timeout 15s gh api \
+              "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=$PAGES_ARTIFACT_NAME" |
+              jq -e --arg id "$PAGES_ARTIFACT_ID" \
+                '.total_count == 1 and any(.artifacts[]; (.id | tostring) == $id and .expired == false)' >/dev/null; do
+            if (( SECONDS >= deadline )); then
+              echo "Pages artifact $PAGES_ARTIFACT_ID is missing from the workflow run's artifact listing." >&2
+              exit 1
+            fi
+            sleep 5
+          done
 
       - name: Deploy GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: ${{ env.PAGES_ARTIFACT_NAME }}
 
       - name: Verify the live Flatpak repository
         run: |
