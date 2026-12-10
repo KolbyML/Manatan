@@ -1,3 +1,51 @@
+## Release v6.4.11
+
+### Setup and workspaces
+
+* Set up Manatan with an account or skip account setup from the welcome screen.
+* Open managed assignments in an organization workspace. Switch to Standard Manatan when the organization allows it.
+* See synchronized vocabulary totals in your account.
+
+### Dictionaries and flashcards
+
+* Reopen recent dictionary searches from Home or Dictionary.
+* See which word matched in recursive dictionary searches. These searches also respect the script filter.
+* Choose word audio without closing the dictionary and set a learn-ahead limit in Flashcards.
+* Map Anki fields and open Browse more reliably in AnkiMobile.
+
+### Media and reading
+
+* Use a subtitle sidebar and comprehension tools in the web player, and switch audio tracks in supported HLS and DASH streams.
+* Start novel read-aloud from the visible page.
+* Keep buffered video after locking an Android device and use a hardware keyboard in the video dictionary.
+* See full podcast titles and open Android audio-output controls.
+
+### Downloads
+
+| System | Architecture | Download |
+|:---:|:---:|:---|
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg" width="50" alt="macOS"/> | aarch64 | [Manatan-v6.4.11-Mac-Silicon.dmg](https://github.com/KolbyML/Manatan/releases/download/v6.4.11/Manatan-v6.4.11-Mac-Silicon.dmg) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg" width="50" alt="macOS"/> | x86_64 | [Manatan-v6.4.11-Mac-Intel.dmg](https://github.com/KolbyML/Manatan/releases/download/v6.4.11/Manatan-v6.4.11-Mac-Intel.dmg) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows8/windows8-original.svg" width="50" alt="Windows"/> | x86_64 | [ManatanSetup-v6.4.11-Windows-x64.exe](https://github.com/KolbyML/Manatan/releases/download/v6.4.11/ManatanSetup-v6.4.11-Windows-x64.exe) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" width="50" alt="Linux"/> | x86_64 | [manatan_6.4.11_amd64.deb](https://github.com/KolbyML/Manatan/releases/download/v6.4.11/manatan_6.4.11_amd64.deb) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" width="50" alt="Linux"/> | aarch64 | [manatan_6.4.11_arm64.deb](https://github.com/KolbyML/Manatan/releases/download/v6.4.11/manatan_6.4.11_arm64.deb) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg" width="50" alt="Android"/> | ARM64 | [Manatan-Android-ARM64-v6.4.11.apk](https://github.com/KolbyML/Manatan/releases/download/v6.4.11/Manatan-Android-ARM64-v6.4.11.apk) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg" width="50" alt="Android"/> | ARM32 | [Manatan-Android-ARM32-v6.4.11.apk](https://github.com/KolbyML/Manatan/releases/download/v6.4.11/Manatan-Android-ARM32-v6.4.11.apk) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg" width="50" alt="iOS"/> | arm64 | [Manatan-v6.4.11-iOS.ipa](https://github.com/KolbyML/Manatan/releases/download/v6.4.11/Manatan-v6.4.11-iOS.ipa) |
+| Chrome | all | [Manatan-v6.4.11-Chrome.zip](https://github.com/KolbyML/Manatan/releases/download/v6.4.11/Manatan-v6.4.11-Chrome.zip) |
+|Firefox|Desktop|[Install from Mozilla Add-ons](https://addons.mozilla.org/firefox/addon/manatan/)|
+
+- The manatan-app and manatan-launcher archives are updater payloads, not the normal manual install path.
+- The legacy Manatan archives are one-time migration assets for older clients.
+- Android requires Android 8.0 or newer. Choose ARM64 for a 64-bit Android system, or ARM32 for a 32-bit Android system.
+- ARM32 support is experimental.
+- Chrome extension updates are subject to Google review; a release ZIP does not mean the store update is live.
+- Firefox store updates require Mozilla validation/review. The Firefox ZIP is an unsigned submission package, not an installable signed XPI; use the AMO listing.
+- Checksums: [Checksums.sha256](https://github.com/KolbyML/Manatan/releases/download/v6.4.11/Checksums.sha256)
+
+<!-- manatan-approved-discord-v1 2a2a4d616e6174616e2076362e342e31312a2a0a0a2a2a536574757020616e6420776f726b7370616365732a2a0a0a2a20536574207570204d616e6174616e207769746820616e206163636f756e74206f7220736b6970206163636f756e742073657475702066726f6d207468652077656c636f6d652073637265656e2e0a2a204f70656e206d616e616765642061737369676e6d656e747320696e20616e206f7267616e697a6174696f6e20776f726b73706163652e2053776974636820746f205374616e64617264204d616e6174616e207768656e20746865206f7267616e697a6174696f6e20616c6c6f77732069742e0a2a205365652073796e6368726f6e697a656420766f636162756c61727920746f74616c7320696e20796f7572206163636f756e742e0a0a2a2a44696374696f6e617269657320616e6420666c61736863617264732a2a0a0a2a2052656f70656e20726563656e742064696374696f6e6172792073656172636865732066726f6d20486f6d65206f722044696374696f6e6172792e0a2a2053656520776869636820776f7264206d61746368656420696e207265637572736976652064696374696f6e6172792073656172636865732e20546865736520736561726368657320616c736f207265737065637420746865207363726970742066696c7465722e0a2a2043686f6f736520776f726420617564696f20776974686f757420636c6f73696e67207468652064696374696f6e61727920616e64207365742061206c6561726e2d6168656164206c696d697420696e20466c61736863617264732e0a2a204d617020416e6b69206669656c647320616e64206f70656e2042726f777365206d6f72652072656c6961626c7920696e20416e6b694d6f62696c652e0a0a2a2a4d6564696120616e642072656164696e672a2a0a0a2a205573652061207375627469746c65207369646562617220616e6420636f6d70726568656e73696f6e20746f6f6c7320696e207468652077656220706c617965722c20616e642073776974636820617564696f20747261636b7320696e20737570706f7274656420484c5320616e6420444153482073747265616d732e0a2a205374617274206e6f76656c20726561642d616c6f75642066726f6d207468652076697369626c6520706167652e0a2a204b65657020627566666572656420766964656f206166746572206c6f636b696e6720616e20416e64726f69642064657669636520616e64207573652061206861726477617265206b6579626f61726420696e2074686520766964656f2064696374696f6e6172792e0a2a205365652066756c6c20706f6463617374207469746c657320616e64206f70656e20416e64726f696420617564696f2d6f757470757420636f6e74726f6c732e0a0a2a2a446f776e6c6f61643a2a2a2068747470733a2f2f6769746875622e636f6d2f4b6f6c62794d4c2f4d616e6174616e2f72656c65617365732f7461672f76362e342e31310a -->
+
+
 ## Release v6.4.10
 
 ### Dictionaries and flashcards
