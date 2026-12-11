@@ -1,3 +1,51 @@
+## Release v6.4.12
+
+### Dictionaries and flashcards
+
+* Open nested dictionary lookups and links again.
+* Play Wiktionary pronunciation audio again.
+* Keep Word Browser totals in sync with account vocabulary.
+
+### Media and reading
+
+* Download multiple items from remote local sources and see compact badges on library covers.
+* Turn illustrated pages faster in the novel reader. New Android novel files use readable names.
+* See seek previews in the Linux Flatpak.
+
+### Manatan Browser Extension
+
+* Use improved generated subtitle controls on YouTube.
+* Keep lookups on the hovered word while holding Shift.
+* Download a new default Spanish–English dictionary.
+* Save complete flashcards locally before syncing.
+* Match cards by written entry and hide Add when duplicate cards are prevented.
+
+### Downloads
+
+| System | Architecture | Download |
+|:---:|:---:|:---|
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg" width="50" alt="macOS"/> | aarch64 | [Manatan-v6.4.12-Mac-Silicon.dmg](https://github.com/KolbyML/Manatan/releases/download/v6.4.12/Manatan-v6.4.12-Mac-Silicon.dmg) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg" width="50" alt="macOS"/> | x86_64 | [Manatan-v6.4.12-Mac-Intel.dmg](https://github.com/KolbyML/Manatan/releases/download/v6.4.12/Manatan-v6.4.12-Mac-Intel.dmg) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows8/windows8-original.svg" width="50" alt="Windows"/> | x86_64 | [ManatanSetup-v6.4.12-Windows-x64.exe](https://github.com/KolbyML/Manatan/releases/download/v6.4.12/ManatanSetup-v6.4.12-Windows-x64.exe) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" width="50" alt="Linux"/> | x86_64 | [manatan_6.4.12_amd64.deb](https://github.com/KolbyML/Manatan/releases/download/v6.4.12/manatan_6.4.12_amd64.deb) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" width="50" alt="Linux"/> | aarch64 | [manatan_6.4.12_arm64.deb](https://github.com/KolbyML/Manatan/releases/download/v6.4.12/manatan_6.4.12_arm64.deb) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg" width="50" alt="Android"/> | ARM64 | [Manatan-Android-ARM64-v6.4.12.apk](https://github.com/KolbyML/Manatan/releases/download/v6.4.12/Manatan-Android-ARM64-v6.4.12.apk) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg" width="50" alt="Android"/> | ARM32 | [Manatan-Android-ARM32-v6.4.12.apk](https://github.com/KolbyML/Manatan/releases/download/v6.4.12/Manatan-Android-ARM32-v6.4.12.apk) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg" width="50" alt="iOS"/> | arm64 | [Manatan-v6.4.12-iOS.ipa](https://github.com/KolbyML/Manatan/releases/download/v6.4.12/Manatan-v6.4.12-iOS.ipa) |
+| Chrome | all | [Manatan-v6.4.12-Chrome.zip](https://github.com/KolbyML/Manatan/releases/download/v6.4.12/Manatan-v6.4.12-Chrome.zip) |
+|Firefox|Desktop|[Install from Mozilla Add-ons](https://addons.mozilla.org/firefox/addon/manatan/)|
+
+- The manatan-app and manatan-launcher archives are updater payloads, not the normal manual install path.
+- The legacy Manatan archives are one-time migration assets for older clients.
+- Android requires Android 8.0 or newer. Choose ARM64 for a 64-bit Android system, or ARM32 for a 32-bit Android system.
+- ARM32 support is experimental.
+- Chrome extension updates are subject to Google review; a release ZIP does not mean the store update is live.
+- Firefox store updates require Mozilla validation/review. The Firefox ZIP is an unsigned submission package, not an installable signed XPI; use the AMO listing.
+- Checksums: [Checksums.sha256](https://github.com/KolbyML/Manatan/releases/download/v6.4.12/Checksums.sha256)
+
+<!-- manatan-approved-discord-v1 2a2a4d616e6174616e2076362e342e31322a2a0a0a2a2a44696374696f6e617269657320616e6420666c61736863617264732a2a0a0a2a204f70656e206e65737465642064696374696f6e617279206c6f6f6b75707320616e64206c696e6b7320616761696e2e0a2a20506c61792057696b74696f6e6172792070726f6e756e63696174696f6e20617564696f20616761696e2e0a2a204b65657020576f72642042726f7773657220746f74616c7320696e2073796e632077697468206163636f756e7420766f636162756c6172792e0a0a2a2a4d6564696120616e642072656164696e672a2a0a0a2a20446f776e6c6f6164206d756c7469706c65206974656d732066726f6d2072656d6f7465206c6f63616c20736f757263657320616e642073656520636f6d7061637420626164676573206f6e206c69627261727920636f766572732e0a2a205475726e20696c6c75737472617465642070616765732066617374657220696e20746865206e6f76656c207265616465722e204e657720416e64726f6964206e6f76656c2066696c657320757365207265616461626c65206e616d65732e0a2a20536565207365656b20707265766965777320696e20746865204c696e757820466c617470616b2e0a0a2a2a4d616e6174616e2042726f7773657220457874656e73696f6e2a2a0a0a2a2055736520696d70726f7665642067656e657261746564207375627469746c6520636f6e74726f6c73206f6e20596f75547562652e0a2a204b656570206c6f6f6b757073206f6e2074686520686f766572656420776f7264207768696c6520686f6c64696e672053686966742e0a2a20446f776e6c6f61642061206e65772064656661756c74205370616e697368e28093456e676c6973682064696374696f6e6172792e0a2a205361766520636f6d706c65746520666c6173686361726473206c6f63616c6c79206265666f72652073796e63696e672e0a2a204d61746368206361726473206279207772697474656e20656e74727920616e64206869646520416464207768656e206475706c6963617465206361726473206172652070726576656e7465642e0a0a2a2a446f776e6c6f61643a2a2a2068747470733a2f2f6769746875622e636f6d2f4b6f6c62794d4c2f4d616e6174616e2f72656c65617365732f7461672f76362e342e31320a -->
+
+
 ## Release v6.4.11
 
 ### Setup and workspaces
