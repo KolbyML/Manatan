@@ -1,3 +1,40 @@
+## Release v6.4.13
+
+### Novel reader
+
+* Open Search Web from the text-selection menu on Android.
+* Display novel glyphs using the active learning profile’s language.
+
+### Podcasts
+
+* Keep tracking podcast listening time on iOS while Manatan is in the background.
+
+### Downloads
+
+| System | Architecture | Download |
+|:---:|:---:|:---|
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg" width="50" alt="macOS"/> | aarch64 | [Manatan-v6.4.13-Mac-Silicon.dmg](https://github.com/KolbyML/Manatan/releases/download/v6.4.13/Manatan-v6.4.13-Mac-Silicon.dmg) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg" width="50" alt="macOS"/> | x86_64 | [Manatan-v6.4.13-Mac-Intel.dmg](https://github.com/KolbyML/Manatan/releases/download/v6.4.13/Manatan-v6.4.13-Mac-Intel.dmg) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows8/windows8-original.svg" width="50" alt="Windows"/> | x86_64 | [ManatanSetup-v6.4.13-Windows-x64.exe](https://github.com/KolbyML/Manatan/releases/download/v6.4.13/ManatanSetup-v6.4.13-Windows-x64.exe) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" width="50" alt="Linux"/> | x86_64 | [manatan_6.4.13_amd64.deb](https://github.com/KolbyML/Manatan/releases/download/v6.4.13/manatan_6.4.13_amd64.deb) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" width="50" alt="Linux"/> | aarch64 | [manatan_6.4.13_arm64.deb](https://github.com/KolbyML/Manatan/releases/download/v6.4.13/manatan_6.4.13_arm64.deb) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg" width="50" alt="Android"/> | ARM64 | [Manatan-Android-ARM64-v6.4.13.apk](https://github.com/KolbyML/Manatan/releases/download/v6.4.13/Manatan-Android-ARM64-v6.4.13.apk) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg" width="50" alt="Android"/> | ARM32 | [Manatan-Android-ARM32-v6.4.13.apk](https://github.com/KolbyML/Manatan/releases/download/v6.4.13/Manatan-Android-ARM32-v6.4.13.apk) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg" width="50" alt="iOS"/> | arm64 | [Manatan-v6.4.13-iOS.ipa](https://github.com/KolbyML/Manatan/releases/download/v6.4.13/Manatan-v6.4.13-iOS.ipa) |
+| Chrome | all | [Manatan-v6.4.13-Chrome.zip](https://github.com/KolbyML/Manatan/releases/download/v6.4.13/Manatan-v6.4.13-Chrome.zip) |
+|Firefox|Desktop|[Install from Mozilla Add-ons](https://addons.mozilla.org/firefox/addon/manatan/)|
+
+- The manatan-app and manatan-launcher archives are updater payloads, not the normal manual install path.
+- The legacy Manatan archives are one-time migration assets for older clients.
+- Android requires Android 8.0 or newer. Choose ARM64 for a 64-bit Android system, or ARM32 for a 32-bit Android system.
+- ARM32 support is experimental.
+- Chrome extension updates are subject to Google review; a release ZIP does not mean the store update is live.
+- Firefox store updates require Mozilla validation/review. The Firefox ZIP is an unsigned submission package, not an installable signed XPI; use the AMO listing.
+- Checksums: [Checksums.sha256](https://github.com/KolbyML/Manatan/releases/download/v6.4.13/Checksums.sha256)
+
+<!-- manatan-approved-discord-v1 2a2a4d616e6174616e2076362e342e31332a2a0a0a2a2a4e6f76656c207265616465722a2a0a0a2a204f70656e20536561726368205765622066726f6d2074686520746578742d73656c656374696f6e206d656e75206f6e20416e64726f69642e0a2a20446973706c6179206e6f76656c20676c79706873207573696e672074686520616374697665206c6561726e696e672070726f66696c65e2809973206c616e67756167652e0a0a2a2a506f6463617374732a2a0a0a2a204b65657020747261636b696e6720706f6463617374206c697374656e696e672074696d65206f6e20694f53207768696c65204d616e6174616e20697320696e20746865206261636b67726f756e642e0a0a2a2a446f776e6c6f61643a2a2a2068747470733a2f2f6769746875622e636f6d2f4b6f6c62794d4c2f4d616e6174616e2f72656c65617365732f7461672f76362e342e31330a -->
+
+
 ## Release v6.4.12
 
 ### Dictionaries and flashcards
