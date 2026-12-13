@@ -1,3 +1,51 @@
+## Release v6.4.14
+
+### Manga and novels
+
+* Track reading progress by chapter or volume.
+* Customize novel reader colors and fix pagination and chapter progress in EPUBs with illustrations.
+* Keep chapter progress and bookmarks when moving to a different manga source.
+* Search manga sources in parallel and improve recovery when a novel catalog fails to load.
+* Fix missing chapter images on manga sources that embed image server details in the page.
+* Restore hidden Home titles from the language menu.
+
+### Sync and device transfers
+
+* Keep immersion stats syncing through large catch-ups and temporary database contention.
+* Sync changed vocabulary by revision and stream flashcard collection transfers.
+* Keep device transfers responsive after reconnecting and open remote novels without waiting for a full transfer.
+
+### Android
+
+* Fix local media setup after choosing a folder.
+* Resume app update checks when the connection returns while the app is in the background.
+
+### Downloads
+
+| System | Architecture | Download |
+|:---:|:---:|:---|
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg" width="50" alt="macOS"/> | aarch64 | [Manatan-v6.4.14-Mac-Silicon.dmg](https://github.com/KolbyML/Manatan/releases/download/v6.4.14/Manatan-v6.4.14-Mac-Silicon.dmg) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg" width="50" alt="macOS"/> | x86_64 | [Manatan-v6.4.14-Mac-Intel.dmg](https://github.com/KolbyML/Manatan/releases/download/v6.4.14/Manatan-v6.4.14-Mac-Intel.dmg) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows8/windows8-original.svg" width="50" alt="Windows"/> | x86_64 | [ManatanSetup-v6.4.14-Windows-x64.exe](https://github.com/KolbyML/Manatan/releases/download/v6.4.14/ManatanSetup-v6.4.14-Windows-x64.exe) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" width="50" alt="Linux"/> | x86_64 | [manatan_6.4.14_amd64.deb](https://github.com/KolbyML/Manatan/releases/download/v6.4.14/manatan_6.4.14_amd64.deb) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" width="50" alt="Linux"/> | aarch64 | [manatan_6.4.14_arm64.deb](https://github.com/KolbyML/Manatan/releases/download/v6.4.14/manatan_6.4.14_arm64.deb) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg" width="50" alt="Android"/> | ARM64 | [Manatan-Android-ARM64-v6.4.14.apk](https://github.com/KolbyML/Manatan/releases/download/v6.4.14/Manatan-Android-ARM64-v6.4.14.apk) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg" width="50" alt="Android"/> | ARM32 | [Manatan-Android-ARM32-v6.4.14.apk](https://github.com/KolbyML/Manatan/releases/download/v6.4.14/Manatan-Android-ARM32-v6.4.14.apk) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg" width="50" alt="iOS"/> | arm64 | [Manatan-v6.4.14-iOS.ipa](https://github.com/KolbyML/Manatan/releases/download/v6.4.14/Manatan-v6.4.14-iOS.ipa) |
+| Chrome | all | [Manatan-v6.4.14-Chrome.zip](https://github.com/KolbyML/Manatan/releases/download/v6.4.14/Manatan-v6.4.14-Chrome.zip) |
+|Firefox|Desktop|[Install from Mozilla Add-ons](https://addons.mozilla.org/firefox/addon/manatan/)|
+
+- The manatan-app and manatan-launcher archives are updater payloads, not the normal manual install path.
+- The legacy Manatan archives are one-time migration assets for older clients.
+- Android requires Android 8.0 or newer. Choose ARM64 for a 64-bit Android system, or ARM32 for a 32-bit Android system.
+- ARM32 support is experimental.
+- Chrome extension updates are subject to Google review; a release ZIP does not mean the store update is live.
+- Firefox store updates require Mozilla validation/review. The Firefox ZIP is an unsigned submission package, not an installable signed XPI; use the AMO listing.
+- Checksums: [Checksums.sha256](https://github.com/KolbyML/Manatan/releases/download/v6.4.14/Checksums.sha256)
+
+<!-- manatan-approved-discord-v1 2a2a4d616e6174616e2076362e342e31342a2a0a0a2a2a4d616e676120616e64206e6f76656c732a2a0a0a2a20547261636b2072656164696e672070726f67726573732062792063686170746572206f7220766f6c756d652e0a2a20437573746f6d697a65206e6f76656c2072656164657220636f6c6f727320616e642066697820706167696e6174696f6e20616e6420636861707465722070726f677265737320696e204550554273207769746820696c6c757374726174696f6e732e0a2a204b65657020636861707465722070726f677265737320616e6420626f6f6b6d61726b73207768656e206d6f76696e6720746f206120646966666572656e74206d616e676120736f757263652e0a2a20536561726368206d616e676120736f757263657320696e20706172616c6c656c20616e6420696d70726f7665207265636f76657279207768656e2061206e6f76656c20636174616c6f67206661696c7320746f206c6f61642e0a2a20466978206d697373696e67206368617074657220696d61676573206f6e206d616e676120736f7572636573207468617420656d62656420696d616765207365727665722064657461696c7320696e2074686520706167652e0a2a20526573746f72652068696464656e20486f6d65207469746c65732066726f6d20746865206c616e6775616765206d656e752e0a0a2a2a53796e6320616e6420646576696365207472616e73666572732a2a0a0a2a204b65657020696d6d657273696f6e2073746174732073796e63696e67207468726f756768206c617267652063617463682d75707320616e642074656d706f7261727920646174616261736520636f6e74656e74696f6e2e0a2a2053796e63206368616e67656420766f636162756c617279206279207265766973696f6e20616e642073747265616d20666c6173686361726420636f6c6c656374696f6e207472616e73666572732e0a2a204b65657020646576696365207472616e736665727320726573706f6e73697665206166746572207265636f6e6e656374696e6720616e64206f70656e2072656d6f7465206e6f76656c7320776974686f75742077616974696e6720666f7220612066756c6c207472616e736665722e0a0a2a2a416e64726f69642a2a0a0a2a20466978206c6f63616c206d656469612073657475702061667465722063686f6f73696e67206120666f6c6465722e0a2a20526573756d65206170702075706461746520636865636b73207768656e2074686520636f6e6e656374696f6e2072657475726e73207768696c65207468652061707020697320696e20746865206261636b67726f756e642e0a0a2a2a446f776e6c6f61643a2a2a2068747470733a2f2f6769746875622e636f6d2f4b6f6c62794d4c2f4d616e6174616e2f72656c65617365732f7461672f76362e342e31340a -->
+
+
 ## Release v6.4.13
 
 ### Novel reader
