@@ -1,3 +1,56 @@
+## Release v6.4.15
+
+### Video and subtitles
+
+* Study Netflix subtitles on iOS with the transcript and pop-up dictionary, and save subtitle lines to flashcards.
+* Remember blur boxes by series in the app.
+* Improve local video episode matching across seasons and revised releases.
+
+### Flashcards
+
+* Use RWKV-Instant as the default scheduler, with FSRS-7 available in Preferences.
+* Show clearer messages when Anki sync encounters a duplicate.
+
+### Manga and novels
+
+* Improve manga migration matches and cover previews.
+* Fix manga chapter loading and textbox menus while zoomed.
+
+### iOS
+
+* Exclude Manatan’s local app data from iOS device backups.
+
+### Manatan Browser Extension
+
+* Preview individual word audio sources and troubleshoot playback from the extension settings.
+* Remember blur boxes by series or YouTube channel.
+
+### Downloads
+
+| System | Architecture | Download |
+|:---:|:---:|:---|
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg" width="50" alt="macOS"/> | aarch64 | [Manatan-v6.4.15-Mac-Silicon.dmg](https://github.com/KolbyML/Manatan/releases/download/v6.4.15/Manatan-v6.4.15-Mac-Silicon.dmg) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg" width="50" alt="macOS"/> | x86_64 | [Manatan-v6.4.15-Mac-Intel.dmg](https://github.com/KolbyML/Manatan/releases/download/v6.4.15/Manatan-v6.4.15-Mac-Intel.dmg) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows8/windows8-original.svg" width="50" alt="Windows"/> | x86_64 | [ManatanSetup-v6.4.15-Windows-x64.exe](https://github.com/KolbyML/Manatan/releases/download/v6.4.15/ManatanSetup-v6.4.15-Windows-x64.exe) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" width="50" alt="Linux"/> | x86_64 | [manatan_6.4.15_amd64.deb](https://github.com/KolbyML/Manatan/releases/download/v6.4.15/manatan_6.4.15_amd64.deb) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" width="50" alt="Linux"/> | aarch64 | [manatan_6.4.15_arm64.deb](https://github.com/KolbyML/Manatan/releases/download/v6.4.15/manatan_6.4.15_arm64.deb) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg" width="50" alt="Android"/> | ARM64 | [Manatan-Android-ARM64-v6.4.15.apk](https://github.com/KolbyML/Manatan/releases/download/v6.4.15/Manatan-Android-ARM64-v6.4.15.apk) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg" width="50" alt="Android"/> | ARM32 | [Manatan-Android-ARM32-v6.4.15.apk](https://github.com/KolbyML/Manatan/releases/download/v6.4.15/Manatan-Android-ARM32-v6.4.15.apk) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg" width="50" alt="iOS"/> | arm64 | [Manatan-v6.4.15-iOS.ipa](https://github.com/KolbyML/Manatan/releases/download/v6.4.15/Manatan-v6.4.15-iOS.ipa) |
+| Chrome | all | [Manatan-v6.4.15-Chrome.zip](https://github.com/KolbyML/Manatan/releases/download/v6.4.15/Manatan-v6.4.15-Chrome.zip) |
+|Firefox|Desktop|[Install from Mozilla Add-ons](https://addons.mozilla.org/firefox/addon/manatan/)|
+
+- The manatan-app and manatan-launcher archives are updater payloads, not the normal manual install path.
+- The legacy Manatan archives are one-time migration assets for older clients.
+- Android requires Android 8.0 or newer. Choose ARM64 for a 64-bit Android system, or ARM32 for a 32-bit Android system.
+- ARM32 support is experimental.
+- Chrome extension updates are subject to Google review; a release ZIP does not mean the store update is live.
+- Firefox store updates require Mozilla validation/review. The Firefox ZIP is an unsigned submission package, not an installable signed XPI; use the AMO listing.
+- Checksums: [Checksums.sha256](https://github.com/KolbyML/Manatan/releases/download/v6.4.15/Checksums.sha256)
+
+<!-- manatan-approved-discord-v1 2a2a4d616e6174616e2076362e342e31352a2a0a0a2a2a566964656f20616e64207375627469746c65732a2a0a0a2a205374756479204e6574666c6978207375627469746c6573206f6e20694f53207769746820746865207472616e73637269707420616e6420706f702d75702064696374696f6e6172792c20616e642073617665207375627469746c65206c696e657320746f20666c61736863617264732e0a2a2052656d656d62657220626c757220626f7865732062792073657269657320696e20746865206170702e0a2a20496d70726f7665206c6f63616c20766964656f20657069736f6465206d61746368696e67206163726f737320736561736f6e7320616e6420726576697365642072656c65617365732e0a0a2a2a466c61736863617264732a2a0a0a2a205573652052574b562d496e7374616e74206173207468652064656661756c74207363686564756c65722c207769746820465352532d3720617661696c61626c6520696e20507265666572656e6365732e0a2a2053686f7720636c6561726572206d65737361676573207768656e20416e6b692073796e6320656e636f756e746572732061206475706c69636174652e0a0a2a2a4d616e676120616e64206e6f76656c732a2a0a0a2a20496d70726f7665206d616e6761206d6967726174696f6e206d61746368657320616e6420636f7665722070726576696577732e0a2a20466978206d616e67612063686170746572206c6f6164696e6720616e642074657874626f78206d656e7573207768696c65207a6f6f6d65642e0a0a2a2a694f532a2a0a0a2a204578636c756465204d616e6174616ee2809973206c6f63616c2061707020646174612066726f6d20694f5320646576696365206261636b7570732e0a0a2a2a4d616e6174616e2042726f7773657220457874656e73696f6e2a2a0a0a2a205072657669657720696e646976696475616c20776f726420617564696f20736f757263657320616e642074726f75626c6573686f6f7420706c61796261636b2066726f6d2074686520657874656e73696f6e2073657474696e67732e0a2a2052656d656d62657220626c757220626f78657320627920736572696573206f7220596f7554756265206368616e6e656c2e0a0a2a2a446f776e6c6f61643a2a2a2068747470733a2f2f6769746875622e636f6d2f4b6f6c62794d4c2f4d616e6174616e2f72656c65617365732f7461672f76362e342e31350a -->
+
+
 ## Release v6.4.14
 
 ### Manga and novels
