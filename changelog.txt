@@ -1,3 +1,54 @@
+## Release v6.4.16
+
+### Playback and controls
+
+* Navigate the app with a controller and remap video player controls.
+* Long-press a podcast transcript line to jump directly to it.
+* Hide Android system bars during fullscreen YouTube playback.
+
+### Dictionary and browser
+
+* Use live OCR and dictionary lookup in the Android browser.
+* Apply your script filters to browser lookups.
+* Show recent searches inline in the Dictionary when enabled.
+
+### App and sync
+
+* Use the desktop navigation rail in Podcasts and see a centered Flashcards deck list.
+* Keep vocabulary edits together during sync and check for conflicting revisions.
+* Hide the duplicate Back control in split-pane Settings.
+
+### Manatan Browser Extension
+
+* Keep settings navigation accessible at different window sizes and zoom levels.
+* Keep video shortcuts from interrupting card editing.
+
+### Downloads
+
+| System | Architecture | Download |
+|:---:|:---:|:---|
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg" width="50" alt="macOS"/> | aarch64 | [Manatan-v6.4.16-Mac-Silicon.dmg](https://github.com/KolbyML/Manatan/releases/download/v6.4.16/Manatan-v6.4.16-Mac-Silicon.dmg) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg" width="50" alt="macOS"/> | x86_64 | [Manatan-v6.4.16-Mac-Intel.dmg](https://github.com/KolbyML/Manatan/releases/download/v6.4.16/Manatan-v6.4.16-Mac-Intel.dmg) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows8/windows8-original.svg" width="50" alt="Windows"/> | x86_64 | [ManatanSetup-v6.4.16-Windows-x64.exe](https://github.com/KolbyML/Manatan/releases/download/v6.4.16/ManatanSetup-v6.4.16-Windows-x64.exe) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" width="50" alt="Linux"/> | x86_64 | [manatan_6.4.16_amd64.deb](https://github.com/KolbyML/Manatan/releases/download/v6.4.16/manatan_6.4.16_amd64.deb) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" width="50" alt="Linux"/> | aarch64 | [manatan_6.4.16_arm64.deb](https://github.com/KolbyML/Manatan/releases/download/v6.4.16/manatan_6.4.16_arm64.deb) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg" width="50" alt="Android"/> | ARM64 | [Manatan-Android-ARM64-v6.4.16.apk](https://github.com/KolbyML/Manatan/releases/download/v6.4.16/Manatan-Android-ARM64-v6.4.16.apk) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg" width="50" alt="Android"/> | ARM32 | [Manatan-Android-ARM32-v6.4.16.apk](https://github.com/KolbyML/Manatan/releases/download/v6.4.16/Manatan-Android-ARM32-v6.4.16.apk) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg" width="50" alt="iOS"/> | arm64 | [Manatan-v6.4.16-iOS.ipa](https://github.com/KolbyML/Manatan/releases/download/v6.4.16/Manatan-v6.4.16-iOS.ipa) |
+| Chrome | all | [Manatan-v6.4.16-Chrome.zip](https://github.com/KolbyML/Manatan/releases/download/v6.4.16/Manatan-v6.4.16-Chrome.zip) |
+|Firefox|Desktop|[Install from Mozilla Add-ons](https://addons.mozilla.org/firefox/addon/manatan/)|
+
+- The manatan-app and manatan-launcher archives are updater payloads, not the normal manual install path.
+- The legacy Manatan archives are one-time migration assets for older clients.
+- Android requires Android 8.0 or newer. Choose ARM64 for a 64-bit Android system, or ARM32 for a 32-bit Android system.
+- ARM32 support is experimental.
+- Chrome extension updates are subject to Google review; a release ZIP does not mean the store update is live.
+- Firefox store updates require Mozilla validation/review. The Firefox ZIP is an unsigned submission package, not an installable signed XPI; use the AMO listing.
+- Checksums: [Checksums.sha256](https://github.com/KolbyML/Manatan/releases/download/v6.4.16/Checksums.sha256)
+
+<!-- manatan-approved-discord-v1 2a2a4d616e6174616e2076362e342e31362a2a0a0a2a2a506c61796261636b20616e6420636f6e74726f6c732a2a0a0a2a204e6176696761746520746865206170702077697468206120636f6e74726f6c6c657220616e642072656d617020766964656f20706c6179657220636f6e74726f6c732e0a2a204c6f6e672d7072657373206120706f6463617374207472616e736372697074206c696e6520746f206a756d70206469726563746c7920746f2069742e0a2a204869646520416e64726f69642073797374656d206261727320647572696e672066756c6c73637265656e20596f755475626520706c61796261636b2e0a0a2a2a44696374696f6e61727920616e642062726f777365722a2a0a0a2a20557365206c697665204f435220616e642064696374696f6e617279206c6f6f6b757020696e2074686520416e64726f69642062726f777365722e0a2a204170706c7920796f7572207363726970742066696c7465727320746f2062726f77736572206c6f6f6b7570732e0a2a2053686f7720726563656e7420736561726368657320696e6c696e6520696e207468652044696374696f6e617279207768656e20656e61626c65642e0a0a2a2a41707020616e642073796e632a2a0a0a2a2055736520746865206465736b746f70206e617669676174696f6e207261696c20696e20506f64636173747320616e642073656520612063656e746572656420466c6173686361726473206465636b206c6973742e0a2a204b65657020766f636162756c61727920656469747320746f67657468657220647572696e672073796e6320616e6420636865636b20666f7220636f6e666c696374696e67207265766973696f6e732e0a2a204869646520746865206475706c6963617465204261636b20636f6e74726f6c20696e2073706c69742d70616e652053657474696e67732e0a0a2a2a4d616e6174616e2042726f7773657220457874656e73696f6e2a2a0a0a2a204b6565702073657474696e6773206e617669676174696f6e2061636365737369626c6520617420646966666572656e742077696e646f772073697a657320616e64207a6f6f6d206c6576656c732e0a2a204b65657020766964656f2073686f7274637574732066726f6d20696e74657272757074696e6720636172642065646974696e672e0a0a2a2a446f776e6c6f61643a2a2a2068747470733a2f2f6769746875622e636f6d2f4b6f6c62794d4c2f4d616e6174616e2f72656c65617365732f7461672f76362e342e31360a -->
+
+
 ## Release v6.4.15
 
 ### Video and subtitles
