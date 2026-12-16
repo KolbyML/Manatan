@@ -119,6 +119,15 @@ jobs:
 
           ls -lh *.tar.gz
 
+      - name: Configure Docker for this job
+        run: |
+          set -euo pipefail
+          umask 077
+          config_dir="$(mktemp -d "$RUNNER_TEMP/manatan-docker.XXXXXX")"
+          # Keep Docker Hub pulls anonymous and add GHCR credentials only at login.
+          printf '%s\n' '{"auths":{"ghcr.io":{}}}' > "$config_dir/config.json"
+          printf 'DOCKER_CONFIG=%s\n' "$config_dir" >> "$GITHUB_ENV"
+
       - name: Verify Headless Startup
         run: |
           set -euo pipefail
