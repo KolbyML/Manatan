@@ -1,3 +1,51 @@
+## Release v6.4.18
+
+### Video and subtitles
+
+* Watch Netflix on Android with subtitle lookup, scene previews, and sentence audio capture.
+* Navigate video subtitle lookup with a controller and use learning shortcuts.
+* Keep YouTube playback responsive on iOS with long subtitle tracks.
+* Dismiss the subtitle import notification automatically after import.
+
+### Manga, novels, and dictionary
+
+* Import local manga folders and open the reader faster.
+* Prevent text clipping on later novel pages when using fractional margins.
+* Preserve iOS Screen Lookup history and keep selected words visible.
+* Look up complete words in browser dialogue that appears one character at a time.
+
+### Integrations and reliability
+
+* Preserve synced Jimaku keys when setup is left blank.
+* Stop retrying failed Android shares on every app launch.
+* Capture dictionary and novel font diagnostics with one opt-in setting.
+
+### Downloads
+
+| System | Architecture | Download |
+|:---:|:---:|:---|
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg" width="50" alt="macOS"/> | aarch64 | [Manatan-v6.4.18-Mac-Silicon.dmg](https://github.com/KolbyML/Manatan/releases/download/v6.4.18/Manatan-v6.4.18-Mac-Silicon.dmg) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg" width="50" alt="macOS"/> | x86_64 | [Manatan-v6.4.18-Mac-Intel.dmg](https://github.com/KolbyML/Manatan/releases/download/v6.4.18/Manatan-v6.4.18-Mac-Intel.dmg) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows8/windows8-original.svg" width="50" alt="Windows"/> | x86_64 | [ManatanSetup-v6.4.18-Windows-x64.exe](https://github.com/KolbyML/Manatan/releases/download/v6.4.18/ManatanSetup-v6.4.18-Windows-x64.exe) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" width="50" alt="Linux"/> | x86_64 | [manatan_6.4.18_amd64.deb](https://github.com/KolbyML/Manatan/releases/download/v6.4.18/manatan_6.4.18_amd64.deb) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" width="50" alt="Linux"/> | aarch64 | [manatan_6.4.18_arm64.deb](https://github.com/KolbyML/Manatan/releases/download/v6.4.18/manatan_6.4.18_arm64.deb) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg" width="50" alt="Android"/> | ARM64 | [Manatan-Android-ARM64-v6.4.18.apk](https://github.com/KolbyML/Manatan/releases/download/v6.4.18/Manatan-Android-ARM64-v6.4.18.apk) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg" width="50" alt="Android"/> | ARM32 | [Manatan-Android-ARM32-v6.4.18.apk](https://github.com/KolbyML/Manatan/releases/download/v6.4.18/Manatan-Android-ARM32-v6.4.18.apk) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg" width="50" alt="iOS"/> | arm64 | [Manatan-v6.4.18-iOS.ipa](https://github.com/KolbyML/Manatan/releases/download/v6.4.18/Manatan-v6.4.18-iOS.ipa) |
+| Chrome | all | [Manatan-v6.4.18-Chrome.zip](https://github.com/KolbyML/Manatan/releases/download/v6.4.18/Manatan-v6.4.18-Chrome.zip) |
+|Firefox|Desktop|[Install from Mozilla Add-ons](https://addons.mozilla.org/firefox/addon/manatan/)|
+
+- The manatan-app and manatan-launcher archives are updater payloads, not the normal manual install path.
+- The legacy Manatan archives are one-time migration assets for older clients.
+- Android requires Android 8.0 or newer. Choose ARM64 for a 64-bit Android system, or ARM32 for a 32-bit Android system.
+- ARM32 support is experimental.
+- Chrome extension updates are subject to Google review; a release ZIP does not mean the store update is live.
+- Firefox store updates require Mozilla validation/review. The Firefox ZIP is an unsigned submission package, not an installable signed XPI; use the AMO listing.
+- Checksums: [Checksums.sha256](https://github.com/KolbyML/Manatan/releases/download/v6.4.18/Checksums.sha256)
+
+<!-- manatan-approved-discord-v1 2a2a4d616e6174616e2076362e342e31382a2a0a0a2a2a566964656f20616e64207375627469746c65732a2a0a0a2a205761746368204e6574666c6978206f6e20416e64726f69642077697468207375627469746c65206c6f6f6b75702c207363656e652070726576696577732c20616e642073656e74656e636520617564696f20636170747572652e0a2a204e6176696761746520766964656f207375627469746c65206c6f6f6b75702077697468206120636f6e74726f6c6c657220616e6420757365206c6561726e696e672073686f7274637574732e0a2a204b65657020596f755475626520706c61796261636b20726573706f6e73697665206f6e20694f532077697468206c6f6e67207375627469746c6520747261636b732e0a2a204469736d69737320746865207375627469746c6520696d706f7274206e6f74696669636174696f6e206175746f6d61746963616c6c7920616674657220696d706f72742e0a0a2a2a4d616e67612c206e6f76656c732c20616e642064696374696f6e6172792a2a0a0a2a20496d706f7274206c6f63616c206d616e676120666f6c6465727320616e64206f70656e2074686520726561646572206661737465722e0a2a2050726576656e74207465787420636c697070696e67206f6e206c61746572206e6f76656c207061676573207768656e207573696e67206672616374696f6e616c206d617267696e732e0a2a20507265736572766520694f532053637265656e204c6f6f6b757020686973746f727920616e64206b6565702073656c656374656420776f7264732076697369626c652e0a2a204c6f6f6b20757020636f6d706c65746520776f72647320696e2062726f77736572206469616c6f67756520746861742061707065617273206f6e652063686172616374657220617420612074696d652e0a0a2a2a496e746567726174696f6e7320616e642072656c696162696c6974792a2a0a0a2a2050726573657276652073796e636564204a696d616b75206b657973207768656e207365747570206973206c65667420626c616e6b2e0a2a2053746f70207265747279696e67206661696c656420416e64726f696420736861726573206f6e20657665727920617070206c61756e63682e0a2a20436170747572652064696374696f6e61727920616e64206e6f76656c20666f6e7420646961676e6f73746963732077697468206f6e65206f70742d696e2073657474696e672e0a0a2a2a446f776e6c6f61643a2a2a2068747470733a2f2f6769746875622e636f6d2f4b6f6c62794d4c2f4d616e6174616e2f72656c65617365732f7461672f76362e342e31380a -->
+
+
 ## Release v6.4.17
 
 ### Classroom and learning
