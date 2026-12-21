@@ -57,15 +57,20 @@ iPhone・iPad 向けベータ版は TestFlight で利用できます。招待を
 
 ## アプリのスクリーンショットをもっと見る
 
-<p align="center">
-  <a href="../../docs/assets/screenshots/dark/lookup.png"><img src="../../docs/assets/screenshots/readme/lookup.webp" width="220" alt="Manatan: JMdict / EPUB"></a>
-  <a href="../../docs/assets/screenshots/dark/manga.png"><img src="../../docs/assets/screenshots/readme/manga.webp" width="220" alt="Manatan: Pepper &amp; Carrot / OCR"></a>
-  <a href="../../docs/assets/screenshots/dark/books.png"><img src="../../docs/assets/screenshots/readme/books.webp" width="220" alt="Manatan: EPUB"></a>
-</p>
-<p align="center">
-  <a href="../../docs/assets/screenshots/dark/podcasts.png"><img src="../../docs/assets/screenshots/readme/podcasts.webp" width="220" alt="Manatan: Nihongo con Teppei"></a>
-  <a href="../../docs/assets/screenshots/dark/video-library.png"><img src="../../docs/assets/screenshots/readme/video-library.webp" width="220" alt="Manatan: Big Buck Bunny"></a>
-</p>
+| Manatan | Desktop (macOS) | Mobile (iPhone) |
+| :--- | :---: | :---: |
+| **Home** | <a href="../../docs/assets/screenshots/tour/desktop-tour-home.webp"><img src="../../docs/assets/screenshots/tour/desktop-tour-home.webp" width="510" alt="Home · macOS"></a> | <a href="../../docs/assets/screenshots/tour/ios-tour-home.webp"><img src="../../docs/assets/screenshots/tour/ios-tour-home.webp" width="142" alt="Home · iPhone"></a> |
+| **Videos** | <a href="../../docs/assets/screenshots/tour/desktop-tour-videos.webp"><img src="../../docs/assets/screenshots/tour/desktop-tour-videos.webp" width="510" alt="Videos · macOS"></a> | <a href="../../docs/assets/screenshots/tour/ios-tour-videos.webp"><img src="../../docs/assets/screenshots/tour/ios-tour-videos.webp" width="142" alt="Videos · iPhone"></a> |
+| **Manga** | <a href="../../docs/assets/screenshots/tour/desktop-tour-manga.webp"><img src="../../docs/assets/screenshots/tour/desktop-tour-manga.webp" width="510" alt="Manga · macOS"></a> | <a href="../../docs/assets/screenshots/tour/ios-tour-manga.webp"><img src="../../docs/assets/screenshots/tour/ios-tour-manga.webp" width="142" alt="Manga · iPhone"></a> |
+| **Books** | <a href="../../docs/assets/screenshots/tour/desktop-tour-books.webp"><img src="../../docs/assets/screenshots/tour/desktop-tour-books.webp" width="510" alt="Books · macOS"></a> | <a href="../../docs/assets/screenshots/tour/ios-tour-books.webp"><img src="../../docs/assets/screenshots/tour/ios-tour-books.webp" width="142" alt="Books · iPhone"></a> |
+| **Browse** | <a href="../../docs/assets/screenshots/tour/desktop-tour-browse.webp"><img src="../../docs/assets/screenshots/tour/desktop-tour-browse.webp" width="510" alt="Browse · macOS"></a> | <a href="../../docs/assets/screenshots/tour/ios-tour-browse.webp"><img src="../../docs/assets/screenshots/tour/ios-tour-browse.webp" width="142" alt="Browse · iPhone"></a> |
+| **Podcasts** | <a href="../../docs/assets/screenshots/tour/desktop-tour-podcasts.webp"><img src="../../docs/assets/screenshots/tour/desktop-tour-podcasts.webp" width="510" alt="Podcasts · macOS"></a> | <a href="../../docs/assets/screenshots/tour/ios-tour-podcasts.webp"><img src="../../docs/assets/screenshots/tour/ios-tour-podcasts.webp" width="142" alt="Podcasts · iPhone"></a> |
+| **Browser** | <a href="../../docs/assets/screenshots/tour/desktop-tour-browser.webp"><img src="../../docs/assets/screenshots/tour/desktop-tour-browser.webp" width="510" alt="Browser · macOS"></a> | <a href="../../docs/assets/screenshots/tour/ios-tour-browser.webp"><img src="../../docs/assets/screenshots/tour/ios-tour-browser.webp" width="142" alt="Browser · iPhone"></a> |
+| **YouTube** | <a href="../../docs/assets/screenshots/tour/desktop-tour-youtube.webp"><img src="../../docs/assets/screenshots/tour/desktop-tour-youtube.webp" width="510" alt="YouTube · macOS"></a> | <a href="../../docs/assets/screenshots/tour/ios-tour-youtube.webp"><img src="../../docs/assets/screenshots/tour/ios-tour-youtube.webp" width="142" alt="YouTube · iPhone"></a> |
+| **Netflix** | <a href="../../docs/assets/screenshots/tour/desktop-tour-netflix.webp"><img src="../../docs/assets/screenshots/tour/desktop-tour-netflix.webp" width="510" alt="Netflix · macOS"></a> | <a href="../../docs/assets/screenshots/tour/ios-tour-netflix.webp"><img src="../../docs/assets/screenshots/tour/ios-tour-netflix.webp" width="142" alt="Netflix · iPhone"></a> |
+| **Flashcards** | <a href="../../docs/assets/screenshots/tour/desktop-tour-flashcards.webp"><img src="../../docs/assets/screenshots/tour/desktop-tour-flashcards.webp" width="510" alt="Flashcards · macOS"></a> | <a href="../../docs/assets/screenshots/tour/ios-tour-flashcards.webp"><img src="../../docs/assets/screenshots/tour/ios-tour-flashcards.webp" width="142" alt="Flashcards · iPhone"></a> |
+| **More** | <a href="../../docs/assets/screenshots/tour/desktop-tour-more.webp"><img src="../../docs/assets/screenshots/tour/desktop-tour-more.webp" width="510" alt="More · macOS"></a> | <a href="../../docs/assets/screenshots/tour/ios-tour-more.webp"><img src="../../docs/assets/screenshots/tour/ios-tour-more.webp" width="142" alt="More · iPhone"></a> |
+| **Settings** | <a href="../../docs/assets/screenshots/tour/desktop-tour-settings.webp"><img src="../../docs/assets/screenshots/tour/desktop-tour-settings.webp" width="510" alt="Settings · macOS"></a> | <a href="../../docs/assets/screenshots/tour/ios-tour-settings.webp"><img src="../../docs/assets/screenshots/tour/ios-tour-settings.webp" width="142" alt="Settings · iPhone"></a> |
 
 実際のアプリにコンテンツをインポートして撮影した画像です。作品がアプリに付属するわけではありません。 [スクリーンショットのクレジット](../../docs/assets/screenshots/dark/CREDITS.txt).
 

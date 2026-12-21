@@ -20,3 +20,54 @@ Film source: https://download.blender.org/demo/movies/BBB/bbb_sunflower_1080p_30
 The silent HD review excerpt has original Japanese descriptive captions by Manatan. The poster is displayed as an imported library cover; the captures are uniformly scaled without retouching app pixels. No endorsement is implied.
 
 Screenshots show imported content, not a claim that these titles are bundled with Manatan.
+
+Home and About gallery (December 2026)
+Captured in the full macOS app (6.4.13) with a separate local library and
+the Manatan iOS Simulator build launched from Xcode's Manatan scheme.
+The Mac app window was 1440 × 900 points (2880 × 1800 Retina pixels).
+Both apps used dark mode. Navigation and library states are shown as rendered.
+The desktop stills exclude the macOS title bar. Screenshots are encoded as WebP.
+
+Home and Manga show Japanese editions of Pepper & Carrot, episodes 1–8,
+by David Revoy and the Japanese translation team, CC BY 4.0.
+https://www.peppercarrot.com/ja/webcomics/index.html
+https://creativecommons.org/licenses/by/4.0/
+
+Video shows Big Buck Bunny, the Sintel trailer and Tears of Steel.
+Blender Foundation and the Blender Studio artists, CC BY 3.0.
+https://studio.blender.org/films/big-buck-bunny/
+https://studio.blender.org/films/sintel/
+https://studio.blender.org/films/tears-of-steel/
+https://creativecommons.org/licenses/by/3.0/
+
+Podcasts shows LibriVox audiobooks and their feed artwork.
+https://librivox.org/rss/200
+https://librivox.org/rss/253
+https://librivox.org/rss/271
+https://librivox.org/rss/133
+https://librivox.org/rss/628
+https://librivox.org/rss/449
+
+Netflix on iPhone shows the public One Piece title in Manatan’s Netflix integration. Desktop
+shows Netflix’s Japanese catalog in Brave.
+https://www.netflix.com/browse/original-audio/107554/ja
+https://www.netflix.com/title/80107103
+The desktop Browser preview shows a JMdict lookup in the Manatan extension
+on Japanese Wikipedia in Chrome. Article text by Wikipedia contributors,
+“サクラ” (CC BY-SA 4.0). Screenshot cropped and testing banner omitted.
+https://ja.wikipedia.org/wiki/サクラ
+https://creativecommons.org/licenses/by-sa/4.0/
+The desktop YouTube preview shows the full Manatan transcript in Chrome
+in theater mode, with the testing banner omitted. The iPhone Browser preview shows the same video
+in Manatan’s browser. The iPhone YouTube preview uses the
+existing iOS simulator lookup still. Dictionary data from JMdict (EDRDG).
+NihongoDekita Podcast, Ep.9 コンビニで何買う？
+https://www.youtube.com/watch?v=K8naRHQcQm8
+
+Project Gutenberg book covers.
+https://www.gutenberg.org/ebooks/45933
+https://www.gutenberg.org/ebooks/31757
+https://www.gutenberg.org/ebooks/4018
+https://www.gutenberg.org/ebooks/27456
+https://www.gutenberg.org/ebooks/55473
+https://www.gutenberg.org/ebooks/34084
