@@ -1,3 +1,54 @@
+## Release v6.4.21
+
+### Reader & Content
+- Added PDF page controls that preserve zoom levels while turning pages.
+- Enabled text selection and saved highlights directly in the PDF reader.
+- Readers can now adjust dictionary popup opacity and background blur.
+- Separated manga OCR menu actions from general reader gestures.
+- Improved Italian lookups to find the tapped word after elided articles.
+- Browser OCR now displays during website fullscreen mode.
+- Tapping inside a selected browser URL now places the cursor accurately.
+
+### Video & Subtitles
+- Subtitle navigation now continues cleanly across overlapping and simultaneous lines.
+- Improved game controller defaults and word status shortcuts in the video player.
+- Maintained immersion time tracking during visible desktop video playback when window focus changes.
+- Android subtitle lookups now stay functional after using Alt+Tab.
+- Separated imported episode removal from local file deletion.
+
+### Dictionary & Learning
+- Learn navigation now keeps progress separated by language and adds direct course access from the navbar.
+- Learning profiles, lessons, and mining templates now resume reliably across devices.
+- Simplified student assignments and configured quizzes to open after the last assigned page.
+- Respect dictionary height settings during landscape Screen Lookup.
+- Dictionary lookups and focus remain stable when exiting the reader.
+
+### Downloads
+
+| System | Architecture | Download |
+|:---:|:---:|:---|
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg" width="50" alt="macOS"/> | aarch64 | [Manatan-v6.4.21-Mac-Silicon.dmg](https://github.com/KolbyML/Manatan/releases/download/v6.4.21/Manatan-v6.4.21-Mac-Silicon.dmg) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg" width="50" alt="macOS"/> | x86_64 | [Manatan-v6.4.21-Mac-Intel.dmg](https://github.com/KolbyML/Manatan/releases/download/v6.4.21/Manatan-v6.4.21-Mac-Intel.dmg) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows8/windows8-original.svg" width="50" alt="Windows"/> | x86_64 | [ManatanSetup-v6.4.21-Windows-x64.exe](https://github.com/KolbyML/Manatan/releases/download/v6.4.21/ManatanSetup-v6.4.21-Windows-x64.exe) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" width="50" alt="Linux"/> | x86_64 | [manatan_6.4.21_amd64.deb](https://github.com/KolbyML/Manatan/releases/download/v6.4.21/manatan_6.4.21_amd64.deb) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" width="50" alt="Linux"/> | aarch64 | [manatan_6.4.21_arm64.deb](https://github.com/KolbyML/Manatan/releases/download/v6.4.21/manatan_6.4.21_arm64.deb) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg" width="50" alt="Android"/> | ARM64 | [Manatan-Android-ARM64-v6.4.21.apk](https://github.com/KolbyML/Manatan/releases/download/v6.4.21/Manatan-Android-ARM64-v6.4.21.apk) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg" width="50" alt="Android"/> | ARM32 | [Manatan-Android-ARM32-v6.4.21.apk](https://github.com/KolbyML/Manatan/releases/download/v6.4.21/Manatan-Android-ARM32-v6.4.21.apk) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg" width="50" alt="iOS"/> | arm64 | [Manatan-v6.4.21-iOS.ipa](https://github.com/KolbyML/Manatan/releases/download/v6.4.21/Manatan-v6.4.21-iOS.ipa) |
+| Chrome | all | [Manatan-v6.4.21-Chrome.zip](https://github.com/KolbyML/Manatan/releases/download/v6.4.21/Manatan-v6.4.21-Chrome.zip) |
+|Firefox|Desktop|[Install from Mozilla Add-ons](https://addons.mozilla.org/firefox/addon/manatan/)|
+
+- The manatan-app and manatan-launcher archives are updater payloads, not the normal manual install path.
+- The legacy Manatan archives are one-time migration assets for older clients.
+- Android requires Android 8.0 or newer. Choose ARM64 for a 64-bit Android system, or ARM32 for a 32-bit Android system.
+- ARM32 support is experimental.
+- Chrome extension updates are subject to Google review; a release ZIP does not mean the store update is live.
+- Firefox store updates require Mozilla validation/review. The Firefox ZIP is an unsigned submission package, not an installable signed XPI; use the AMO listing.
+- Checksums: [Checksums.sha256](https://github.com/KolbyML/Manatan/releases/download/v6.4.21/Checksums.sha256)
+
+<!-- manatan-approved-discord-v1 2a2a4d616e6174616e2076362e342e32312a2a0a0a2a2a526561646572202620436f6e74656e742a2a0a2d20416464656420504446207061676520636f6e74726f6c732074686174207072657365727665207a6f6f6d206c6576656c73207768696c65207475726e696e672070616765732e0a2d20456e61626c656420746578742073656c656374696f6e20616e6420736176656420686967686c6967687473206469726563746c7920696e2074686520504446207265616465722e0a2d20526561646572732063616e206e6f772061646a7573742064696374696f6e61727920706f707570206f70616369747920616e64206261636b67726f756e6420626c75722e0a2d20536570617261746564206d616e6761204f4352206d656e7520616374696f6e732066726f6d2067656e6572616c207265616465722067657374757265732e0a2d20496d70726f766564204974616c69616e206c6f6f6b75707320746f2066696e64207468652074617070656420776f726420616674657220656c696465642061727469636c65732e0a2d2042726f77736572204f4352206e6f7720646973706c61797320647572696e6720776562736974652066756c6c73637265656e206d6f64652e0a2d2054617070696e6720696e7369646520612073656c65637465642062726f777365722055524c206e6f7720706c616365732074686520637572736f722061636375726174656c792e0a0a2a2a566964656f2026205375627469746c65732a2a0a2d205375627469746c65206e617669676174696f6e206e6f7720636f6e74696e75657320636c65616e6c79206163726f7373206f7665726c617070696e6720616e642073696d756c74616e656f7573206c696e65732e0a2d20496d70726f7665642067616d6520636f6e74726f6c6c65722064656661756c747320616e6420776f7264207374617475732073686f72746375747320696e2074686520766964656f20706c617965722e0a2d204d61696e7461696e656420696d6d657273696f6e2074696d6520747261636b696e6720647572696e672076697369626c65206465736b746f7020766964656f20706c61796261636b207768656e2077696e646f7720666f637573206368616e6765732e0a2d20416e64726f6964207375627469746c65206c6f6f6b757073206e6f7720737461792066756e6374696f6e616c206166746572207573696e6720416c742b5461622e0a2d2053657061726174656420696d706f7274656420657069736f64652072656d6f76616c2066726f6d206c6f63616c2066696c652064656c6574696f6e2e0a0a2a2a44696374696f6e6172792026204c6561726e696e672a2a0a2d204c6561726e206e617669676174696f6e206e6f77206b656570732070726f677265737320736570617261746564206279206c616e677561676520616e6420616464732064697265637420636f75727365206163636573732066726f6d20746865206e61766261722e0a2d204c6561726e696e672070726f66696c65732c206c6573736f6e732c20616e64206d696e696e672074656d706c61746573206e6f7720726573756d652072656c6961626c79206163726f737320646576696365732e0a2d2053696d706c69666965642073747564656e742061737369676e6d656e747320616e6420636f6e66696775726564207175697a7a657320746f206f70656e20616674657220746865206c6173742061737369676e656420706167652e0a2d20526573706563742064696374696f6e617279206865696768742073657474696e677320647572696e67206c616e6473636170652053637265656e204c6f6f6b75702e0a2d2044696374696f6e617279206c6f6f6b75707320616e6420666f6375732072656d61696e20737461626c65207768656e2065786974696e6720746865207265616465722e0a0a2a2a446f776e6c6f61643a2a2a2068747470733a2f2f6769746875622e636f6d2f4b6f6c62794d4c2f4d616e6174616e2f72656c65617365732f7461672f76362e342e32310a -->
+
+
 ## Release v6.4.20
 
 ### Subtitles & Video Playback
