@@ -6,7 +6,7 @@ const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const locales=JSON.parse(await readFile(path.join(root,'scripts/readme-locales.json'),'utf8'));
 const names={en:'English','zh-CN':'简体中文','zh-Hant':'繁體中文',ja:'日本語',ko:'한국어',es:'Español',fr:'Français',de:'Deutsch','pt-BR':'Português',ru:'Русский',vi:'Tiếng Việt',th:'ภาษาไทย',id:'Bahasa Indonesia',it:'Italiano',nl:'Nederlands',tr:'Türkçe',ar:'العربية'};
 const urls={download:'https://manatan.com/download',discord:'https://discord.gg/tDAtpPN8KK',releases:'https://github.com/KolbyML/Manatan/releases/latest',appStore:'https://apps.apple.com/app/manatan/id6756917436',flatpak:'https://kolbyml.github.io/Manatan/',guide:'https://manatan.com/blog/getting-started-manatan',docs:'https://manatan.com/docs',troubleshooting:'https://manatan.com/docs/guides/troubleshooting',plans:'https://manatan.com/support',issues:'https://github.com/KolbyML/Manatan/issues'};
-const projects='- [Suwayomi Server](https://github.com/Suwayomi/Suwayomi-Server)\n- [Suwayomi WebUI](https://github.com/Suwayomi/Suwayomi-WebUI)\n- [hoshidicts](https://github.com/Manhhao/hoshidicts/tree/main-mit)';
+const projects='- [Suwayomi WebUI](https://github.com/Suwayomi/Suwayomi-WebUI)\n- [hoshidicts](https://github.com/Manhhao/hoshidicts/tree/main-mit)';
 const link=(text,url)=>`[${text}](${url})`;
 const attribute=(text)=>text.replaceAll('&','&amp;').replaceAll('"','&quot;');
 const badge=(label,color,url)=>link(`![${label}](https://img.shields.io/badge/${encodeURIComponent(label).replaceAll('-','--')}-${color}?style=for-the-badge)`,url);

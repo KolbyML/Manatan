@@ -80,7 +80,6 @@ Echte App-Screenshots mit importierten Inhalten, kein mitgelieferter Medienkatal
 
 ## Referenzen und Danksagungen
 
-- [Suwayomi Server](https://github.com/Suwayomi/Suwayomi-Server)
 - [Suwayomi WebUI](https://github.com/Suwayomi/Suwayomi-WebUI)
 - [hoshidicts](https://github.com/Manhhao/hoshidicts/tree/main-mit)
 

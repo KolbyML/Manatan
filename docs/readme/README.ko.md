@@ -80,7 +80,6 @@ iPhone과 iPad 베타 버전은 TestFlight에서 이용할 수 있습니다. 초
 
 ## 참고 프로젝트 및 감사의 말
 
-- [Suwayomi Server](https://github.com/Suwayomi/Suwayomi-Server)
 - [Suwayomi WebUI](https://github.com/Suwayomi/Suwayomi-WebUI)
 - [hoshidicts](https://github.com/Manhhao/hoshidicts/tree/main-mit)
 

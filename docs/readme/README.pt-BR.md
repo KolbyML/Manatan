@@ -80,7 +80,6 @@ Capturas reais com conteúdo importado, não um catálogo incluído no app. [Cr�
 
 ## Referências e agradecimentos
 
-- [Suwayomi Server](https://github.com/Suwayomi/Suwayomi-Server)
 - [Suwayomi WebUI](https://github.com/Suwayomi/Suwayomi-WebUI)
 - [hoshidicts](https://github.com/Manhhao/hoshidicts/tree/main-mit)
 

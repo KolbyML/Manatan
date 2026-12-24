@@ -82,7 +82,6 @@
 
 ## المراجع والشكر
 
-- [Suwayomi Server](https://github.com/Suwayomi/Suwayomi-Server)
 - [Suwayomi WebUI](https://github.com/Suwayomi/Suwayomi-WebUI)
 - [hoshidicts](https://github.com/Manhhao/hoshidicts/tree/main-mit)
 

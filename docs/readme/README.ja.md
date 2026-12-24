@@ -80,7 +80,6 @@ iPhone・iPad 向けベータ版は TestFlight で利用できます。招待を
 
 ## 参考プロジェクトと謝辞
 
-- [Suwayomi Server](https://github.com/Suwayomi/Suwayomi-Server)
 - [Suwayomi WebUI](https://github.com/Suwayomi/Suwayomi-WebUI)
 - [hoshidicts](https://github.com/Manhhao/hoshidicts/tree/main-mit)
 

@@ -80,7 +80,6 @@ Bộ cài cho máy tính và Android cũng có trên [GitHub Releases](https://g
 
 ## Tài liệu tham khảo và lời cảm ơn
 
-- [Suwayomi Server](https://github.com/Suwayomi/Suwayomi-Server)
 - [Suwayomi WebUI](https://github.com/Suwayomi/Suwayomi-WebUI)
 - [hoshidicts](https://github.com/Manhhao/hoshidicts/tree/main-mit)
 

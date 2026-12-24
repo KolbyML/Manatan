@@ -80,7 +80,6 @@ Captures réelles avec du contenu importé, et non un catalogue fourni avec l’
 
 ## Références et remerciements
 
-- [Suwayomi Server](https://github.com/Suwayomi/Suwayomi-Server)
 - [Suwayomi WebUI](https://github.com/Suwayomi/Suwayomi-WebUI)
 - [hoshidicts](https://github.com/Manhhao/hoshidicts/tree/main-mit)
 

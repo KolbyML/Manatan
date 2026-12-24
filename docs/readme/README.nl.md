@@ -80,7 +80,6 @@ Echte schermafbeeldingen met geïmporteerde inhoud, geen meegeleverde mediacatal
 
 ## Referenties en dankbetuigingen
 
-- [Suwayomi Server](https://github.com/Suwayomi/Suwayomi-Server)
 - [Suwayomi WebUI](https://github.com/Suwayomi/Suwayomi-WebUI)
 - [hoshidicts](https://github.com/Manhhao/hoshidicts/tree/main-mit)
 

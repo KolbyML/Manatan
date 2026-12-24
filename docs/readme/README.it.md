@@ -80,7 +80,6 @@ Schermate reali con contenuti importati, non un catalogo incluso nell’app. [Cr
 
 ## Riferimenti e ringraziamenti
 
-- [Suwayomi Server](https://github.com/Suwayomi/Suwayomi-Server)
 - [Suwayomi WebUI](https://github.com/Suwayomi/Suwayomi-WebUI)
 - [hoshidicts](https://github.com/Manhhao/hoshidicts/tree/main-mit)
 

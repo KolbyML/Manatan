@@ -80,7 +80,6 @@ Genuine app screenshots with imported content, not a bundled media catalog. [Scr
 
 ## References and acknowledgements
 
-- [Suwayomi Server](https://github.com/Suwayomi/Suwayomi-Server)
 - [Suwayomi WebUI](https://github.com/Suwayomi/Suwayomi-WebUI)
 - [hoshidicts](https://github.com/Manhhao/hoshidicts/tree/main-mit)
 

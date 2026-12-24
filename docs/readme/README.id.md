@@ -80,7 +80,6 @@ Tangkapan layar aplikasi asli dengan konten yang diimpor, bukan katalog bawaan a
 
 ## Referensi dan ucapan terima kasih
 
-- [Suwayomi Server](https://github.com/Suwayomi/Suwayomi-Server)
 - [Suwayomi WebUI](https://github.com/Suwayomi/Suwayomi-WebUI)
 - [hoshidicts](https://github.com/Manhhao/hoshidicts/tree/main-mit)
 

@@ -80,7 +80,6 @@ iPhone 和 iPad 测试版通过 TestFlight 提供。请[加入 Discord](https://
 
 ## 参考与致谢
 
-- [Suwayomi Server](https://github.com/Suwayomi/Suwayomi-Server)
 - [Suwayomi WebUI](https://github.com/Suwayomi/Suwayomi-WebUI)
 - [hoshidicts](https://github.com/Manhhao/hoshidicts/tree/main-mit)
 
