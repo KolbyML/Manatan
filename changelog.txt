@@ -1,3 +1,46 @@
+## Release v6.4.25
+
+### Media & Source Integrations
+- Added support for Jellyfin manga, novels, audiobooks, and podcasts using shared server settings.
+- Restored video playback from extensions and reduced startup times.
+- Retained full episodes when viewing media in the browser.
+- Restored access to protected manga chapters and made them open faster.
+
+### Reader Improvements
+- Reduced loading times in the reader.
+- Added back and forward navigation controls to the novel reader margins while respecting device safe areas.
+
+### Desktop & Platform Stability
+- Added a recovery option when the desktop app fails to start.
+- Prevented application crashes on Linux when starting with Discord Rich Presence enabled.
+- Made it safer to rebuild Windows runtime components.
+
+### Downloads
+
+| System | Architecture | Download |
+|:---:|:---:|:---|
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg" width="50" alt="macOS"/> | aarch64 | [Manatan-v6.4.25-Mac-Silicon.dmg](https://github.com/KolbyML/Manatan/releases/download/v6.4.25/Manatan-v6.4.25-Mac-Silicon.dmg) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg" width="50" alt="macOS"/> | x86_64 | [Manatan-v6.4.25-Mac-Intel.dmg](https://github.com/KolbyML/Manatan/releases/download/v6.4.25/Manatan-v6.4.25-Mac-Intel.dmg) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows8/windows8-original.svg" width="50" alt="Windows"/> | x86_64 | [ManatanSetup-v6.4.25-Windows-x64.exe](https://github.com/KolbyML/Manatan/releases/download/v6.4.25/ManatanSetup-v6.4.25-Windows-x64.exe) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" width="50" alt="Linux"/> | x86_64 | [manatan_6.4.25_amd64.deb](https://github.com/KolbyML/Manatan/releases/download/v6.4.25/manatan_6.4.25_amd64.deb) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" width="50" alt="Linux"/> | aarch64 | [manatan_6.4.25_arm64.deb](https://github.com/KolbyML/Manatan/releases/download/v6.4.25/manatan_6.4.25_arm64.deb) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg" width="50" alt="Android"/> | ARM64 | [Manatan-Android-ARM64-v6.4.25.apk](https://github.com/KolbyML/Manatan/releases/download/v6.4.25/Manatan-Android-ARM64-v6.4.25.apk) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg" width="50" alt="Android"/> | ARM32 | [Manatan-Android-ARM32-v6.4.25.apk](https://github.com/KolbyML/Manatan/releases/download/v6.4.25/Manatan-Android-ARM32-v6.4.25.apk) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg" width="50" alt="iOS"/> | arm64 | [Manatan-v6.4.25-iOS.ipa](https://github.com/KolbyML/Manatan/releases/download/v6.4.25/Manatan-v6.4.25-iOS.ipa) |
+| Chrome | all | [Manatan-v6.4.25-Chrome.zip](https://github.com/KolbyML/Manatan/releases/download/v6.4.25/Manatan-v6.4.25-Chrome.zip) |
+|Firefox|Desktop|[Install from Mozilla Add-ons](https://addons.mozilla.org/firefox/addon/manatan/)|
+
+- The manatan-app and manatan-launcher archives are updater payloads, not the normal manual install path.
+- The legacy Manatan archives are one-time migration assets for older clients.
+- Android requires Android 8.0 or newer. Choose ARM64 for a 64-bit Android system, or ARM32 for a 32-bit Android system.
+- ARM32 support is experimental.
+- Chrome extension updates are subject to Google review; a release ZIP does not mean the store update is live.
+- Firefox store updates require Mozilla validation/review. The Firefox ZIP is an unsigned submission package, not an installable signed XPI; use the AMO listing.
+- Checksums: [Checksums.sha256](https://github.com/KolbyML/Manatan/releases/download/v6.4.25/Checksums.sha256)
+
+<!-- manatan-approved-discord-v1 2a2a4d616e6174616e2076362e342e32352a2a0a0a2a2a4d65646961202620536f7572636520496e746567726174696f6e732a2a0a2d20416464656420737570706f727420666f72204a656c6c7966696e206d616e67612c206e6f76656c732c20617564696f626f6f6b732c20616e6420706f646361737473207573696e6720736861726564207365727665722073657474696e67732e0a2d20526573746f72656420766964656f20706c61796261636b2066726f6d20657874656e73696f6e7320616e64207265647563656420737461727475702074696d65732e0a2d2052657461696e65642066756c6c20657069736f646573207768656e2076696577696e67206d6564696120696e207468652062726f777365722e0a2d20526573746f7265642061636365737320746f2070726f746563746564206d616e676120636861707465727320616e64206d616465207468656d206f70656e206661737465722e0a0a2a2a52656164657220496d70726f76656d656e74732a2a0a2d2052656475636564206c6f6164696e672074696d657320696e20746865207265616465722e0a2d204164646564206261636b20616e6420666f7277617264206e617669676174696f6e20636f6e74726f6c7320746f20746865206e6f76656c20726561646572206d617267696e73207768696c652072657370656374696e672064657669636520736166652061726561732e0a0a2a2a4465736b746f70202620506c6174666f726d2053746162696c6974792a2a0a2d2041646465642061207265636f76657279206f7074696f6e207768656e20746865206465736b746f7020617070206661696c7320746f2073746172742e0a2d2050726576656e746564206170706c69636174696f6e2063726173686573206f6e204c696e7578207768656e207374617274696e67207769746820446973636f726420526963682050726573656e636520656e61626c65642e0a2d204d61646520697420736166657220746f2072656275696c642057696e646f77732072756e74696d6520636f6d706f6e656e74732e0a0a2a2a446f776e6c6f61643a2a2a2068747470733a2f2f6769746875622e636f6d2f4b6f6c62794d4c2f4d616e6174616e2f72656c65617365732f7461672f76362e342e32350a -->
+
+
 ## Release v6.4.24
 
 ### Reader & Media Improvements
