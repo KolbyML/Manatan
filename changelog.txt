@@ -1,3 +1,43 @@
+## Release v6.4.27
+
+### Playback & Study Improvements
+- Include adjacent subtitle audio and support precise trimming directly in the flashcard editor.
+- Open flashcard settings directly from any dictionary popup.
+- Keep subtitle dictionary lookups in sync when navigating with a D-pad.
+- Pause background audio automatically when starting video playback on Android.
+- Exit fullscreen video with a single Android back gesture, and preserve video search results when swiping back from title details.
+- Add Android video decoder settings and enable software AV1 playback for Pixel 9a.
+- Match subtitle episodes separated by underscores and display their providers.
+
+### Browser App
+- Display cover art, website images, study stats, and backups in the browser app on any device.
+
+### Platform Updates
+- Add Discord Rich Presence on Android and iOS with optional account linking.
+- Keep Linux Screen Lookup popups open until rendering completes.
+
+### Downloads
+
+| System | Architecture | Download |
+|:---:|:---:|:---|
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg" width="50" alt="macOS"/> | aarch64 | [Manatan-v6.4.27-Mac-Silicon.dmg](https://github.com/KolbyML/Manatan/releases/download/v6.4.27/Manatan-v6.4.27-Mac-Silicon.dmg) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg" width="50" alt="macOS"/> | x86_64 | [Manatan-v6.4.27-Mac-Intel.dmg](https://github.com/KolbyML/Manatan/releases/download/v6.4.27/Manatan-v6.4.27-Mac-Intel.dmg) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows8/windows8-original.svg" width="50" alt="Windows"/> | x86_64 | [ManatanSetup-v6.4.27-Windows-x64.exe](https://github.com/KolbyML/Manatan/releases/download/v6.4.27/ManatanSetup-v6.4.27-Windows-x64.exe) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" width="50" alt="Linux"/> | x86_64 | [manatan_6.4.27_amd64.deb](https://github.com/KolbyML/Manatan/releases/download/v6.4.27/manatan_6.4.27_amd64.deb) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" width="50" alt="Linux"/> | aarch64 | [manatan_6.4.27_arm64.deb](https://github.com/KolbyML/Manatan/releases/download/v6.4.27/manatan_6.4.27_arm64.deb) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg" width="50" alt="Android"/> | ARM64 | [Manatan-Android-ARM64-v6.4.27.apk](https://github.com/KolbyML/Manatan/releases/download/v6.4.27/Manatan-Android-ARM64-v6.4.27.apk) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg" width="50" alt="Android"/> | ARM32 | [Manatan-Android-ARM32-v6.4.27.apk](https://github.com/KolbyML/Manatan/releases/download/v6.4.27/Manatan-Android-ARM32-v6.4.27.apk) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg" width="50" alt="iOS"/> | arm64 | [Manatan-v6.4.27-iOS.ipa](https://github.com/KolbyML/Manatan/releases/download/v6.4.27/Manatan-v6.4.27-iOS.ipa) |
+
+- The manatan-app and manatan-launcher archives are updater payloads, not the normal manual install path.
+- The legacy Manatan archives are one-time migration assets for older clients.
+- Android requires Android 8.0 or newer. Choose ARM64 for a 64-bit Android system, or ARM32 for a 32-bit Android system.
+- ARM32 support is experimental.
+- Checksums: [Checksums.sha256](https://github.com/KolbyML/Manatan/releases/download/v6.4.27/Checksums.sha256)
+
+<!-- manatan-approved-discord-v1 2a2a4d616e6174616e2076362e342e32372a2a0a0a2a2a506c61796261636b202620537475647920496d70726f76656d656e74732a2a0a2d20496e636c7564652061646a6163656e74207375627469746c6520617564696f20616e6420737570706f72742070726563697365207472696d6d696e67206469726563746c7920696e2074686520666c6173686361726420656469746f722e0a2d204f70656e20666c617368636172642073657474696e6773206469726563746c792066726f6d20616e792064696374696f6e61727920706f7075702e0a2d204b656570207375627469746c652064696374696f6e617279206c6f6f6b75707320696e2073796e63207768656e206e617669676174696e672077697468206120442d7061642e0a2d205061757365206261636b67726f756e6420617564696f206175746f6d61746963616c6c79207768656e207374617274696e6720766964656f20706c61796261636b206f6e20416e64726f69642e0a2d20457869742066756c6c73637265656e20766964656f207769746820612073696e676c6520416e64726f6964206261636b20676573747572652c20616e6420707265736572766520766964656f2073656172636820726573756c7473207768656e2073776970696e67206261636b2066726f6d207469746c652064657461696c732e0a2d2041646420416e64726f696420766964656f206465636f6465722073657474696e677320616e6420656e61626c6520736f6674776172652041563120706c61796261636b20666f7220506978656c2039612e0a2d204d61746368207375627469746c6520657069736f6465732073657061726174656420627920756e64657273636f72657320616e6420646973706c61792074686569722070726f7669646572732e0a0a2a2a42726f77736572204170702a2a0a2d20446973706c617920636f766572206172742c207765627369746520696d616765732c2073747564792073746174732c20616e64206261636b75707320696e207468652062726f7773657220617070206f6e20616e79206465766963652e0a0a2a2a506c6174666f726d20557064617465732a2a0a2d2041646420446973636f726420526963682050726573656e6365206f6e20416e64726f696420616e6420694f532077697468206f7074696f6e616c206163636f756e74206c696e6b696e672e0a2d204b656570204c696e75782053637265656e204c6f6f6b757020706f70757073206f70656e20756e74696c2072656e646572696e6720636f6d706c657465732e0a0a2a2a446f776e6c6f61643a2a2a2068747470733a2f2f6769746875622e636f6d2f4b6f6c62794d4c2f4d616e6174616e2f72656c65617365732f7461672f76362e342e32370a -->
+
+
 ## Release v6.4.25
 
 ### Media & Source Integrations
