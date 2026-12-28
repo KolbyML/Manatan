@@ -27,6 +27,24 @@
 
 ## Quick start
 
+**[Build and share with Cargo](crates/cargo-manatan/)**
+
+From the repository root, create an installable Flashcards panel with stable Rust.
+
+```sh
+cargo install --locked --path crates/cargo-manatan
+rustup target add wasm32-unknown-unknown
+cargo manatan new my-panel --kind flashcards
+cd my-panel
+cargo manatan package
+```
+
+Your project gets a store page automatically. You can also [publish multiple projects from all three SDKs in one store](crates/cargo-manatan/#publish-a-multi-project-store). Run `cargo manatan store preview` to preview [optional artwork, screenshots, sample cards and audio](crates/cargo-manatan/#optional-store-listing).
+
+Use [the publishing guide](crates/cargo-manatan/#publish-a-shared-project) to share a GitHub release. In compatible native builds, paste its repository into **More → Stores → Add** to install it and check for updates.
+
+[Sign a media extension](crates/cargo-manatan/#sign-a-media-extension) · [Share audio packs with one update link](crates/cargo-manatan/#publish-audio-with-one-update-link)
+
 [Download a standalone starter](examples/README.md#download-one-project) to build with the published SDKs without cloning this repository.
 
 <details>
@@ -51,8 +69,8 @@ Download a [prebuilt CLI](crates/manatan-audio-sdk/README.md#install-the-cli) or
 
 ```sh
 cargo install manatan-audio-sdk --locked
-mnaudio build clips.json voices.mnaudio
-mnaudio validate voices.mnaudio
+mnaudio build clips.json voices.manatanaudio
+mnaudio validate voices.manatanaudio
 ```
 
 </details>
@@ -60,14 +78,14 @@ mnaudio validate voices.mnaudio
 <details>
 <summary><strong>Look up a recording in Rust</strong></summary>
 
-Run `cargo add manatan-audio-sdk` in your Rust project. This example reads the original WebM bytes for 雪 from `voices.mnaudio`.
+Run `cargo add manatan-audio-sdk` in your Rust project. This example reads the original WebM bytes for 雪 from `voices.manatanaudio`.
 
 ```rust
 use manatan_audio_sdk::AudioPack;
 use std::{error::Error, path::Path};
 
 fn main() -> Result<(), Box<dyn Error>> {
-    let pack = AudioPack::open(Path::new("voices.mnaudio"))?
+    let pack = AudioPack::open(Path::new("voices.manatanaudio"))?
         .ok_or("Expected a Manatan audio pack")?;
     if let Some(id) = pack.lookup("雪", "ゆき")? {
         let bytes = pack.clip(id)?.ok_or("Missing recording")?;
@@ -83,9 +101,9 @@ fn main() -> Result<(), Box<dyn Error>> {
 
 | Format | Reference |
 | --- | --- |
-| `.manatan2` | [Package format and signing](docs/extensions/FORMAT.md) · [WebAssembly interface](crates/manatan-sdk/wit/world.wit) |
-| `.mext` | [Manifest and packaging](docs/flashcards/AUTHORING.md) · [Permissions](docs/flashcards/CAPABILITIES.md) · [WebAssembly interface](crates/manatan-flashcards-sdk/wit/world.wit) |
-| `.mnaudio` | [Binary layout, lookup indexes, and compatibility](docs/mnaudio/FORMAT.md) |
+| `.manatanext` | [Package format and signing](docs/extensions/FORMAT.md) · [WebAssembly interface](crates/manatan-sdk/wit/world.wit) |
+| `.manatancards` | [Manifest and packaging](docs/flashcards/AUTHORING.md) · [Permissions](docs/flashcards/CAPABILITIES.md) · [WebAssembly interface](crates/manatan-flashcards-sdk/wit/world.wit) |
+| `.manatanaudio` | [Binary layout, lookup indexes, and compatibility](docs/mnaudio/FORMAT.md) |
 
 ## Self-hosting and packaging
 

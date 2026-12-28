@@ -1,4 +1,4 @@
-//! Public SDK for `.manatan2` manga, video, and novel extensions.
+//! Public SDK for `.manatanext` manga, video, and novel extensions.
 //!
 //! The SDK is independent of Manatan's private host. It exposes source traits, host-mediated HTTP and browser
 //! capabilities, and the Component Model export glue used by Wasmtime.

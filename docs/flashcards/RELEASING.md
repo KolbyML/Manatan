@@ -14,7 +14,7 @@ cargo package -p manatan-flashcards-sdk --allow-dirty
 cargo build -p study-panel --target wasm32-unknown-unknown --release --locked
 wasm-tools component new target/wasm32-unknown-unknown/release/study_panel.wasm -o target/study-panel.wasm
 wasm-tools validate --features component-model target/study-panel.wasm
-zip -j target/study-panel.mext examples/study-panel/manifest.json target/study-panel.wasm
+zip -j target/study-panel.manatancards examples/study-panel/manifest.json target/study-panel.wasm
 ```
 
 Inspect `cargo package -p manatan-flashcards-sdk --list --allow-dirty`: it must contain

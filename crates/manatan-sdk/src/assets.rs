@@ -1,4 +1,4 @@
-//! Read inert files declared in the `.manatan2` manifest.
+//! Read inert files declared in the `.manatanext` manifest.
 
 use crate::{asset_host, Error, Result};
 

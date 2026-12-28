@@ -4,7 +4,7 @@ This native Rust starter prints the selected clip ID and byte count from an
 existing pack. It does not modify the pack. With stable Rust installed, run
 
 ```sh
-cargo run -- voices.mnaudio 雪 ゆき
+cargo run -- voices.manatanaudio 雪 ゆき
 ```
 
 Replace the path and search term with your own. Omit the reading to look up

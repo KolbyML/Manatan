@@ -2,8 +2,10 @@
 
 An extension is a WebAssembly **component** (a `.wasm` targeting the
 [`extension` world](../../crates/manatan-flashcards-sdk/wit/world.wit)) plus a `manifest.json`, zipped together
-into a `.mext` file. This guide covers writing, building, and packaging one in
+into a `.manatancards` file. This guide covers writing, building, and packaging one in
 Rust with [`manatan-flashcards-sdk`](../../crates/manatan-flashcards-sdk).
+
+For scaffolding, packaging and publishing, see the [Cargo CLI guide](../../crates/cargo-manatan/). The steps below cover the manual workflow.
 
 ## 1. Toolchain
 
@@ -132,7 +134,7 @@ Request the minimum you need — users see the list before installing.
 ## 5. Package and install
 
 ```sh
-zip -j study-panel.mext examples/study-panel/manifest.json study-panel.wasm
+zip -j study-panel.manatancards examples/study-panel/manifest.json study-panel.wasm
 ```
 
 Install it from the Manatan Flashcards app: **Extensions → Install from File**, or

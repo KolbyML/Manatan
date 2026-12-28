@@ -33,12 +33,30 @@ fn verify(path: &Path, version: u8) -> anyhow::Result<AudioPack> {
 
 #[test]
 fn read_original_packs_and_upgrade_legacy() -> anyhow::Result<()> {
-    let legacy = Path::new(DIR).join("legacy.mnaudio");
+    let legacy = Path::new(DIR).join("legacy.manatanaudio");
     let id = verify(&legacy, 1)?.id();
-    verify(&Path::new(DIR).join("indexed.mnaudio"), 2)?;
+    verify(&Path::new(DIR).join("indexed.manatanaudio"), 2)?;
     let dir = tempfile::tempdir()?;
-    let upgraded = dir.path().join("upgraded.mnaudio");
+    let upgraded = dir.path().join("upgraded.manatanaudio");
     assert_eq!(upgrade_v1(&legacy, &upgraded)?, 2);
     assert_eq!(verify(&upgraded, 2)?.id(), id);
     Ok(())
+}
+
+#[test]
+fn old_suffix_requires_renaming_for_sdk_paths() -> anyhow::Result<()> {
+    let dir = tempfile::tempdir()?;
+    let old = dir.path().join("input.mnaudio");
+    std::fs::copy(Path::new(DIR).join("indexed.manatanaudio"), &old)?;
+    assert!(AudioPack::open(&old).is_err());
+    assert!(
+        upgrade_v1(
+            &Path::new(DIR).join("legacy.manatanaudio"),
+            &dir.path().join("out.mnaudio")
+        )
+        .is_err()
+    );
+    let new = old.with_extension("manatanaudio");
+    std::fs::rename(old, &new)?;
+    AudioPack::open(&new)?.unwrap().validate()
 }

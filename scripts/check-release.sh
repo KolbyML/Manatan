@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 case "$1" in
-  manatan-sdk|manatan-flashcards-sdk|manatan-audio-sdk) ;;
+  manatan-sdk|manatan-flashcards-sdk|manatan-audio-sdk|cargo-manatan) ;;
   *) echo "Unknown SDK" >&2; exit 1 ;;
 esac
 cargo metadata --format-version 1 --no-deps --locked |

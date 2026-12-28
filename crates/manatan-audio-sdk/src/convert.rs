@@ -33,6 +33,7 @@ pub(crate) fn convert_sqlite_v1(input: &Path, output: &Path) -> Result<usize> {
 }
 
 fn convert(input: &Path, output: &Path, with_choices: bool, priority: &[&str]) -> Result<usize> {
+    super::require_pack_path(output)?;
     ensure!(!output.exists(), "Output already exists");
     let parent = output.parent().filter(|dir| !dir.as_os_str().is_empty());
     let mut temp = tempfile::NamedTempFile::new_in(parent.unwrap_or_else(|| Path::new(".")))?;
@@ -133,7 +134,8 @@ fn convert(input: &Path, output: &Path, with_choices: bool, priority: &[&str]) -
     writer.flush()?;
     drop(writer);
 
-    let pack = AudioPack::open(temp.path())?.context("Could not open generated audio pack")?;
+    let pack =
+        AudioPack::from_file(temp.reopen()?)?.context("Could not open generated audio pack")?;
     verify_audio(&pack, &mut data, &ids)?;
     for (key, clip) in &index {
         ensure!(

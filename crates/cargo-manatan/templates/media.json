@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 2,
+  "versionCode": 1,
+  "apiVersion": 2,
+  "permissions": {
+    "network": {
+      "allow": []
+    },
+    "cookies": false,
+    "storage": false,
+    "assets": false,
+    "javascript": false,
+    "services": [],
+    "webview": false
+  },
+  "sources": [
+    {
+      "lang": "en",
+      "baseUrl": "https://example.com",
+      "contentRating": "safe",
+      "capabilities": {
+        "search": true,
+        "latest": false,
+        "filters": false,
+        "preferences": false,
+        "home": false,
+        "urlResolution": false
+      }
+    }
+  ]
+}

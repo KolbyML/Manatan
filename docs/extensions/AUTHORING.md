@@ -1,6 +1,8 @@
-# Authoring `.manatan2` extensions
+# Authoring `.manatanext` extensions
 
 [Standalone starter](../../examples/paper-trail/) · [Rust API](https://docs.rs/manatan-sdk/latest/manatan_sdk/)
+
+For scaffolding, packaging and publishing, see the [Cargo CLI guide](../../crates/cargo-manatan/). The steps below cover the manual workflow.
 
 ## Toolchain
 
@@ -338,7 +340,7 @@ stream.segment_processing = Some(SegmentProcessing {
 Package the component plus every declared asset:
 
 ```sh
-zip my-source.manatan2 manifest.json my-source.wasm assets/deobfuscator.js icon.png
+zip my-source.manatanext manifest.json my-source.wasm assets/deobfuscator.js icon.png
 ```
 
 Do not rename a legacy package. `.manatan` used a different core-module ABI;

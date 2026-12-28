@@ -170,6 +170,7 @@ impl AudioPack {
 /// Copy a v1 pack to a new v2 file. The audio payload and original metadata
 /// are copied byte-for-byte, and the input is left available to older apps.
 pub fn upgrade_v1(input: &Path, output: &Path) -> Result<u32> {
+    super::require_pack_path(output)?;
     ensure!(!output.exists(), "Output already exists");
     let parent = output.parent().filter(|dir| !dir.as_os_str().is_empty());
     let mut temp = tempfile::NamedTempFile::new_in(parent.unwrap_or_else(|| Path::new(".")))?;

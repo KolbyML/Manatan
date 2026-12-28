@@ -3,7 +3,7 @@
 [API reference](https://docs.rs/manatan-sdk/latest/manatan_sdk/) · [Standalone starter](https://github.com/KolbyML/Manatan/tree/master/examples/paper-trail) · [Changelog](https://github.com/KolbyML/Manatan/blob/master/crates/manatan-sdk/CHANGELOG.md)
 
 `manatan-sdk` is the public Rust SDK for building Manatan manga, video, and
-novel extensions as sandboxed WebAssembly components packaged in `.manatan2`
+novel extensions as sandboxed WebAssembly components packaged in `.manatanext`
 archives.
 
 It provides:
@@ -31,7 +31,7 @@ newest-first; Manatan derives its persisted source positions from list order.
 Build extension guests for `wasm32-unknown-unknown` and componentize the output
 against the WIT world distributed with this crate.
 
-The complete authoring guide and `.manatan2` format specification are in the
+The complete authoring guide and `.manatanext` format specification are in the
 [Manatan SDK repository](https://github.com/KolbyML/Manatan/tree/master/docs/extensions).
 
 Licensed under MIT.

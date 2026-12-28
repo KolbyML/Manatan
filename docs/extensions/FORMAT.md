@@ -1,8 +1,8 @@
-# `.manatan2` format and ABI
+# `.manatanext` format and ABI
 
 ## Container
 
-A `.manatan2` file is a ZIP archive. Required entries:
+A `.manatanext` file is a ZIP archive. Required entries:
 
 ```text
 manifest.json
@@ -29,7 +29,7 @@ is a hard install error. WIT breaking changes require a new API generation and
 package suffix policy.
 
 The Rust crate version is independent from the container/API generation.
-Version 1.0 establishes the stable typed JSON baseline for `.manatan2`; later crate
+Version 1.0 establishes the stable typed JSON baseline for `.manatanext`; later crate
 releases may add fields and helpers, but must keep that wire shape backward
 compatible. Any breaking WIT or JSON change requires a new API generation and
 package suffix rather than silently changing generation 2.
@@ -72,7 +72,7 @@ assets are rejected. An executable cannot be hidden in an undeclared ZIP
 member. Icons must be raster PNG, JPEG, WebP, GIF, or AVIF files.
 
 Repository indexes must include a 64-character hexadecimal `sha256` for every
-`.manatan2` artifact. The host verifies the complete download, package id, and
+`.manatanext` artifact. The host verifies the complete download, package id, and
 content type before installation; redirects or mirrors cannot substitute a
 different package. This digest is required even when the repository is served
 over HTTPS.
@@ -200,7 +200,7 @@ playlist/key URLs, range forwarding, and segment streaming.
 ## Repository entries
 
 Repository indexes may expose the manifest directly or a normalized entry.
-Every installable entry must identify schema 2 or point to a `.manatan2`
+Every installable entry must identify schema 2 or point to a `.manatanext`
 artifact, include its media type, pin the complete artifact digest, and repeat
 the package publisher identity. A normalized entry has this shape:
 
@@ -212,7 +212,7 @@ the package publisher identity. A normalized entry has this shape:
   "versionCode": 1,
   "contentType": "manga",
   "extensionType": "manatan2",
-  "packageUrl": "packages/com.example.my-source.manatan2",
+  "packageUrl": "packages/com.example.my-source.manatanext",
   "sha256": "<64 lowercase hexadecimal characters>",
   "publisher": {
     "id": "com.example",

@@ -1,0 +1,32 @@
+[package]
+name = "cargo-manatan"
+version = "0.1.0"
+edition = "2024"
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Create, build, sign and share Manatan extensions from Cargo."
+
+[dependencies]
+anyhow = "1"
+base64 = "0.22"
+clap = { version = "4.5", features = ["derive"] }
+directories = "6"
+ed25519-dalek = { version = "2.2", features = ["rand_core"] }
+hex = "0.4"
+manatan-audio-sdk = "0.2.0"
+manatan-sdk = "2.1.1"
+qrcode = { version = "0.14", default-features = false, features = ["svg"] }
+rand_core = { version = "0.6", features = ["getrandom"] }
+resvg = "0.45"
+semver = "1"
+serde_json.workspace = true
+sha2 = "0.10"
+tempfile = "3"
+wit-component = "0.219.2"
+wit-parser = "0.219.2"
+zip = { version = "0.6", default-features = false, features = ["deflate"] }
+open = "5"
+
+flate2 = "1"
+rmp-serde = "1.3"

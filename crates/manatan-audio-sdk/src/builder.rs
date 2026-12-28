@@ -22,6 +22,7 @@ pub struct Recording {
 /// Stage one clip at a time in a temporary database. Repeated (source, file)
 /// pairs share one payload, allowing several expressions to reference a recording.
 pub fn write_pack(base: &Path, recordings: &[Recording], output: &Path) -> Result<usize> {
+    super::require_pack_path(output)?;
     let db = tempfile::NamedTempFile::new()?;
     let mut connection = Connection::open(db.path())?;
     connection.execute_batch(

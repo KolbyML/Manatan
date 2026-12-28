@@ -6,6 +6,10 @@ Read v1 and v2 pronunciation packs, build v2 from WebM files or SQLite,
 and upgrade a v1 pack without re-encoding its audio. The native Rust library
 and the `mnaudio` command work independently of the application.
 
+[Publish large packs and share an update link](https://github.com/KolbyML/Manatan/tree/master/crates/cargo-manatan#publish-audio-with-one-update-link) with `cargo manatan publish`.
+
+Use the `.manatanaudio` suffix for pack paths. Rename older files before opening them with the SDK. The audio data and format version stay unchanged.
+
 ## Install the CLI
 
 Run `cargo install manatan-audio-sdk --locked` or choose a build from the
@@ -35,11 +39,11 @@ Save a UTF-8 JSON array as `clips.json` next to your WebM files.
 ```
 
 ```sh
-mnaudio build clips.json winter.mnaudio
-mnaudio inspect winter.mnaudio
-mnaudio validate winter.mnaudio
-mnaudio lookup winter.mnaudio 雪 ゆき
-mnaudio extract winter.mnaudio 0 first.webm
+mnaudio build clips.json winter.manatanaudio
+mnaudio inspect winter.manatanaudio
+mnaudio validate winter.manatanaudio
+mnaudio lookup winter.manatanaudio 雪 ゆき
+mnaudio extract winter.manatanaudio 0 first.webm
 ```
 
 Each file must be under the manifest directory. Supply a nonempty expression,
@@ -52,8 +56,8 @@ It cannot detect every change to raw audio or guarantee playback.
 ## Existing libraries
 
 ```sh
-mnaudio convert library.db converted.mnaudio
-mnaudio upgrade original-v1.mnaudio upgraded.mnaudio
+mnaudio convert library.db converted.manatanaudio
+mnaudio upgrade original-v1.manatanaudio upgraded.manatanaudio
 ```
 
 Conversion reads SQLite tables `android(file, source, data)` and

@@ -1,4 +1,4 @@
-// Canonical host/guest contract for `.manatan2` media extensions.
+// Canonical host/guest contract for `.manatanext` media extensions.
 // This copy is published with the SDK crate. Keep the host contract compatible.
 package manatan:extensions@2.0.0;
 

@@ -23,11 +23,11 @@ def main():
     target = next(line.split()[1] for line in subprocess.check_output(
         ["rustc", "-vV"], text=True).splitlines() if line.startswith("host:"))
     with tempfile.TemporaryDirectory() as tmp:
-        upgraded = Path(tmp) / "upgraded.mnaudio"
+        upgraded = Path(tmp) / "upgraded.manatanaudio"
         clip = Path(tmp) / "clip.webm"
-        subprocess.run([CLI, "upgrade", FIXTURES / "legacy.mnaudio", upgraded], check=True)
+        subprocess.run([CLI, "upgrade", FIXTURES / "legacy.manatanaudio", upgraded], check=True)
         subprocess.run([CLI, "validate", upgraded], check=True)
-        subprocess.run([CLI, "validate", FIXTURES / "indexed.mnaudio"], check=True)
+        subprocess.run([CLI, "validate", FIXTURES / "indexed.manatanaudio"], check=True)
         subprocess.run([CLI, "extract", upgraded, "1", clip], check=True)
         if clip.read_bytes() != (FIXTURES / "b.webm").read_bytes():
             raise SystemExit("Audio changed during upgrade or extraction")

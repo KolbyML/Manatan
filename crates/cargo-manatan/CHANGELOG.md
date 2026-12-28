@@ -1,0 +1,6 @@
+# Cargo Manatan changes
+
+## 0.1.0
+
+- Create, build, sign, preview and publish media extensions, Flashcards extensions and audio packs.
+- Publish several projects from one repository as a store, with a generated GitHub Pages website.

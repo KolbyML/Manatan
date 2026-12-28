@@ -1,6 +1,6 @@
 # Publishing one SDK
 
-Each crate has its own version. A push or pull request runs checks only.
+Each SDK and the cargo-manatan CLI has its own version. A push or pull request runs checks only.
 The [Publish SDK workflow](../.github/workflows/publish-sdk.yml) is manual.
 
 ## Prepare the release
@@ -31,7 +31,7 @@ does not publish extensions, update the catalog, or release the application.
 
 ## Trusted Publishing configuration
 
-Each SDK needs a [crates.io trusted publisher](https://crates.io/docs/trusted-publishing)
+Each SDK and the cargo-manatan CLI needs a [crates.io trusted publisher](https://crates.io/docs/trusted-publishing)
 for repository `KolbyML/Manatan`, workflow filename `publish-sdk.yml`, and
 environment `crates-io`. Restrict that GitHub environment to the master branch
 and require owner review. The publish job exchanges GitHub's identity token
@@ -48,3 +48,11 @@ application release marked as latest.
 
 For a local build, run `cargo build --release --locked --bin mnaudio` and
 `python3 scripts/package-cli.py`. The archive and checksum land in `target/cli/`.
+
+
+## Cargo subcommand
+
+Use `cargo-manatan` as the package name in the publishing workflow. Register
+its trusted publisher separately after the initial crates.io release. Test the
+packaged CLI with `bash scripts/check-cli.sh`. The script generates four guest
+projects and exercises resumable audio publishing with a local GitHub CLI stub.

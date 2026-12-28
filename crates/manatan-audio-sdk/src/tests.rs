@@ -24,7 +24,7 @@ fn database(path: &Path) -> Result<Connection> {
 fn priority_and_reading_fallback() -> Result<()> {
     let dir = tempfile::tempdir()?;
     let input = dir.path().join("in.db");
-    let out = dir.path().join("out");
+    let out = dir.path().join("out.manatanaudio");
     database(&input)?;
     assert_eq!(convert_with_priority(&input, &out, &["Willow"])?, 2);
     let pack = AudioPack::open(&out)?.unwrap();
@@ -45,8 +45,8 @@ fn upgrade_preserves_v1_bytes() -> Result<()> {
     let dir = tempfile::tempdir()?;
     let input = dir.path().join("in.db");
     database(&input)?;
-    let old = dir.path().join("v1");
-    let new = dir.path().join("v2");
+    let old = dir.path().join("v1.manatanaudio");
+    let new = dir.path().join("v2.manatanaudio");
     convert::convert_sqlite_v1(&input, &old)?;
     let original = fs::read(&old)?;
     let v1 = AudioPack::open(&old)?.unwrap();
@@ -60,14 +60,14 @@ fn upgrade_preserves_v1_bytes() -> Result<()> {
     assert_eq!(v2.id(), v1.id());
     assert_eq!(v2.version(), 2);
     assert_eq!(v2.clip(1)?.unwrap(), CLIP);
-    assert!(upgrade_v1(&new, &dir.path().join("other")).is_err());
+    assert!(upgrade_v1(&new, &dir.path().join("other.manatanaudio")).is_err());
     Ok(())
 }
 
 #[test]
 fn aliases_and_corruption() -> Result<()> {
     let dir = tempfile::tempdir()?;
-    let out = dir.path().join("pack");
+    let out = dir.path().join("pack.manatanaudio");
     let records: Vec<Recording> = serde_json::from_str(
         r#"[{"expression":"day","source":"Oak","file":"day.webm"},{"expression":"日","source":"Oak","file":"day.webm"}]"#,
     )?;
@@ -87,11 +87,11 @@ fn aliases_and_corruption() -> Result<()> {
     ] {
         let mut broken = bytes.clone();
         broken[offset as usize] ^= 0xff;
-        let path = dir.path().join("bad");
+        let path = dir.path().join("bad.manatanaudio");
         fs::write(&path, broken)?;
         assert!(AudioPack::open(&path)?.unwrap().validate().is_err());
     }
-    let truncated = dir.path().join("truncated");
+    let truncated = dir.path().join("truncated.manatanaudio");
     fs::write(&truncated, &bytes[..bytes.len() - 1])?;
     assert!(AudioPack::open(&truncated).is_err());
     Ok(())
@@ -116,7 +116,7 @@ fn compressed_clips_and_multiple_blocks() -> Result<()> {
         INSERT INTO entries SELECT 'word'||n,'read'||n,'Birch',NULL,NULL,'99.webm' FROM seq;",
     )?;
     drop(db);
-    let out = dir.path().join("pack");
+    let out = dir.path().join("pack.manatanaudio");
     convert_sqlite(&input, &out)?;
     let pack = AudioPack::open(&out)?.unwrap();
     pack.validate()?;
@@ -129,13 +129,13 @@ fn compressed_clips_and_multiple_blocks() -> Result<()> {
 #[test]
 fn invalid_inputs_leave_no_pack() -> Result<()> {
     let dir = tempfile::tempdir()?;
-    let out = dir.path().join("out");
+    let out = dir.path().join("out.manatanaudio");
     let records: Vec<Recording> =
         serde_json::from_str(r#"[{"expression":"rain","source":"Cloud","file":"rain.webm"}]"#)?;
     fs::write(dir.path().join("rain.webm"), b"invalid")?;
     assert!(write_pack(dir.path(), &records, &out).is_err());
     assert!(!out.exists());
-    let bad = dir.path().join("bad");
+    let bad = dir.path().join("bad.manatanaudio");
     fs::write(&bad, b"MNAUDIO\x03")?;
     assert!(AudioPack::open(&bad).is_err());
     fs::write(&bad, b"MNAUDIO\x02")?;

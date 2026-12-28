@@ -1,0 +1,49 @@
+# Manatan Store format
+
+Authors run `cargo manatan store publish` for a catalog or `cargo manatan publish` for a standalone project and share `https://OWNER.github.io/REPO/`. The repository is the source. A standalone release describes one project. A catalog release points to independent versioned projects. A new version replaces the latest listing without changing the link or the installed project identity.
+
+## Discovery and updates
+
+1. Resolve the repository to `https://github.com/OWNER/REPO/releases/latest/download/store.mns`.
+2. Read the release and its optional listing in one request. Images, previews, packages and audio parts live outside the index.
+3. Check the kind and project identity against the saved subscription. Compare stable versions numerically. Media updates also require an increasing version code.
+4. Resolve assets against the reviewed release tag. Verify sizes and hashes before installation and apply the handler’s approval policy. A checksum alone does not establish publisher identity.
+
+Only a missing binary file (HTTP 404) permits discovery through the previous metadata files. Publishers still ship those files for older clients and saved Browse links. Stop on corruption, unknown requirements or other HTTP failures. A retry must never replace a failed review with a different release.
+
+## Multi-project discovery
+
+A schema 2 root file uses the same MNS1 framing as standalone project files. It contains `name`, `description`, an optional content-hashed `icon`, and up to 1,000 summaries in `projects`. The byte and complexity limits below apply to the entire file. An optional `site` holds the HTTPS address of the storefront, ending with a slash. Readers may share it and `site + "projects/ID/"`, but must never use it to locate metadata or packages. The repository owner identifies the publisher of the catalog. Each signed package retains its own publisher identity.
+
+Each summary carries a stable unique `id`, registered `kind`, `name`, stable `version`, preview fields and `metadataHash`. Media summaries include the matching Browse entry. The app downloads full metadata only for a project being viewed or updated. Resolve it at `releases/download/ID-vVERSION/store.mns` in the same repository. Check the complete file against `metadataHash` before parsing and match the ID, type and version before installation.
+
+Project metadata uses schema 1. Catalog audio projects add an explicit ID and name, so two packs can have the same version without sharing a release tag. Each update downloads the selected package or audio pack in full. The root catalog is refreshed as a whole.
+
+## Wire contract
+
+The first four bytes are ASCII `MNS1`, followed by a gzip member containing one MessagePack map. Serve it as `application/octet-stream` without an HTTP content encoding. Both the complete file and the inflated payload are limited to 1 MiB each.
+
+Use unique UTF-8 string keys. Values may be maps, arrays, UTF-8 strings, booleans, nil or integers from 0 through 2⁶³ − 1 encoded with positive fixint or unsigned integer markers. Sizes are bytes. Writers allow 50,000 values including keys and a maximum nesting depth of 32 from the root at depth zero.
+
+| Field | Meaning |
+| --- | --- |
+| `schema` | Integer 1 for project details |
+| `kind` | Registered repository type |
+| `version` | Stable three-component version |
+| `size`, `sha256` | Complete asset length and lowercase hex digest |
+| `store` | Optional listing and references to separate preview assets |
+| `required` | Optional array of mandatory feature identifiers. Currently empty or absent |
+
+**Media and flashcard extensions** carry `id`, `name` and `filename`. Media also carries `versionCode`, `publisherId`, `publisherPublicKey` and a single matching Browse entry in `catalog`. The entry includes sources and a versioned package URL. The release tag is `ID-vVERSION`.
+
+**Audio** carries `packId`, `clips` and ordered `parts`. Each part has a name, byte size and digest. The sizes must sum to the complete asset size. Standalone audio uses `audio-vVERSION`. Catalog audio uses `ID-vVERSION`.
+
+## Links
+
+`manatan://add-repo?creation=OWNER%2FREPO` opens the review for a repository. Add `&project=ID` to continue to one project in a catalog. Older apps ignore the extra value and open the store. A pasted `https://OWNER.github.io/REPO/` address resolves to the same repository after the app confirms that a store exists there. Each storefront page also names its repository in a `manatan-store` meta tag.
+
+## Extending the format
+
+Add optional fields without changing the schema. Readers ignore unfamiliar optional fields. If ignoring a field would change installation, trust or update behavior, declare a required feature. Older readers must reject unsupported requirements. Change the schema for incompatible semantics and the magic for incompatible framing. Never repurpose an existing kind.
+
+Register new kinds in [the registry](src/registry.rs), implement their package checks and publishing path, and ship a corresponding reviewed app handler. Use `cargo manatan store types --json` for tooling. A repository cannot define its own installer or permissions. Decks remain centrally hosted.

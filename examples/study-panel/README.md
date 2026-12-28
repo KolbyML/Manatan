@@ -9,7 +9,7 @@ cargo install wasm-tools --locked
 cargo build --target wasm32-unknown-unknown --release --target-dir target
 wasm-tools component new target/wasm32-unknown-unknown/release/study_panel.wasm -o study-panel.wasm
 wasm-tools validate study-panel.wasm
-zip study-panel.mext manifest.json study-panel.wasm LICENSE
+zip study-panel.manatancards manifest.json study-panel.wasm LICENSE
 ```
 
 Test the package in a disposable collection via **Extensions → Install from File**.

@@ -1,5 +1,9 @@
 # Audio SDK changes
 
+## 0.2.0
+
+- Name packs `.manatanaudio`. Opening, building and upgrading a pack by path now requires that extension. Rename an existing `.mnaudio` file to use it, its contents are unchanged. `AudioPack::from_file` accepts any filename.
+
 ## 0.1.1
 
 - Open a pack from an owned file with `AudioPack::from_file`, including duplicated document descriptors.

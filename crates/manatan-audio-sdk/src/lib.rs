@@ -53,9 +53,19 @@ pub struct AudioPack {
     choices: Option<Range<u64>>,
 }
 
+fn require_pack_path(path: &Path) -> Result<()> {
+    ensure!(
+        path.extension()
+            .is_some_and(|ext| ext.eq_ignore_ascii_case("manatanaudio")),
+        "Expected a .manatanaudio filename"
+    );
+    Ok(())
+}
+
 impl AudioPack {
-    /// Open a pack without loading its audio. Returns None for unrelated files.
+    /// Open a `.manatanaudio` file without loading its audio. Returns None for unrelated content.
     pub fn open(path: &Path) -> Result<Option<Self>> {
+        require_pack_path(path)?;
         Self::from_file(File::open(path)?)
     }
 

@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "apiVersion": 1,
+  "surfaces": [
+    "dashboard"
+  ],
+  "permissions": {
+    "collection": "read"
+  }
+}

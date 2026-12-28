@@ -1,6 +1,6 @@
 # Porting existing source integrations
 
-`.manatan2` is a source-code porting target, not a wrapper around APK, JAR, or
+`.manatanext` is a source-code porting target, not a wrapper around APK, JAR, or
 downloaded plugin programs. A port rewrites the source logic in Rust and
 compiles it into a WebAssembly component. The resulting package can preserve
 the source's observable catalog, search, details, chapter, page, episode,
@@ -11,7 +11,7 @@ fallback, raw plugin loader, or native class bridge.
 
 ## Compatibility mapping
 
-| Upstream facility | `.manatan2` equivalent |
+| Upstream facility | `.manatanext` equivalent |
 | --- | --- |
 | OkHttp request builders and interceptors | `client::Client`, request headers/body/redirect policy, keyed rate limits, scoped cookies, and source-local Rust wrapper functions |
 | OkHttp multipart bodies | `RequestBuilder::multipart` and `MultipartPart` |
@@ -32,7 +32,7 @@ The guest is ordinary Rust and remains Turing-complete inside its bounded
 WebAssembly sandbox. Parsing, hashing, codecs, cryptography, protobuf, custom
 date logic, and site-specific algorithms should use Rust crates that support
 `wasm32-unknown-unknown`. Those libraries become part of the reviewed
-`.manatan2` component; they are not downloaded at runtime.
+`.manatanext` component; they are not downloaded at runtime.
 
 ## Browser boundary
 
@@ -53,7 +53,7 @@ navigation, within the manifest network allowlist.
 
 ## Media-server replacement
 
-A source must not start an embedded HTTP server in a `.manatan2` guest. Return the
+A source must not start an embedded HTTP server in a `.manatanext` guest. Return the
 real upstream stream and set `requires_proxy`. Manatan rewrites HLS playlists
 through its own loopback server. `SegmentProcessing` can:
 
@@ -72,7 +72,7 @@ URL against the package's network permissions.
 Some upstream mechanisms are implementation details that must not survive the
 port even when the end-user feature can be preserved:
 
-- APK/JAR/Dex loading becomes compiled Rust in the `.manatan2` component.
+- APK/JAR/Dex loading becomes compiled Rust in the `.manatanext` component.
 - Downloaded plugin text and dynamic `Function(...)` loaders become
   compiled Rust; the original TypeScript is reference material only.
 - Downloaded token scripts become Rust or pinned package assets. The SDK has

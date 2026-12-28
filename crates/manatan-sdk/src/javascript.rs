@@ -13,7 +13,7 @@ pub const SERVICE: &str = "javascript.asset.v1";
 #[serde(rename_all = "camelCase")]
 pub struct EvaluateRequest {
     /// Declared package asset paths, evaluated in order. Assets are verified
-    /// when the `.manatan2` package is installed.
+    /// when the `.manatanext` package is installed.
     pub assets: Vec<String>,
     #[serde(default)]
     pub invocation: Option<Invocation>,
