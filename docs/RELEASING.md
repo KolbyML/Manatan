@@ -31,15 +31,18 @@ does not publish extensions, update the catalog, or release the application.
 
 ## Trusted Publishing configuration
 
-Each SDK and the cargo-manatan CLI needs a [crates.io trusted publisher](https://crates.io/docs/trusted-publishing)
+Each SDK needs a [crates.io trusted publisher](https://crates.io/docs/trusted-publishing)
 for repository `KolbyML/Manatan`, workflow filename `publish-sdk.yml`, and
 environment `crates-io`. Restrict that GitHub environment to the master branch
 and require owner review. The publish job exchanges GitHub's identity token
-for a short-lived Cargo credential. No permanent registry secret is needed.
+for a short-lived Cargo credential.
 
-Trusted publishing cannot create a crate. For the first cargo-manatan release, store a
-short-lived token with the publish-new scope as `CRATES_IO_TOKEN` in the `crates-io`
-environment. Delete it afterwards and register the trusted publisher.
+The cargo-manatan CLI publishes with the `CRATES_IO_TOKEN` secret in the `crates-io`
+environment instead. The token does not expire, has the publish-new and publish-update
+scopes, and is restricted to the `cargo-manatan` crate. Only an approved publish job
+can read it. To replace it, create a token with the same limits on crates.io, update
+the secret, then revoke the old token. To switch to trusted publishing, register the
+publisher, then delete the secret. The workflow falls back to it automatically.
 
 ## Audio tools
 
@@ -50,7 +53,6 @@ GitHub Releases in this repository are for the application only.
 
 ## Cargo subcommand
 
-Use `cargo-manatan` as the package name in the publishing workflow. Register
-its trusted publisher separately after the initial crates.io release. Test the
+Use `cargo-manatan` as the package name in the publishing workflow. Test the
 packaged CLI with `bash scripts/check-cli.sh`. The script generates four guest
 projects and exercises resumable audio publishing with a local GitHub CLI stub.
