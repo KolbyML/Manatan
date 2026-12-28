@@ -19,15 +19,20 @@ cargo test --workspace --locked
 rustup target add wasm32-unknown-unknown
 cargo install wasm-tools --locked
 bash scripts/check-components.sh
+bash scripts/check-starters.sh
 ```
 
 The [offline catalog](../examples/paper-trail) demonstrates discovery and
 search with one title and no chapters. The [dashboard](../examples/study-panel)
 displays a collection count. Both examples compile against the local SDKs.
-The script outputs two components in `target/components`. To install a media
+The component check outputs two components in `target/components`.
+The starter check needs zip and unzip. It builds all three [standalone projects](../examples/)
+against crates.io in a temporary directory and writes ZIPs to `target/starters/`. To install a media
 component, follow the manifest and signing steps in the authoring guide.
 Flashcards feed and catalog publication remain in the
 [distribution repository](https://github.com/KolbyML/Manatan-Flashcards).
+
+See [Publishing one SDK](RELEASING.md) for release verification and approval.
 
 ## Running a release
 

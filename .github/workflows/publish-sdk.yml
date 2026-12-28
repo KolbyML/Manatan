@@ -1,0 +1,86 @@
+name: Publish SDK
+run-name: ${{ inputs.crate }} v${{ inputs.version }} · ${{ inputs.dry_run && 'dry run' || 'publish' }}
+on:
+  workflow_dispatch:
+    inputs:
+      crate:
+        type: choice
+        description: SDK to release
+        required: true
+        options:
+          - manatan-sdk
+          - manatan-flashcards-sdk
+          - manatan-audio-sdk
+      version:
+        type: string
+        description: Exact Cargo version without a v prefix
+        required: true
+      dry_run:
+        type: boolean
+        description: Verify only, without requesting approval or uploading
+        default: true
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sdk-release-${{ inputs.crate }}
+  cancel-in-progress: false
+
+env:
+  SDK: ${{ inputs.crate }}
+  VERSION: ${{ inputs.version }}
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Check branch, package and version
+        run: |
+          test "$GITHUB_REF" = refs/heads/master
+          bash scripts/check-release.sh "$SDK" "$VERSION"
+      - run: cargo fmt --all --check
+      - run: cargo test --workspace --locked
+      - run: cargo clippy -p "$SDK" --all-targets --locked -- -D warnings
+      - if: inputs.crate != 'manatan-audio-sdk'
+        run: |
+          rustup target add wasm32-unknown-unknown
+          cargo install wasm-tools --locked
+          bash scripts/check-components.sh
+      - name: Verify package and list files for review
+        run: |
+          cargo package --locked -p "$SDK"
+          {
+            echo '### Package contents'
+            tar -tzf "target/package/$SDK-$VERSION.crate" | sed 's/^/- /'
+          } >> "$GITHUB_STEP_SUMMARY"
+          cargo publish --registry crates-io --locked --dry-run -p "$SDK"
+
+  publish:
+    needs: verify
+    if: github.ref == 'refs/heads/master' && inputs.dry_run == false
+    environment: crates-io
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Recheck approved revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/master" --jq .sha)" = "$GITHUB_SHA"
+          bash scripts/check-release.sh "$SDK" "$VERSION"
+      - id: auth
+        uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9 # v1.0.6
+      - name: Publish the selected crate
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+        run: cargo publish --registry crates-io --locked -p "$SDK"

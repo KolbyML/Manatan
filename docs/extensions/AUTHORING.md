@@ -1,5 +1,7 @@
 # Authoring `.manatan2` extensions
 
+[Standalone starter](../../examples/paper-trail/) · [Rust API](https://docs.rs/manatan-sdk/latest/manatan_sdk/)
+
 ## Toolchain
 
 ```sh
@@ -20,7 +22,7 @@ Add the SDK and serialization support:
 crate-type = ["cdylib"]
 
 [dependencies]
-manatan-sdk = "2.1"
+manatan-sdk = "2.1.1"
 serde_json = "1"
 ```
 

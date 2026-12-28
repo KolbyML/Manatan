@@ -1,12 +1,9 @@
-# Preparing an SDK release
+# Flashcards SDK release checks
 
-The `manatan-flashcards-sdk` 0.1.0 developer preview is published on crates.io.
-The original `manatan-srs-sdk` 0.1.0 remains available for existing consumers.
-The dashboard example builds against the local SDK.
-Keep the `manatan:srs` WIT protocol unchanged.
-Future SDK releases and extension publications require the repository owner's
-explicit approval. Building a local package
-does not publish it, reserve its name, or create a GitHub release.
+Use the [shared publishing workflow](../RELEASING.md) for `manatan-flashcards-sdk`.
+Keep the `manatan:srs` WIT protocol compatible with the host. The published
+SDK and [dashboard starter](../../examples/study-panel/) can be used independently
+of this workspace.
 
 ## Local verification
 
@@ -33,15 +30,3 @@ permission consent, render, restart, disable, and uninstall. Check both allowed
 and denied capabilities and the intended platforms. Compare the component's
 WIT with the host's exact contract. Preserve compatibility protocol names and
 third-party credits. Review package contents and license notices.
-
-Confirm registry account ownership, name availability, and permissions without
-printing credentials. Request approval separately for the registry upload,
-repository push or release, website deployment, and blog publication. Do not
-put automatic publication in the build or test workflow.
-
-## After approval
-
-Use the normal authenticated Cargo release workflow for the approved package
-and version. Confirm the public package builds before changing examples to
-registry dependencies or announcing availability. Upload the reviewed blog
-draft only after its own publication approval.

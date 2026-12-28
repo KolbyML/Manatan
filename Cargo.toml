@@ -8,9 +8,13 @@ license = "MIT"
 repository = "https://github.com/KolbyML/Manatan"
 authors = ["Kolby Moroz Liebl"]
 
-[workspace.dependencies]
+# Keep the examples usable outside this checkout. Test local SDKs here.
+[patch.crates-io]
+manatan-audio-sdk = { path = "crates/manatan-audio-sdk" }
 manatan-sdk = { path = "crates/manatan-sdk" }
 manatan-flashcards-sdk = { path = "crates/manatan-flashcards-sdk" }
+
+[workspace.dependencies]
 base64 = "0.22"
 scraper = "0.25"
 serde = { version = "1", features = ["derive"] }

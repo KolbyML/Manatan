@@ -19,9 +19,9 @@ etc. instead of `std` I/O.
 
 ## 2. Write the extension
 
-The [dashboard example](../../examples/study-panel) uses the workspace SDK.
+Start with the [dashboard project](../../examples/study-panel) or [download it separately](../../examples/README.md#download-one-project).
 For a standalone project, set the library crate type to `cdylib` and use
-`manatan-flashcards-sdk = "=0.1.0"` in your dependencies.
+`manatan-flashcards-sdk = "0.1.1"` in your dependencies.
 
 ```rust
 use manatan_flashcards_sdk::{collection, host, store, Extension};

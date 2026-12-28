@@ -1,0 +1,9 @@
+[package]
+name = "audio-lookup"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[dependencies]
+manatan-audio-sdk = "0.1.0"

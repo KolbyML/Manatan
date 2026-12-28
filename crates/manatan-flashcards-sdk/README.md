@@ -1,8 +1,12 @@
 # Manatan Flashcards extension SDK
 
+[API reference](https://docs.rs/manatan-flashcards-sdk/latest/manatan_flashcards_sdk/) · [Standalone starter](https://github.com/KolbyML/Manatan/tree/master/examples/study-panel)
+
 Build Manatan Flashcards extensions as WebAssembly components in Rust. Implement
 `Extension`, export it with `export_extension!`, and package the component
 with a manifest declaring its requested permissions.
+
+Add the SDK with `cargo add manatan-flashcards-sdk`.
 
 ```rust,ignore
 use manatan_flashcards_sdk::{collection, Extension};

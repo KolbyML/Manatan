@@ -1,12 +1,14 @@
 # Manatan Audio SDK
 
+[API reference](https://docs.rs/manatan-audio-sdk/latest/manatan_audio_sdk/) · [Standalone starter](https://github.com/KolbyML/Manatan/tree/master/examples/audio-lookup)
+
 Read v1 and v2 pronunciation packs, build v2 from WebM files or SQLite,
 and upgrade a v1 pack without re-encoding its audio. The native Rust library
 and the `mnaudio` command work independently of the application.
 
 ## Build and inspect a pack
 
-From the repository root, run `cargo install --locked --path crates/manatan-audio-sdk`.
+Run `cargo install manatan-audio-sdk --locked` to install the published CLI.
 Save a UTF-8 JSON array as `clips.json` next to your WebM files.
 
 ```json
@@ -46,11 +48,13 @@ The default conversion treats all sources equally. Pass an ordered list to
 
 ## Rust
 
+Add the library with `cargo add manatan-audio-sdk`.
+
 ```rust
 use manatan_audio_sdk::AudioPack;
 use std::path::Path;
 
-fn read(path: &Path) -> anyhow::Result<()> {
+fn read(path: &Path) -> Result<(), Box<dyn std::error::Error>> {
     let pack = AudioPack::open(path)?.expect("expected an audio pack");
     if let Some(id) = pack.lookup("雪", "ゆき")? {
         let bytes = pack.clip(id)?.expect("valid clip ID");

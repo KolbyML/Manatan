@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 2,
+  "id": "com.example.paper-trail",
+  "name": "Paper Trail",
+  "version": "1.0.0",
+  "versionCode": 1,
+  "apiVersion": 2,
+  "wasm": "paper-trail.wasm",
+  "contentType": "manga",
+  "publisher": {
+    "id": "com.example",
+    "publicKey": "<64 lowercase hexadecimal characters>",
+    "signature": "<128 lowercase hexadecimal characters>"
+  },
+  "description": "Example source",
+  "author": "you",
+  "license": "MIT",
+  "permissions": {
+    "network": {
+      "allow": []
+    },
+    "cookies": false,
+    "storage": false,
+    "assets": false,
+    "javascript": false,
+    "services": [],
+    "webview": false
+  },
+  "sources": [
+    {
+      "id": "paper-trail",
+      "name": "Paper Trail",
+      "lang": "en",
+      "baseUrl": "https://example.com",
+      "contentType": "manga",
+      "contentRating": "safe",
+      "capabilities": {
+        "search": true,
+        "latest": false,
+        "filters": false,
+        "preferences": false,
+        "home": false,
+        "urlResolution": false
+      }
+    }
+  ]
+}

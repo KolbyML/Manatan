@@ -19,11 +19,13 @@
 
 | Rust SDK | What you can build | Guides |
 | --- | --- | --- |
-| **[manatan-sdk](crates/manatan-sdk)**<br>[![manatan-sdk on crates.io](https://img.shields.io/crates/v/manatan-sdk?color=ca641d&logo=rust&logoColor=white)](https://crates.io/crates/manatan-sdk) | Manga, video, and novel extensions | [Authoring](docs/extensions/AUTHORING.md)<br>[Example](examples/paper-trail/src/lib.rs) |
-| **[manatan-flashcards-sdk](crates/manatan-flashcards-sdk)**<br>[![manatan-flashcards-sdk on crates.io](https://img.shields.io/crates/v/manatan-flashcards-sdk?color=ca641d&logo=rust&logoColor=white)](https://crates.io/crates/manatan-flashcards-sdk) | Dashboard panels and custom review tools | [Authoring](docs/flashcards/AUTHORING.md)<br>[Example](examples/study-panel/src/lib.rs) |
-| **[manatan-audio-sdk](crates/manatan-audio-sdk)**<br>[![manatan-audio-sdk on crates.io](https://img.shields.io/crates/v/manatan-audio-sdk?color=ca641d&logo=rust&logoColor=white)](https://crates.io/crates/manatan-audio-sdk) | Pronunciation packs from WebM files or SQLite databases | [API & CLI](crates/manatan-audio-sdk/README.md) |
+| **[manatan-sdk](crates/manatan-sdk)**<br>[![manatan-sdk on crates.io](https://img.shields.io/crates/v/manatan-sdk?color=ca641d&logo=rust&logoColor=white)](https://crates.io/crates/manatan-sdk) | Manga, video, and novel extensions | [Authoring](docs/extensions/AUTHORING.md)<br>[API](https://docs.rs/manatan-sdk/latest/manatan_sdk/) · [Starter](examples/paper-trail/) |
+| **[manatan-flashcards-sdk](crates/manatan-flashcards-sdk)**<br>[![manatan-flashcards-sdk on crates.io](https://img.shields.io/crates/v/manatan-flashcards-sdk?color=ca641d&logo=rust&logoColor=white)](https://crates.io/crates/manatan-flashcards-sdk) | Dashboard panels and custom review tools | [Authoring](docs/flashcards/AUTHORING.md)<br>[API](https://docs.rs/manatan-flashcards-sdk/latest/manatan_flashcards_sdk/) · [Starter](examples/study-panel/) |
+| **[manatan-audio-sdk](crates/manatan-audio-sdk)**<br>[![manatan-audio-sdk on crates.io](https://img.shields.io/crates/v/manatan-audio-sdk?color=ca641d&logo=rust&logoColor=white)](https://crates.io/crates/manatan-audio-sdk) | Pronunciation packs from WebM files or SQLite databases | [CLI guide](crates/manatan-audio-sdk/README.md)<br>[API](https://docs.rs/manatan-audio-sdk/latest/manatan_audio_sdk/) · [Starter](examples/audio-lookup/) |
 
 ## Quick start
+
+[Download a standalone starter](examples/README.md#download-one-project) to build with the published SDKs without cloning this repository.
 
 <details>
 <summary><strong>Build the media and flashcards examples</strong></summary>
@@ -91,7 +93,9 @@ fn main() -> Result<(), Box<dyn Error>> {
 
 ## Contributing
 
-Start with the [development guide](docs/DEVELOPMENT.md). The public workspace contains the SDKs and packaging tools. The application source is maintained separately.
+[Development guide](docs/DEVELOPMENT.md) · [SDK releases](docs/RELEASING.md)
+
+The public workspace contains the SDKs and packaging tools. The application source is maintained separately.
 
 - **All changes** — Run `cargo test --workspace --locked` and `cargo fmt --all --check`.
 - **Extensions** — Rebuild the examples and verify the published WebAssembly interfaces.
