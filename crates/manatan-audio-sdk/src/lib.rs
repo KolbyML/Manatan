@@ -56,7 +56,12 @@ pub struct AudioPack {
 impl AudioPack {
     /// Open a pack without loading its audio. Returns None for unrelated files.
     pub fn open(path: &Path) -> Result<Option<Self>> {
-        let file = File::open(path)?;
+        Self::from_file(File::open(path)?)
+    }
+
+    /// Open an owned, seekable file, including a duplicated document descriptor.
+    /// Reads start at the beginning regardless of the current cursor position.
+    pub fn from_file(file: File) -> Result<Option<Self>> {
         let mut header: [u8; HEADER_SIZE as usize] = [0; HEADER_SIZE as usize];
         match read_at(&file, 0, &mut header[..8]) {
             Ok(()) => {}

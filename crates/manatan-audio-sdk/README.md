@@ -1,14 +1,30 @@
 # Manatan Audio SDK
 
-[API reference](https://docs.rs/manatan-audio-sdk/latest/manatan_audio_sdk/) · [Standalone starter](https://github.com/KolbyML/Manatan/tree/master/examples/audio-lookup)
+[API reference](https://docs.rs/manatan-audio-sdk/latest/manatan_audio_sdk/) · [Standalone starter](https://github.com/KolbyML/Manatan/tree/master/examples/audio-lookup) · [Changelog](https://github.com/KolbyML/Manatan/blob/master/crates/manatan-audio-sdk/CHANGELOG.md)
 
 Read v1 and v2 pronunciation packs, build v2 from WebM files or SQLite,
 and upgrade a v1 pack without re-encoding its audio. The native Rust library
 and the `mnaudio` command work independently of the application.
 
+## Install the CLI
+
+Run `cargo install manatan-audio-sdk --locked` or choose a build from the
+[SDK workflow on master](https://github.com/KolbyML/Manatan/actions/workflows/sdks.yml?query=branch%3Amaster).
+Open a successful run and download the `mnaudio` artifact for your platform.
+GitHub requires sign-in for workflow artifacts. Extract the outer ZIP, verify
+the archive against its SHA-256 file, then unpack it and put the executable on your PATH.
+
+| Platform | Archive target |
+| --- | --- |
+| macOS Apple Silicon | `aarch64-apple-darwin` |
+| macOS Intel | `x86_64-apple-darwin` |
+| Windows x64 | `x86_64-pc-windows-msvc` |
+| Linux x64 | `x86_64-unknown-linux-gnu` |
+
+Versioned builds appear under **mnaudio** in [GitHub Releases](https://github.com/KolbyML/Manatan/releases) when the SDK is published.
+
 ## Build and inspect a pack
 
-Run `cargo install manatan-audio-sdk --locked` to install the published CLI.
 Save a UTF-8 JSON array as `clips.json` next to your WebM files.
 
 ```json

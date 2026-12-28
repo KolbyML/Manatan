@@ -1,12 +1,12 @@
 [package]
 name = "manatan-audio-sdk"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 license.workspace = true
 repository.workspace = true
 authors.workspace = true
 description = "Read, write, validate and upgrade Manatan pronunciation audio packs."
-include = ["src/**", "README.md", "LICENSE"]
+include = ["src/**", "tests/**", "README.md", "CHANGELOG.md", "LICENSE"]
 
 [dependencies]
 anyhow = "1"

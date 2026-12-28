@@ -8,7 +8,7 @@ repository.workspace = true
 authors.workspace = true
 readme = "README.md"
 publish = ["crates-io"]
-include = ["src/**", "wit/**", "README.md", "LICENSE"]
+include = ["src/**", "wit/**", "README.md", "CHANGELOG.md", "LICENSE"]
 keywords = ["manatan", "manga", "anime", "novel", "wasm"]
 categories = ["wasm", "api-bindings"]
 

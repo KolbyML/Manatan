@@ -23,6 +23,8 @@
 | **[manatan-flashcards-sdk](crates/manatan-flashcards-sdk)**<br>[![manatan-flashcards-sdk on crates.io](https://img.shields.io/crates/v/manatan-flashcards-sdk?color=ca641d&logo=rust&logoColor=white)](https://crates.io/crates/manatan-flashcards-sdk) | Dashboard panels and custom review tools | [Authoring](docs/flashcards/AUTHORING.md)<br>[API](https://docs.rs/manatan-flashcards-sdk/latest/manatan_flashcards_sdk/) · [Starter](examples/study-panel/) |
 | **[manatan-audio-sdk](crates/manatan-audio-sdk)**<br>[![manatan-audio-sdk on crates.io](https://img.shields.io/crates/v/manatan-audio-sdk?color=ca641d&logo=rust&logoColor=white)](https://crates.io/crates/manatan-audio-sdk) | Pronunciation packs from WebM files or SQLite databases | [CLI guide](crates/manatan-audio-sdk/README.md)<br>[API](https://docs.rs/manatan-audio-sdk/latest/manatan_audio_sdk/) · [Starter](examples/audio-lookup/) |
 
+[Media changes](crates/manatan-sdk/CHANGELOG.md) · [Flashcards changes](crates/manatan-flashcards-sdk/CHANGELOG.md) · [Audio changes](crates/manatan-audio-sdk/CHANGELOG.md)
+
 ## Quick start
 
 [Download a standalone starter](examples/README.md#download-one-project) to build with the published SDKs without cloning this repository.
@@ -45,7 +47,7 @@ The script builds both WebAssembly components, verifies their exported interface
 <details>
 <summary><strong>Create and validate a pronunciation pack</strong></summary>
 
-Install the native CLI from crates.io. Put your WebM files beside a [recording manifest](crates/manatan-audio-sdk/README.md#build-and-inspect-a-pack) named `clips.json`.
+Download a [prebuilt CLI](crates/manatan-audio-sdk/README.md#install-the-cli) or install it from crates.io. Put your WebM files beside a [recording manifest](crates/manatan-audio-sdk/README.md#build-and-inspect-a-pack) named `clips.json`.
 
 ```sh
 cargo install manatan-audio-sdk --locked

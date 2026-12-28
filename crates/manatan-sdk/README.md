@@ -1,6 +1,6 @@
 # Manatan SDK
 
-[API reference](https://docs.rs/manatan-sdk/latest/manatan_sdk/) · [Standalone starter](https://github.com/KolbyML/Manatan/tree/master/examples/paper-trail)
+[API reference](https://docs.rs/manatan-sdk/latest/manatan_sdk/) · [Standalone starter](https://github.com/KolbyML/Manatan/tree/master/examples/paper-trail) · [Changelog](https://github.com/KolbyML/Manatan/blob/master/crates/manatan-sdk/CHANGELOG.md)
 
 `manatan-sdk` is the public Rust SDK for building Manatan manga, video, and
 novel extensions as sandboxed WebAssembly components packaged in `.manatan2`

@@ -21,7 +21,7 @@ env:
 jobs:
   push_to_registry:
     name: Build & Push Docker Image
-    if: ${{ github.event_name == 'workflow_dispatch' || github.event.action == 'published' }}
+    if: ${{ github.event_name == 'workflow_dispatch' || (github.event.action == 'published' && !startsWith(github.event.release.tag_name, 'mnaudio-v')) }}
     runs-on: ubuntu-latest
     permissions:
       contents: read

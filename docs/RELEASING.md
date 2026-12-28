@@ -5,7 +5,7 @@ The [Publish SDK workflow](../.github/workflows/publish-sdk.yml) is manual.
 
 ## Prepare the release
 
-1. Update the selected crate's version and any affected dependency requirements.
+1. Update the selected crate's changelog, version and any affected dependency requirements.
    Run `cargo check --workspace` to refresh `Cargo.lock`. Review the diff.
 2. Run the [local checks](DEVELOPMENT.md#local-checks). For interface changes,
    compare the generated WIT with the host contract and test the example in a
@@ -36,3 +36,15 @@ for repository `KolbyML/Manatan`, workflow filename `publish-sdk.yml`, and
 environment `crates-io`. Restrict that GitHub environment to the master branch
 and require owner review. The publish job exchanges GitHub's identity token
 for a short-lived Cargo credential. No permanent registry secret is needed.
+
+## Audio CLI distribution
+
+Audio releases require native tests on Linux, Windows and both macOS architectures.
+Each runner upgrades a frozen legacy pack, validates both indexed packs and compares
+the extracted WebM bytes before uploading the archive and SHA-256 file. A dry run
+leaves the artifacts in Actions. After the approved crate is published, the workflow
+attaches those same files to a separate `mnaudio-vVERSION` release. It keeps the
+application release marked as latest.
+
+For a local build, run `cargo build --release --locked --bin mnaudio` and
+`python3 scripts/package-cli.py`. The archive and checksum land in `target/cli/`.

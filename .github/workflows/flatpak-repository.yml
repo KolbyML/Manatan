@@ -25,7 +25,7 @@ env:
 jobs:
   dispatch:
     name: Queue Flatpak publish from the default branch
-    if: github.event_name == 'release'
+    if: github.event_name == 'release' && !startsWith(github.event.release.tag_name, 'mnaudio-v')
     runs-on: ubuntu-24.04
     permissions:
       actions: write
