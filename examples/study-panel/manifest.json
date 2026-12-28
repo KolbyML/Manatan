@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "study-panel",
+  "name": "Study Panel",
+  "version": "0.1.0",
+  "description": "Shows the number of decks in the active collection on your dashboard. A minimal, read-only extension example.",
+  "author": "KolbyML",
+  "license": "MIT",
+  "apiVersion": 1,
+  "wasm": "study-panel.wasm",
+  "surfaces": ["dashboard"],
+  "permissions": {
+    "collection": "read"
+  }
+}

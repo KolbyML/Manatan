@@ -22,9 +22,14 @@ and supplies the sandbox-specific CEF and MPV runtimes around it.
   prerequisite.
 - Local media access is portal-first. The manifest deliberately does not grant
   unrestricted home or host filesystem access.
-- Desktop metadata, AppStream metadata, the icon, and the license are installed
-  from this public packaging directory. Newer binary payloads may provide the
-  same files, but the checked-in copies remain the authoritative fallback.
+- The application has no public license. Archives through 6.4.27 without
+  a notice retain the historical MIT fallback. Later builds default to the
+  copyright notice. The installer pairs the exported
+  AppStream license with that notice. The metadata itself remains CC0-1.0.
+  The [copyright notice](LICENSE.manatan) and [repository licensing guide](../../LICENSING.md)
+  describe which grants apply. Keep the application notice in sync with the
+  release. New payloads must include their own notice.
+- The desktop entry and icon use checked-in copies when missing from the payload.
 
 ## Signed update repository
 

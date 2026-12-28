@@ -3,7 +3,7 @@
 <component type="desktop-application">
   <id>io.github.kolbyml.Manatan</id>
   <metadata_license>CC0-1.0</metadata_license>
-  <project_license>MIT</project_license>
+  <project_license>LicenseRef-proprietary=https://github.com/KolbyML/Manatan/blob/master/packaging/flatpak/LICENSE.manatan</project_license>
   <name>Manatan</name>
   <summary>Learn languages with your media</summary>
   <developer id="io.github.kolbyml">

@@ -1,0 +1,13 @@
+[package]
+name = "paper-trail"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+manatan-sdk.workspace = true
+serde_json.workspace = true

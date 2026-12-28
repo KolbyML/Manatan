@@ -244,11 +244,10 @@ modules:
       - cp -a manatan/. ${FLATPAK_DEST}/lib/manatan/
       - chmod 0755 ${FLATPAK_DEST}/lib/manatan/Manatan ${FLATPAK_DEST}/lib/manatan/manatan-helper
       - install -Dm0755 manatan-flatpak ${FLATPAK_DEST}/bin/manatan
+      - sh install-notices.sh
       - install -Dm0755 manatan-flatpak-helper ${FLATPAK_DEST}/bin/manatan-helper
       - if test -f manatan/share/applications/io.github.kolbyml.Manatan.desktop; then install -Dm0644 manatan/share/applications/io.github.kolbyml.Manatan.desktop ${FLATPAK_DEST}/share/applications/io.github.kolbyml.Manatan.desktop; else install -Dm0644 io.github.kolbyml.Manatan.desktop ${FLATPAK_DEST}/share/applications/io.github.kolbyml.Manatan.desktop; fi
-      - if test -f manatan/share/metainfo/io.github.kolbyml.Manatan.metainfo.xml; then install -Dm0644 manatan/share/metainfo/io.github.kolbyml.Manatan.metainfo.xml ${FLATPAK_DEST}/share/metainfo/io.github.kolbyml.Manatan.metainfo.xml; else install -Dm0644 io.github.kolbyml.Manatan.metainfo.xml ${FLATPAK_DEST}/share/metainfo/io.github.kolbyml.Manatan.metainfo.xml; fi
       - if test -f manatan/share/icons/hicolor/512x512/apps/io.github.kolbyml.Manatan.png; then install -Dm0644 manatan/share/icons/hicolor/512x512/apps/io.github.kolbyml.Manatan.png ${FLATPAK_DEST}/share/icons/hicolor/512x512/apps/io.github.kolbyml.Manatan.png; else install -Dm0644 io.github.kolbyml.Manatan.png ${FLATPAK_DEST}/share/icons/hicolor/512x512/apps/io.github.kolbyml.Manatan.png; fi
-      - if test -f manatan/share/licenses/io.github.kolbyml.Manatan/manatan/LICENSE; then install -Dm0644 manatan/share/licenses/io.github.kolbyml.Manatan/manatan/LICENSE ${FLATPAK_DEST}/share/licenses/${FLATPAK_ID}/manatan/LICENSE; else install -Dm0644 LICENSE.manatan ${FLATPAK_DEST}/share/licenses/${FLATPAK_ID}/manatan/LICENSE; fi
     sources:
       - type: archive
         dest: manatan
@@ -288,3 +287,7 @@ modules:
         path: io.github.kolbyml.Manatan.png
       - type: file
         path: LICENSE.manatan
+      - type: file
+        path: LICENSE.legacy
+      - type: file
+        path: install-notices.sh

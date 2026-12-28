@@ -1,0 +1,25 @@
+name: SDKs
+on:
+  pull_request:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+          components: rustfmt, clippy
+      - run: cargo fmt --all --check
+      - run: cargo test --workspace --locked
+      - run: cargo clippy -p manatan-audio-sdk --all-targets --locked -- -D warnings
+      - run: cargo install wasm-tools --locked
+      - run: bash scripts/check-components.sh
+      - run: cargo package -p manatan-sdk -p manatan-flashcards-sdk -p manatan-audio-sdk

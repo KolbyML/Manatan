@@ -113,11 +113,27 @@ jobs:
           unzip -Z1 "$SCREENAI_LINUX_AMD64_ASSET" | grep -qx 'v1/resources/libchromescreenai.so'
 
       - name: Prepare Context
+        id: context
         run: |
           cp download_amd64/*.tar.gz manatan-linux-amd64.tar.gz
           cp download_arm64/*.tar.gz manatan-linux-arm64.tar.gz
 
-          ls -lh *.tar.gz
+          # Classify the packaged server independently of the public SDK repository.
+          for arch in amd64 arm64; do
+            archive="manatan-linux-$arch.tar.gz"
+            notice=share/licenses/io.github.kolbyml.Manatan/manatan/LICENSE
+            tar -tzf "$archive" > "$RUNNER_TEMP/$arch-files"
+            if grep -Fxq "$notice" "$RUNNER_TEMP/$arch-files"; then
+              tar -xOzf "$archive" "$notice" > "$RUNNER_TEMP/$arch-license"
+              grep -Fxq 'Manatan application copyright notice' "$RUNNER_TEMP/$arch-license"
+              current=LicenseRef-proprietary
+            else
+              current=NOASSERTION
+            fi
+            test "${license:-$current}" = "$current"
+            license="$current"
+          done
+          echo "license=$license" >> "$GITHUB_OUTPUT"
 
       - name: Configure Docker for this job
         run: |
@@ -213,6 +229,8 @@ jobs:
         uses: docker/metadata-action@v5
         with:
           images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+          labels: |
+            org.opencontainers.image.licenses=${{ steps.context.outputs.license }}
           tags: |
             type=raw,value=${{ steps.release.outputs.tag }}
             type=raw,value=latest,enable=${{ steps.release.outputs.push_latest == 'true' }}

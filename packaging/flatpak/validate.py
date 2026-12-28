@@ -202,8 +202,10 @@ def validate_metadata(directory: Path) -> None:
         fail("AppStream id does not match")
     if root.findtext("metadata_license") != "CC0-1.0":
         fail("AppStream metadata license must be CC0-1.0")
-    if not root.findtext("project_license"):
-        fail("AppStream project license is missing")
+    if root.findtext("project_license") != "LicenseRef-proprietary=https://github.com/KolbyML/Manatan/blob/master/packaging/flatpak/LICENSE.manatan":
+        fail("AppStream must link the Manatan copyright notice")
+    if not (directory / "LICENSE.manatan").read_text().startswith("Manatan application copyright notice"):
+        fail("Application copyright notice is missing")
     if root.findtext("launchable") != f"{APP_ID}.desktop":
         fail("AppStream launchable does not match the desktop file")
     screenshots = root.findall("./screenshots/screenshot")

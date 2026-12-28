@@ -2,6 +2,8 @@
 import os
 from pathlib import Path
 import re
+import shutil
+import xml.etree.ElementTree as ET
 import subprocess
 import tempfile
 import unittest
@@ -55,6 +57,39 @@ class PayloadPackagingTests(unittest.TestCase):
             records = destination / 'lib/manatan/share/licenses/manatan-media'
             self.assertEqual((records / 'sources.txt').read_text(), 'existing source records\n')
             self.assertEqual((records / 'NOTICE').read_text(), 'existing notices\n')
+
+
+class LicenseTests(unittest.TestCase):
+    def test_application_notice_matches_release(self):
+        app = validate.APP_ID
+        xml = f'{app}.metainfo.xml'
+        for version, embedded, expected in (
+            ('6.4.27', None, 'LICENSE.legacy'),
+            ('6.4.28', None, 'LICENSE.manatan'),
+            ('6.4.27', 'LICENSE.manatan', 'LICENSE.manatan'),
+            ('6.4.28', 'LICENSE.legacy', 'LICENSE.legacy'),
+        ):
+            with self.subTest(version=version, embedded=embedded), tempfile.TemporaryDirectory() as path:
+                root = Path(path)
+                for file in ('LICENSE.manatan', 'LICENSE.legacy'):
+                    shutil.copy(ROOT / file, root)
+                (root / xml).write_text(update_release.update_metainfo(
+                    (ROOT / xml).read_text(), version, '2026-12-27', []))
+                notice = Path('share/licenses') / app / 'manatan/LICENSE'
+                if embedded:
+                    (root / 'manatan' / notice).parent.mkdir(parents=True)
+                    shutil.copy(ROOT / embedded, root / 'manatan' / notice)
+                dest = root / 'app'
+                subprocess.run(['sh', str(ROOT / 'install-notices.sh')], cwd=root, check=True,
+                               env=dict(os.environ, FLATPAK_ID=app, FLATPAK_DEST=str(dest)))
+                self.assertEqual((dest / notice).read_bytes(), (ROOT / expected).read_bytes())
+                metadata = ET.parse(dest / 'share/metainfo' / xml)
+                project = metadata.findtext('project_license')
+                if expected == 'LICENSE.legacy':
+                    self.assertEqual(project, 'MIT')
+                else:
+                    self.assertTrue(project.startswith('LicenseRef-proprietary=https://'))
+                self.assertEqual(metadata.findtext('metadata_license'), 'CC0-1.0')
 
 
 class ReleaseApiTests(unittest.TestCase):
