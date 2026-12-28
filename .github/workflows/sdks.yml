@@ -25,7 +25,7 @@ jobs:
       - run: bash scripts/check-cli.sh
       - run: cargo install wasm-tools --locked
       - run: bash scripts/check-components.sh
-      - run: cargo package -p manatan-sdk -p manatan-flashcards-sdk -p manatan-audio-sdk -p cargo-manatan
+      - run: cargo package --registry crates-io -p manatan-sdk -p manatan-flashcards-sdk -p manatan-audio-sdk -p cargo-manatan
       - name: Build standalone starters from crates.io
         run: bash scripts/check-starters.sh
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

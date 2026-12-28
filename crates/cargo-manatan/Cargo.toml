@@ -5,6 +5,7 @@ edition = "2024"
 license.workspace = true
 repository.workspace = true
 authors.workspace = true
+publish = ["crates-io"]
 description = "Create, build, sign and share Manatan extensions from Cargo."
 
 [dependencies]
@@ -14,8 +15,8 @@ clap = { version = "4.5", features = ["derive"] }
 directories = "6"
 ed25519-dalek = { version = "2.2", features = ["rand_core"] }
 hex = "0.4"
-manatan-audio-sdk = "0.2.0"
-manatan-sdk = "2.1.1"
+manatan-audio-sdk = { version = "0.2.0", path = "../manatan-audio-sdk" }
+manatan-sdk = { version = "2.1.1", path = "../manatan-sdk" }
 qrcode = { version = "0.14", default-features = false, features = ["svg"] }
 rand_core = { version = "0.6", features = ["getrandom"] }
 resvg = "0.45"
