@@ -115,5 +115,5 @@ jobs:
           test "$(find . -name '*.sha256' | wc -l)" -eq 4
           sha256sum --check *.sha256
           gh release create "mnaudio-v$VERSION" ./* --repo "$GITHUB_REPOSITORY" \
-            --target "$GITHUB_SHA" --latest=false --title "mnaudio $VERSION" \
+            --target "$GITHUB_SHA" --prerelease --latest=false --title "mnaudio $VERSION" \
             --notes "Standalone pronunciation pack CLI. See https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_SHA/crates/manatan-audio-sdk/README.md"

@@ -43,8 +43,9 @@ Audio releases require native tests on Linux, Windows and both macOS architectur
 Each runner upgrades a frozen legacy pack, validates both indexed packs and compares
 the extracted WebM bytes before uploading the archive and SHA-256 file. A dry run
 leaves the artifacts in Actions. After the approved crate is published, the workflow
-attaches those same files to a separate `mnaudio-vVERSION` release. It keeps the
-application release marked as latest.
+attaches those same files to a separate `mnaudio-vVERSION` pre-release. GitHub never
+marks a pre-release as latest, so app downloads and update checks keep using the
+application release.
 
 For a local build, run `cargo build --release --locked --bin mnaudio` and
 `python3 scripts/package-cli.py`. The archive and checksum land in `target/cli/`.
