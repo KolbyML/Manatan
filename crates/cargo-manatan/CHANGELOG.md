@@ -1,5 +1,9 @@
 # Cargo Manatan changes
 
+## 0.1.1
+
+- Add an optional Discord invite to stores with `discord` in `manatan-store.json`.
+
 ## 0.1.0
 
 - Create, build, sign, preview and publish media extensions, Flashcards extensions and audio packs.

@@ -28,6 +28,27 @@ fn field<'a>(value: &'a Value, key: &str) -> Result<&'a str> {
         .filter(|s| !s.trim().is_empty())
         .with_context(|| format!("Missing {key}"))
 }
+/// Read the optional community link. Apps open it for people browsing the store,
+/// so it can only lead to a Discord invite.
+fn discord(cfg: &Value) -> Result<Option<&str>> {
+    let Some(value) = cfg.get("discord").filter(|v| !v.is_null() && *v != "") else {
+        return Ok(None);
+    };
+    let link = value.as_str().filter(|link| {
+        ["https://discord.gg/", "https://discord.com/invite/"]
+            .iter()
+            .find_map(|prefix| link.strip_prefix(prefix))
+            .is_some_and(|code| {
+                (2..=100).contains(&code.len())
+                    && code
+                        .bytes()
+                        .all(|b| b.is_ascii_alphanumeric() || b == b'-' || b == b'_')
+            })
+    });
+    Ok(Some(link.context(
+        "Set discord in manatan-store.json to an invite link such as https://discord.gg/CODE",
+    )?))
+}
 fn valid_id(id: &str) -> bool {
     id.len() <= 192
         && id.as_bytes().first().is_some_and(u8::is_ascii_alphanumeric)
@@ -397,6 +418,7 @@ pub fn publish(
         name.len() <= 100 && description.len() <= 1024,
         "Shorten the store name or description"
     );
+    let discord = discord(&cfg)?;
     let out = root.join("target/manatan/catalog");
     fs::create_dir_all(&out)?;
     let previous = if dry { None } else { latest(repo)? };
@@ -504,6 +526,9 @@ pub fn publish(
         "Select a registered project or add one with cargo manatan store add (maximum 1000)"
     );
     let mut catalog = json!({"schema":2,"name":name,"description":description,"projects":projects});
+    if let Some(link) = discord {
+        catalog["discord"] = json!(link);
+    }
     let mut branding = Vec::new();
     let icon = Path::new("store/icon.png");
     if icon.try_exists()? {
@@ -552,6 +577,7 @@ pub fn publish(
                 repo,
                 name,
                 description,
+                discord,
                 icon: icon.is_file().then(|| icon.into()),
                 projects: &pages_list,
                 standalone: false,
@@ -667,10 +693,39 @@ pub fn preview(out: &Path) -> Result<()> {
         repo,
         name: field(&cfg, "name")?,
         description: cfg["description"].as_str().unwrap_or(""),
+        discord: discord(&cfg)?,
         icon: icon.is_file().then(|| icon.into()),
         projects: &projects,
         standalone: false,
         local: true,
     }
     .build(out, &pages::address(repo))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn discord_accepts_only_invites() {
+        for link in [
+            "https://discord.gg/willow-club",
+            "https://discord.com/invite/Ab3dE",
+        ] {
+            assert_eq!(discord(&json!({"discord":link})).unwrap(), Some(link));
+        }
+        for unset in [json!({}), json!({"discord":null}), json!({"discord":""})] {
+            assert_eq!(discord(&unset).unwrap(), None);
+        }
+        for bad in [
+            json!("http://discord.gg/willow"),
+            json!("https://discord.gg/"),
+            json!("https://discord.gg/a/../b"),
+            json!("https://discord.gg.example.org/willow"),
+            json!("willow"),
+            json!(7),
+        ] {
+            assert!(discord(&json!({"discord":bad})).is_err());
+        }
+    }
 }

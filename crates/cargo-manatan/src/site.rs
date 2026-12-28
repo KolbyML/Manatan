@@ -28,6 +28,7 @@ pub struct Site<'a> {
     pub repo: &'a str,
     pub name: &'a str,
     pub description: &'a str,
+    pub discord: Option<&'a str>,
     pub icon: Option<PathBuf>,
     pub projects: &'a [Project],
     /// The repository contains one project, so its page is the front page.
@@ -304,13 +305,16 @@ impl Site<'_> {
     fn footer(&self, root: &str) -> String {
         let repo = escape(self.repo);
         let owner = escape(self.owner());
+        let discord = self.discord.map_or_else(String::new, |link| {
+            format!("<a href=\"{}\">Discord</a> · ", escape(link))
+        });
         let action = if self.standalone {
             "Install"
         } else {
             "Add store"
         };
         format!(
-            "<footer><div class=\"wrap\"><p>Published by <a href=\"https://github.com/{repo}\">{owner}</a>. Projects are independent and not reviewed by Manatan. Only install from publishers you trust.</p><p><a href=\"https://github.com/{repo}/releases\">Releases</a> · <a href=\"{APP}\">About Manatan</a></p></div></footer>\n<dialog aria-labelledby=\"help\"><h2 id=\"help\">Didn’t open?</h2><ol class=\"steps\"><li><a href=\"{DOWNLOAD}\">Get Manatan</a>, or update to the latest version.</li><li>Return to this page and choose {action} again.</li><li>You can also open More → Stores → Add in the app and paste <button class=\"copy\" data-copy=\"{repo}\">{repo}</button></li></ol><form method=\"dialog\" class=\"acts\"><a class=\"btn\" href=\"{DOWNLOAD}\">Get Manatan</a><button class=\"btn plain\">Close</button></form></dialog>\n<script src=\"{root}site.js\"></script></body></html>\n"
+            "<footer><div class=\"wrap\"><p>Published by <a href=\"https://github.com/{repo}\">{owner}</a>. Projects are independent and not reviewed by Manatan. Only install from publishers you trust.</p><p>{discord}<a href=\"https://github.com/{repo}/releases\">Releases</a> · <a href=\"{APP}\">About Manatan</a></p></div></footer>\n<dialog aria-labelledby=\"help\"><h2 id=\"help\">Didn’t open?</h2><ol class=\"steps\"><li><a href=\"{DOWNLOAD}\">Get Manatan</a>, or update to the latest version.</li><li>Return to this page and choose {action} again.</li><li>You can also open More → Stores → Add in the app and paste <button class=\"copy\" data-copy=\"{repo}\">{repo}</button></li></ol><form method=\"dialog\" class=\"acts\"><a class=\"btn\" href=\"{DOWNLOAD}\">Get Manatan</a><button class=\"btn plain\">Close</button></form></dialog>\n<script src=\"{root}site.js\"></script></body></html>\n"
         )
     }
 
@@ -732,6 +736,7 @@ mod tests {
             repo: "example/library",
             name: bad,
             description: bad,
+            discord: Some("https://discord.gg/willow"),
             icon: None,
             projects: &projects,
             standalone: false,
@@ -745,6 +750,7 @@ mod tests {
         }
         let html = fs::read_to_string(out.join("projects/cards/index.html"))?;
         assert!(html.contains("creation=example%2Flibrary&amp;project=cards"));
+        assert!(html.contains("<a href=\"https://discord.gg/willow\">Discord</a>"));
         assert!(html.contains(
             "og:image\" content=\"https://example.github.io/library/projects/cards/share.png"
         ));
@@ -777,6 +783,7 @@ mod tests {
             repo: "example/daily-voices",
             name: "Daily Voices",
             description: "",
+            discord: None,
             icon: None,
             projects: &projects,
             standalone: true,

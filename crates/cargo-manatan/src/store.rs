@@ -245,6 +245,7 @@ pub fn run(action: Store) -> Result<()> {
             repo,
             name: projects[0].title(),
             description: "",
+            discord: None,
             icon: None,
             projects: &projects,
             standalone: true,

@@ -50,6 +50,7 @@ cargo manatan store publish
 Share your storefront at `https://OWNER.github.io/REPO/`. Manatan groups all projects under the same source. Each project has its own listing, permissions and updates. Installed audio packs stay separate. Use the project menu to switch the active pack for word lookups.
 
 - **Identity** — edit the store name and description in `manatan-store.json`. Add an optional `store/icon.png` up to 2 MiB beside it. Each member can also have its own artwork and previews.
+- **Discord** — add `"discord": "https://discord.gg/CODE"` to `manatan-store.json` to show your server on the store’s website and beside the store in the app.
 - **Versions** — change the extension’s `version` in its manifest and increase `versionCode` for media. Audio starts at `1.0.0` in the workspace file. Edit its version there and optionally add a `name`. Keep IDs stable and unique across the whole store.
 - **Update one project** — run `cargo manatan store publish --project voices` from the workspace. You can also select its path. The CLI carries forward the other released projects without rebuilding them. A full publish skips unchanged versions. Removing a local entry does not unpublish a remote project.
 - **Large packs** — use `--part-mib 512` to adjust the default 1024 MiB part size. If interrupted, repeat the same command with `--resume` using the original inputs and staging directory.
