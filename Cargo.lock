@@ -469,14 +469,14 @@ dependencies = [
 
 [[package]]
 name = "manatan-flashcards-sdk"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "wit-bindgen",
 ]
 
 [[package]]
 name = "manatan-sdk"
-version = "2.1.0"
+version = "2.1.1"
 dependencies = [
  "base64",
  "scraper",

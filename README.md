@@ -1,24 +1,34 @@
-<p align="center"><img src="docs/assets/logo.png" width="64" alt="Manatan logo"></p>
+<p align="center">
+  <img src="docs/assets/logo.png" width="84" alt="Manatan logo">
+</p>
 
-# Manatan
+<h1 align="center">Manatan</h1>
 
-This repository contains the official Manatan SDKs, file format specifications, and packaging for Docker and Flatpak. The application source is maintained separately.
+<p align="center">
+  Build media extensions, flashcard tools, and pronunciation packs for Manatan.
+</p>
 
-[Website](https://manatan.com) · [Download Manatan](https://manatan.com/download) · [User documentation](https://manatan.com/docs) · [Discord](https://discord.gg/tDAtpPN8KK)
+<p align="center">
+  <a href="https://manatan.com"><img src="https://img.shields.io/badge/Website-334155?style=for-the-badge" alt="Manatan website"></a>
+  <a href="https://manatan.com/download"><img src="https://img.shields.io/badge/Download-167D56?style=for-the-badge" alt="Download Manatan"></a>
+  <a href="https://manatan.com/docs"><img src="https://img.shields.io/badge/User_docs-2266BB?style=for-the-badge" alt="User documentation"></a>
+  <a href="https://discord.gg/tDAtpPN8KK"><img src="https://img.shields.io/badge/Join_Discord-5865F2?style=for-the-badge&amp;logo=discord&amp;logoColor=white" alt="Join the Manatan Discord"></a>
+</p>
 
-## Developer SDKs
+## Choose an SDK
 
-| Rust crate | What you can build | Format |
+| Rust SDK | What you can build | Guides |
 | --- | --- | --- |
-| [manatan-sdk](crates/manatan-sdk) | Manga, video, and novel extensions | `.manatan2` |
-| [manatan-flashcards-sdk](crates/manatan-flashcards-sdk) | Dashboard panels, review tools, and study workflows | `.mext` |
-| [manatan-audio-sdk](crates/manatan-audio-sdk) | Pronunciation packs from WebM files or SQLite databases | `.mnaudio` |
+| **[manatan-sdk](crates/manatan-sdk)**<br>[![manatan-sdk on crates.io](https://img.shields.io/crates/v/manatan-sdk?color=ca641d&logo=rust&logoColor=white)](https://crates.io/crates/manatan-sdk) | Manga, video, and novel extensions | [Authoring](docs/extensions/AUTHORING.md)<br>[Example](examples/paper-trail/src/lib.rs) |
+| **[manatan-flashcards-sdk](crates/manatan-flashcards-sdk)**<br>[![manatan-flashcards-sdk on crates.io](https://img.shields.io/crates/v/manatan-flashcards-sdk?color=ca641d&logo=rust&logoColor=white)](https://crates.io/crates/manatan-flashcards-sdk) | Dashboard panels and custom review tools | [Authoring](docs/flashcards/AUTHORING.md)<br>[Example](examples/study-panel/src/lib.rs) |
+| **[manatan-audio-sdk](crates/manatan-audio-sdk)**<br>[![manatan-audio-sdk on crates.io](https://img.shields.io/crates/v/manatan-audio-sdk?color=ca641d&logo=rust&logoColor=white)](https://crates.io/crates/manatan-audio-sdk) | Pronunciation packs from WebM files or SQLite databases | [API & CLI](crates/manatan-audio-sdk/README.md) |
 
-## Getting started
+## Quick start
 
-### Build an extension
+<details>
+<summary><strong>Build the media and flashcards examples</strong></summary>
 
-Both extension SDKs compile Rust code into WebAssembly components. Start with the [catalog example](examples/paper-trail/src/lib.rs) or the [flashcards dashboard](examples/study-panel/src/lib.rs). With stable Rust installed, run these commands from the repository root.
+With stable Rust installed, run these commands from the repository root.
 
 ```sh
 rustup target add wasm32-unknown-unknown
@@ -26,19 +36,27 @@ cargo install wasm-tools --locked
 bash scripts/check-components.sh
 ```
 
-The script builds both examples, checks their exported interfaces, and writes the components to `target/components/`. Follow the [media authoring guide](docs/extensions/AUTHORING.md) or [flashcards authoring guide](docs/flashcards/AUTHORING.md) to package your extension for installation.
+The script builds both WebAssembly components, verifies their exported interfaces, and writes them to `target/components/`.
 
-### Create a pronunciation pack
+</details>
 
-The audio SDK runs natively. The [audio guide](crates/manatan-audio-sdk/README.md) shows how to describe your recordings in `clips.json`.
+<details>
+<summary><strong>Create and validate a pronunciation pack</strong></summary>
+
+Install the native CLI from crates.io. Put your WebM files beside a [recording manifest](crates/manatan-audio-sdk/README.md#build-and-inspect-a-pack) named `clips.json`.
 
 ```sh
-cargo install --locked --path crates/manatan-audio-sdk
+cargo install manatan-audio-sdk --locked
 mnaudio build clips.json voices.mnaudio
 mnaudio validate voices.mnaudio
 ```
 
-Use the Rust API to look up a recording and extract its original WebM bytes.
+</details>
+
+<details>
+<summary><strong>Look up a recording in Rust</strong></summary>
+
+Run `cargo add manatan-audio-sdk` in your Rust project. This example reads the original WebM bytes for 雪 from `voices.mnaudio`.
 
 ```rust
 use manatan_audio_sdk::AudioPack;
@@ -55,18 +73,32 @@ fn main() -> Result<(), Box<dyn Error>> {
 }
 ```
 
+</details>
+
 ## Format specifications
 
-- **Media extensions** · [Package format and signing](docs/extensions/FORMAT.md) · [WebAssembly interface](crates/manatan-sdk/wit/world.wit)
-- **Flashcards** · [Manifest and packaging](docs/flashcards/AUTHORING.md) · [Permissions](docs/flashcards/CAPABILITIES.md) · [WebAssembly interface](crates/manatan-flashcards-sdk/wit/world.wit)
-- **Audio** · [Binary layout, lookup indexes, and backward compatibility](docs/mnaudio/FORMAT.md)
+| Format | Reference |
+| --- | --- |
+| `.manatan2` | [Package format and signing](docs/extensions/FORMAT.md) · [WebAssembly interface](crates/manatan-sdk/wit/world.wit) |
+| `.mext` | [Manifest and packaging](docs/flashcards/AUTHORING.md) · [Permissions](docs/flashcards/CAPABILITIES.md) · [WebAssembly interface](crates/manatan-flashcards-sdk/wit/world.wit) |
+| `.mnaudio` | [Binary layout, lookup indexes, and compatibility](docs/mnaudio/FORMAT.md) |
 
 ## Self-hosting and packaging
 
-- **Docker** · [Run a release](docs/DEVELOPMENT.md#running-a-release) with [Docker Compose](docker-compose.yml). The [Dockerfile](Dockerfile) packages prebuilt Linux releases.
-- **Flatpak** · [Install Manatan](https://kolbyml.github.io/Manatan/) or read the [packaging and repository guide](packaging/flatpak/README.md).
+**Docker** · [Run the server](docs/DEVELOPMENT.md#running-a-release) · [Compose file](docker-compose.yml) · [Dockerfile](Dockerfile)
 
-## Repository structure
+**Flatpak** · [Install on Linux](https://kolbyml.github.io/Manatan/) · [Packaging guide](packaging/flatpak/README.md)
+
+## Contributing
+
+Start with the [development guide](docs/DEVELOPMENT.md). The public workspace contains the SDKs and packaging tools. The application source is maintained separately.
+
+- **All changes** — Run `cargo test --workspace --locked` and `cargo fmt --all --check`.
+- **Extensions** — Rebuild the examples and verify the published WebAssembly interfaces.
+- **Audio** — Test all supported pack versions.
+
+<details>
+<summary><strong>Repository layout</strong></summary>
 
 ```text
 crates/            Rust SDKs, WebAssembly interfaces, and the audio CLI
@@ -77,9 +109,7 @@ scripts/           WebAssembly component checks
 .github/workflows/ SDK checks and release automation
 ```
 
-## Contributing
-
-Run `cargo test --workspace --locked` and `cargo fmt --all --check` before submitting changes. For extension changes, rebuild the example components and check compatibility with the published interfaces. For audio changes, test all supported pack versions. See the [development guide](docs/DEVELOPMENT.md) for the full workflow.
+</details>
 
 ## License
 
