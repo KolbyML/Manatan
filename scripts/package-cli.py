@@ -51,7 +51,7 @@ def main():
                 with path.open("rb") as stream:
                     archive.addfile(info, stream)
     digest = hashlib.sha256(output.read_bytes()).hexdigest()
-    output.with_name(output.name + ".sha256").write_text(f"{digest}  {output.name}\n")
+    output.with_name(output.name + ".sha256").write_bytes(f"{digest}  {output.name}\n".encode("ascii"))
     print(output)
 
 
