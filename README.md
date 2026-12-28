@@ -65,12 +65,12 @@ The script builds both WebAssembly components, verifies their exported interface
 <details>
 <summary><strong>Create and validate a pronunciation pack</strong></summary>
 
-Download a [prebuilt CLI](crates/manatan-audio-sdk/README.md#install-the-cli) or install it from crates.io. Put your WebM files beside a [recording manifest](crates/manatan-audio-sdk/README.md#build-and-inspect-a-pack) named `clips.json`.
+Put your WebM files beside a [recording manifest](crates/manatan-audio-sdk/README.md#build-and-inspect-a-pack) named `clips.json`.
 
 ```sh
-cargo install manatan-audio-sdk --locked
-mnaudio build clips.json voices.manatanaudio
-mnaudio validate voices.manatanaudio
+cargo install cargo-manatan --locked
+cargo manatan audio build clips.json voices.manatanaudio
+cargo manatan audio validate voices.manatanaudio
 ```
 
 </details>

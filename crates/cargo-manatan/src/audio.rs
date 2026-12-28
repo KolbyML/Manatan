@@ -1,7 +1,7 @@
 use super::{share::validate_repo, write};
 use anyhow::{Context, Result, ensure};
 use clap::Subcommand;
-use manatan_audio_sdk::{AudioPack, Recording, write_pack};
+use manatan_audio_sdk::{AudioPack, Recording, convert_sqlite, upgrade_v1, write_pack};
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 use std::{
@@ -21,6 +21,25 @@ pub enum Audio {
     Build { manifest: PathBuf, output: PathBuf },
     /// Check every recording and lookup index.
     Validate { pack: PathBuf },
+    /// Convert a SQLite audio library into a pack.
+    Convert { database: PathBuf, output: PathBuf },
+    /// Rebuild a version 1 pack with lookup indexes, without re-encoding audio.
+    Upgrade { pack: PathBuf, output: PathBuf },
+    /// Show a pack's ID, format version, clip count and sources.
+    Inspect { pack: PathBuf },
+    /// Print the recordings for a word as JSON.
+    Lookup {
+        pack: PathBuf,
+        term: String,
+        #[arg(default_value = "")]
+        reading: String,
+    },
+    /// Save one recording as a WebM file.
+    Extract {
+        pack: PathBuf,
+        clip: u32,
+        output: PathBuf,
+    },
     /// Split a pack and publish a versioned release with a single install link.
     Publish {
         pack: PathBuf,
@@ -49,9 +68,13 @@ fn check_path(path: &Path) -> Result<()> {
     Ok(())
 }
 
-fn validate(path: &Path) -> Result<AudioPack> {
+fn open(path: &Path) -> Result<AudioPack> {
     check_path(path)?;
-    let pack = AudioPack::open(path)?.context("Expected a .manatanaudio file")?;
+    AudioPack::open(path)?.context("Expected a .manatanaudio file")
+}
+
+fn validate(path: &Path) -> Result<AudioPack> {
+    let pack = open(path)?;
     eprintln!(
         " Validating {} clips in {}",
         pack.clip_count(),
@@ -80,6 +103,42 @@ pub(crate) fn execute(cmd: Audio, staging: Option<&Path>) -> Result<Vec<PathBuf>
         Audio::Validate { pack } => {
             validate(&pack)?;
             println!("     Valid {}", pack.display());
+        }
+        Audio::Convert { database, output } => {
+            check_path(&output)?;
+            let count = convert_sqlite(&database, &output)?;
+            println!(" Converted {} ({count} recordings)", output.display());
+        }
+        Audio::Upgrade { pack, output } => {
+            check_path(&output)?;
+            let count = upgrade_v1(&pack, &output)?;
+            println!("  Upgraded {} ({count} recordings)", output.display());
+        }
+        Audio::Inspect { pack } => {
+            let pack = open(&pack)?;
+            println!(
+                "{} v{} ({} clips) {:?}",
+                pack.id(),
+                pack.version(),
+                pack.clip_count(),
+                pack.indexed_sources()?
+            );
+        }
+        Audio::Lookup {
+            pack,
+            term,
+            reading,
+        } => {
+            let pack = open(&pack)?;
+            println!(
+                "{}",
+                json!({"default":pack.lookup(&term, &reading)?,"recordings":pack.indexed_clips(&term, &reading)?})
+            );
+        }
+        Audio::Extract { pack, clip, output } => {
+            let bytes = open(&pack)?.clip(clip)?.context("Unknown clip")?;
+            File::create_new(&output)?.write_all(&bytes)?;
+            println!("     Saved {}", output.display());
         }
         Audio::Publish {
             pack,

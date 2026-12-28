@@ -4,3 +4,4 @@
 
 - Create, build, sign, preview and publish media extensions, Flashcards extensions and audio packs.
 - Publish several projects from one repository as a store, with a generated GitHub Pages website.
+- Convert, upgrade, inspect, search and extract pronunciation packs with `cargo manatan audio`.

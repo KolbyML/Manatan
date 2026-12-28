@@ -37,19 +37,16 @@ environment `crates-io`. Restrict that GitHub environment to the master branch
 and require owner review. The publish job exchanges GitHub's identity token
 for a short-lived Cargo credential. No permanent registry secret is needed.
 
-## Audio CLI distribution
+Trusted publishing cannot create a crate. For the first cargo-manatan release, store a
+short-lived token with the publish-new scope as `CRATES_IO_TOKEN` in the `crates-io`
+environment. Delete it afterwards and register the trusted publisher.
+
+## Audio tools
 
 Audio releases require native tests on Linux, Windows and both macOS architectures.
-Each runner upgrades a frozen legacy pack, validates both indexed packs and compares
-the extracted WebM bytes before uploading the archive and SHA-256 file. A dry run
-leaves the artifacts in Actions. After the approved crate is published, the workflow
-attaches those same files to a separate `mnaudio-vVERSION` pre-release. GitHub never
-marks a pre-release as latest, so app downloads and update checks keep using the
-application release.
-
-For a local build, run `cargo build --release --locked --bin mnaudio` and
-`python3 scripts/package-cli.py`. The archive and checksum land in `target/cli/`.
-
+The tests upgrade a frozen legacy pack, validate both indexed packs and compare the
+extracted WebM bytes. The tools ship in `cargo manatan audio` through crates.io.
+GitHub Releases in this repository are for the application only.
 
 ## Cargo subcommand
 

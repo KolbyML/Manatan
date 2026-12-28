@@ -1,4 +1,4 @@
-name: Native SDK tests and audio CLI
+name: Native SDK and CLI tests
 on:
   workflow_call:
 
@@ -18,13 +18,3 @@ jobs:
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@stable
       - run: cargo test --workspace --locked
-      - run: cargo build --locked --release --bin mnaudio
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - run: python scripts/package-cli.py
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: mnaudio-${{ matrix.os }}
-          path: target/cli/*
-          if-no-files-found: error

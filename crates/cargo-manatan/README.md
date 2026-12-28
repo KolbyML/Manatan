@@ -184,4 +184,18 @@ cargo manatan audio publish voices.manatanaudio --github OWNER/voices --version 
 
 This command keeps the parts and release metadata in `target/manatan/audio-vVERSION/`. Repeat with the same file and part size plus `--resume` to recover a draft.
 
+### Work with pack files
+
+| Command after `cargo manatan audio` | Result |
+| --- | --- |
+| `build clips.json voices.manatanaudio` | Build a pack from WebM files |
+| `convert library.db voices.manatanaudio` | Convert a SQLite library |
+| `upgrade old.manatanaudio new.manatanaudio` | Add lookup indexes to a version 1 pack |
+| `inspect voices.manatanaudio` | Show the ID, version, clip count and sources |
+| `validate voices.manatanaudio` | Check every recording and index |
+| `lookup voices.manatanaudio 雪 ゆき` | Print matching recordings as JSON. The reading is optional |
+| `extract voices.manatanaudio 0 clip.webm` | Save one recording by its clip ID |
+
+See the [audio SDK guide](https://github.com/KolbyML/Manatan/tree/master/crates/manatan-audio-sdk#build-and-inspect-a-pack) for the `clips.json` and SQLite layouts.
+
 The current importer supports packs up to 8191 MiB on 64-bit hosts. A 32-bit host or reverse proxy may impose a smaller request limit. Checksums detect transfer errors. Only install from publishers you trust.

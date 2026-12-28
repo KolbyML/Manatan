@@ -92,28 +92,6 @@ jobs:
         uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9 # v1.0.6
       - name: Publish the selected crate
         env:
-          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+          # Trusted publishing cannot create a crate, so the first CLI release needs a token.
+          CARGO_REGISTRY_TOKEN: ${{ inputs.crate == 'cargo-manatan' && secrets.CRATES_IO_TOKEN || steps.auth.outputs.token }}
         run: cargo publish --registry crates-io --locked -p "$SDK"
-
-  cli-release:
-    needs: publish
-    if: inputs.crate == 'manatan-audio-sdk' && needs.publish.result == 'success'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/download-artifact@v8
-        with:
-          pattern: mnaudio-*
-          merge-multiple: true
-          path: dist
-      - name: Attach verified CLI builds without changing the latest app release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          cd dist
-          test "$(find . -name '*.sha256' | wc -l)" -eq 4
-          sha256sum --check *.sha256
-          gh release create "mnaudio-v$VERSION" ./* --repo "$GITHUB_REPOSITORY" \
-            --target "$GITHUB_SHA" --prerelease --latest=false --title "mnaudio $VERSION" \
-            --notes "Standalone pronunciation pack CLI. See https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_SHA/crates/manatan-audio-sdk/README.md"
