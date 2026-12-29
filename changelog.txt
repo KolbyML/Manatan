@@ -1,3 +1,44 @@
+## Release v6.4.29
+
+### Stores & Browse
+* Redesigned Stores with a browsable Discover page and a dedicated desktop layout.
+* Reopen Stores directly on the page where you left off.
+* Each store appears once, with its icon and links to its website and Discord.
+* Install and update dictionaries directly through Stores.
+* Browse now features an improved desktop layout.
+
+### Reader & Text Display
+* Suppress duplicate manga OCR lines while preserving printed furigana.
+* Separate vertical manga readings from underlines and preserve Japanese verb pronunciations.
+* Distinguish novel volumes from chapters and correct the display of illustrated pages.
+* Prevent audiobook highlights from clipping vertical text containing furigana.
+
+### Dictionaries & Media
+* Upgraded to Japanese dictionary revision 4 while keeping older cached data accessible offline.
+* Fixed playback skips after resuming interrupted HLS video downloads.
+
+### Downloads
+
+| System | Architecture | Download |
+|:---:|:---:|:---|
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg" width="50" alt="macOS"/> | aarch64 | [Manatan-v6.4.29-Mac-Silicon.dmg](https://github.com/KolbyML/Manatan/releases/download/v6.4.29/Manatan-v6.4.29-Mac-Silicon.dmg) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg" width="50" alt="macOS"/> | x86_64 | [Manatan-v6.4.29-Mac-Intel.dmg](https://github.com/KolbyML/Manatan/releases/download/v6.4.29/Manatan-v6.4.29-Mac-Intel.dmg) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows8/windows8-original.svg" width="50" alt="Windows"/> | x86_64 | [ManatanSetup-v6.4.29-Windows-x64.exe](https://github.com/KolbyML/Manatan/releases/download/v6.4.29/ManatanSetup-v6.4.29-Windows-x64.exe) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" width="50" alt="Linux"/> | x86_64 | [manatan_6.4.29_amd64.deb](https://github.com/KolbyML/Manatan/releases/download/v6.4.29/manatan_6.4.29_amd64.deb) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" width="50" alt="Linux"/> | aarch64 | [manatan_6.4.29_arm64.deb](https://github.com/KolbyML/Manatan/releases/download/v6.4.29/manatan_6.4.29_arm64.deb) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg" width="50" alt="Android"/> | ARM64 | [Manatan-Android-ARM64-v6.4.29.apk](https://github.com/KolbyML/Manatan/releases/download/v6.4.29/Manatan-Android-ARM64-v6.4.29.apk) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg" width="50" alt="Android"/> | ARM32 | [Manatan-Android-ARM32-v6.4.29.apk](https://github.com/KolbyML/Manatan/releases/download/v6.4.29/Manatan-Android-ARM32-v6.4.29.apk) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg" width="50" alt="iOS"/> | arm64 | [Manatan-v6.4.29-iOS.ipa](https://github.com/KolbyML/Manatan/releases/download/v6.4.29/Manatan-v6.4.29-iOS.ipa) |
+
+- The manatan-app and manatan-launcher archives are updater payloads, not the normal manual install path.
+- The legacy Manatan archives are one-time migration assets for older clients.
+- Android requires Android 8.0 or newer. Choose ARM64 for a 64-bit Android system, or ARM32 for a 32-bit Android system.
+- ARM32 support is experimental.
+- Checksums: [Checksums.sha256](https://github.com/KolbyML/Manatan/releases/download/v6.4.29/Checksums.sha256)
+
+<!-- manatan-approved-discord-v1 2a2a4d616e6174616e2076362e342e32392a2a0a0a2a2a53746f72657320262042726f7773652a2a0a2a20526564657369676e65642053746f726573207769746820612062726f777361626c6520446973636f766572207061676520616e64206120646564696361746564206465736b746f70206c61796f75742e0a2a2052656f70656e2053746f726573206469726563746c79206f6e20746865207061676520776865726520796f75206c656674206f66662e0a2a20456163682073746f72652061707065617273206f6e63652c2077697468206974732069636f6e20616e64206c696e6b7320746f20697473207765627369746520616e6420446973636f72642e0a2a20496e7374616c6c20616e64207570646174652064696374696f6e6172696573206469726563746c79207468726f7567682053746f7265732e0a2a2042726f777365206e6f7720666561747572657320616e20696d70726f766564206465736b746f70206c61796f75742e0a0a2a2a5265616465722026205465787420446973706c61792a2a0a2a205375707072657373206475706c6963617465206d616e6761204f4352206c696e6573207768696c652070726573657276696e67207072696e746564206675726967616e612e0a2a20536570617261746520766572746963616c206d616e67612072656164696e67732066726f6d20756e6465726c696e657320616e64207072657365727665204a6170616e65736520766572622070726f6e756e63696174696f6e732e0a2a2044697374696e6775697368206e6f76656c20766f6c756d65732066726f6d20636861707465727320616e6420636f72726563742074686520646973706c6179206f6620696c6c75737472617465642070616765732e0a2a2050726576656e7420617564696f626f6f6b20686967686c69676874732066726f6d20636c697070696e6720766572746963616c207465787420636f6e7461696e696e67206675726967616e612e0a0a2a2a44696374696f6e61726965732026204d656469612a2a0a2a20557067726164656420746f204a6170616e6573652064696374696f6e617279207265766973696f6e2034207768696c65206b656570696e67206f6c6465722063616368656420646174612061636365737369626c65206f66666c696e652e0a2a20466978656420706c61796261636b20736b69707320616674657220726573756d696e6720696e74657272757074656420484c5320766964656f20646f776e6c6f6164732e0a0a2a2a446f776e6c6f61643a2a2a2068747470733a2f2f6769746875622e636f6d2f4b6f6c62794d4c2f4d616e6174616e2f72656c65617365732f7461672f76362e342e32390a -->
+
+
 ## Release v6.4.28
 
 ### Stores
