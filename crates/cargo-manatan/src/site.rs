@@ -63,6 +63,7 @@ impl Project {
             "novel" => "Novel source",
             "flashcards" => "Flashcard extension",
             "audio" => "Word audio",
+            "dictionary" => "Dictionary",
             _ => "Project",
         }
     }
@@ -71,6 +72,7 @@ impl Project {
             ("", "audio") => {
                 "Pronunciation recordings that play offline when you look up a word in Manatan."
             }
+            ("", "dictionary") => "Adds definitions to word lookups in Manatan.",
             ("", "flashcards") => "Adds a study tool to Manatan Flashcards.",
             ("", "manga") => "Adds a manga source to Browse in Manatan.",
             ("", "video") => "Adds a video source to Browse in Manatan.",
@@ -372,6 +374,7 @@ impl Site<'_> {
                     "video" => "Video",
                     "novel" => "Novels",
                     "flashcards" => "Flashcards",
+                    "dictionary" => "Dictionaries",
                     _ => "Audio",
                 };
                 let _ = write!(
@@ -462,6 +465,7 @@ impl Site<'_> {
             ("language", "Language"),
             ("voice", "Voice"),
             ("quality", "Quality"),
+            ("license", "License"),
         ] {
             if !p.text(key).is_empty() {
                 fact(name, escape(p.text(key)));
@@ -519,6 +523,9 @@ impl Site<'_> {
             }
             "audio" => {
                 "Manatan checks the complete download before installing it. Recordings stay on your device and play offline."
+            }
+            "dictionary" => {
+                "Manatan checks the complete download before installing it. The dictionary stays on your device and works offline."
             }
             _ => {
                 "This extension is signed by its publisher. Manatan checks the signature before installing it and asks you to review a change of publisher."

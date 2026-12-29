@@ -5,7 +5,7 @@
 <h1 align="center">Manatan</h1>
 
 <p align="center">
-  Build media extensions, flashcard tools, and pronunciation packs for Manatan.
+  Build media extensions, flashcard tools, and pronunciation packs for Manatan, and share dictionaries.
 </p>
 
 <p align="center">
@@ -39,7 +39,7 @@ cd my-panel
 cargo manatan package
 ```
 
-Your project gets a store page automatically. You can also [publish multiple projects from all three SDKs in one store](crates/cargo-manatan/#publish-a-multi-project-store). Run `cargo manatan store preview` to preview [optional artwork, screenshots, sample cards and audio](crates/cargo-manatan/#optional-store-listing).
+Your project gets a store page automatically. You can also [share a dictionary](crates/cargo-manatan/#share-a-dictionary) or [publish multiple projects in one store](crates/cargo-manatan/#publish-a-multi-project-store). Run `cargo manatan store preview` to preview [optional artwork, screenshots, sample cards and audio](crates/cargo-manatan/#optional-store-listing).
 
 Use [the publishing guide](crates/cargo-manatan/#publish-a-shared-project) to share a GitHub release. In compatible native builds, paste its repository into **More → Stores → Add** to install it and check for updates.
 

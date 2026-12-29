@@ -71,6 +71,7 @@ impl Cover<'_> {
         let key = match self.kind {
             "audio" if self.standalone => format!("audio:{}", self.repo.to_lowercase()),
             "audio" => format!("audio:{}:{}", self.repo.to_lowercase(), self.id),
+            "dictionary" => format!("dictionary:{}:{}", self.repo.to_lowercase(), self.id),
             "flashcards" => format!("flashcards:{}", self.id),
             _ => format!("manatan:{}", self.id),
         };
@@ -88,6 +89,7 @@ impl Cover<'_> {
             "flashcards" => 271,
             "novel" => 27,
             "video" => 341,
+            "dictionary" => 150,
             _ => 215,
         };
         let shift = (seed % 37) as i32 - 18;

@@ -97,6 +97,14 @@ fn listing(
     if let Some(description) = manifest["description"].as_str().filter(|v| v.len() <= 4096) {
         data["description"] = json!(description);
     }
+    if !manifest["license"].is_null() {
+        let license = manifest["license"].as_str().unwrap_or("").trim();
+        ensure!(
+            !license.is_empty() && license.len() <= 300,
+            "Use up to 300 bytes of text for license, or leave it out"
+        );
+        data["license"] = json!(license);
+    }
     if !root.try_exists()? {
         return Ok(data);
     }
@@ -225,6 +233,7 @@ pub fn run(action: Store) -> Result<()> {
         let manifest = json_file(Path::new("manifest.json"))?;
         let kind = config["kind"]
             .as_str()
+            .or(manifest["kind"].as_str())
             .or(manifest["contentType"].as_str())
             .unwrap_or("flashcards")
             .to_lowercase();
@@ -269,9 +278,27 @@ fn json_file(path: &Path) -> Result<Value> {
     }
 }
 
+/// The archive names itself, so the store shows the title people see after
+/// installing. Its description is used unless the publisher wrote one.
+pub fn name_dictionary(manifest: &mut Value, root: &Path) -> Result<()> {
+    let file = manifest["file"].as_str().unwrap_or("dictionary.zip");
+    let index = crate::dictionary::details(&root.join(file))?;
+    manifest["name"] = json!(index["title"].as_str().unwrap_or_default().trim());
+    if manifest["description"].is_null()
+        && let Some(text) = index["description"].as_str().map(str::trim)
+        && !text.is_empty()
+    {
+        manifest["description"] = json!(text);
+    }
+    Ok(())
+}
+
 /// Build unpublished project details from local files for a preview.
 pub fn describe(root: &Path, out: &Path, kind: &str) -> Result<Value> {
-    let manifest = json_file(&root.join("manifest.json"))?;
+    let mut manifest = json_file(&root.join("manifest.json"))?;
+    if crate::Kind::parse(kind)? == crate::Kind::Dictionary {
+        name_dictionary(&mut manifest, root)?;
+    }
     ensure!(
         crate::Kind::parse(kind)?.content().handler == crate::Handler::Audio
             || manifest["name"].is_string(),

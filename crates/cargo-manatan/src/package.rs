@@ -7,7 +7,7 @@ use sha2::{Digest, Sha256};
 use std::{
     collections::BTreeMap,
     fs,
-    io::{Cursor, Write},
+    io::{Cursor, Read, Write},
     path::{Path, PathBuf},
     process::{Command, Stdio},
 };
@@ -23,6 +23,8 @@ pub struct Project {
     pub version: String,
     pub out: PathBuf,
     files: Files,
+    /// A finished file that is shared unchanged.
+    source: Option<PathBuf>,
 }
 
 pub struct Artifact {
@@ -128,6 +130,9 @@ impl Project {
         let id = field(&m, "id")?.to_owned();
         let version = field(&m, "version")?.to_owned();
         semver::Version::parse(&version).context("Use a semantic version such as 0.1.0")?;
+        if crate::Kind::from_manifest(&m)? == crate::Kind::Dictionary {
+            return Self::dictionary(m, id, version);
+        }
         field(&m, "name")?;
         let wasm = field(&m, "wasm")?.to_owned();
         ensure!(
@@ -192,11 +197,55 @@ impl Project {
             version,
             out: PathBuf::from("target/manatan"),
             files,
+            source: None,
+        })
+    }
+
+    fn dictionary(mut m: Value, id: String, version: String) -> Result<Self> {
+        ensure!(
+            valid_name(&id),
+            "Dictionary id must be 2–64 lowercase letters, digits or hyphens starting with a letter"
+        );
+        let file = field(&m, "file")?;
+        ensure!(
+            safe(file) && file.ends_with(".zip"),
+            "file must be a relative .zip filename"
+        );
+        let source = PathBuf::from(file);
+        let content = crate::Kind::Dictionary.content();
+        crate::store::name_dictionary(&mut m, Path::new("."))?;
+        let path = fs::canonicalize(&source)?;
+        ensure!(
+            path.starts_with(std::env::current_dir()?.canonicalize()?) && path.is_file(),
+            "{} must be a file inside the project",
+            source.display()
+        );
+        ensure!(
+            path.metadata()?.len() <= content.limit_mib() * MB as u64,
+            "Dictionaries must fit within {} MiB",
+            content.limit_mib()
+        );
+        Ok(Self {
+            manifest: m,
+            content,
+            id,
+            version,
+            out: PathBuf::from("target/manatan"),
+            files: Files::new(),
+            source: Some(source),
         })
     }
 
     pub fn compile(&mut self, check: bool, locked: bool) -> Result<()> {
         eprintln!("  Checking {} v{}", self.id, self.version);
+        if let Some(source) = &self.source {
+            let entries = crate::dictionary::validate(source)?;
+            eprintln!(
+                "     Found {} with {entries} entries",
+                field(&self.manifest, "name")?
+            );
+            return Ok(());
+        }
         let mut cmd = Command::new("cargo");
         cmd.args([
             if check { "check" } else { "build" },
@@ -277,7 +326,39 @@ impl Project {
         Ok(())
     }
 
+    /// Copy a finished file into the release while hashing it.
+    fn copy(&self, source: &Path) -> Result<Artifact> {
+        fs::create_dir_all(&self.out)?;
+        let file = format!("{}-{}.{}", self.id, self.version, self.content.suffix());
+        let mut input = fs::File::open(source)?;
+        let mut output = tempfile::NamedTempFile::new_in(&self.out)?;
+        let mut hash = Sha256::new();
+        let mut buffer = vec![0; MB];
+        loop {
+            let read = input.read(&mut buffer)?;
+            if read == 0 {
+                break;
+            }
+            hash.update(&buffer[..read]);
+            output.write_all(&buffer[..read])?;
+        }
+        let path = self.out.join(&file);
+        output.persist(&path)?;
+        let digest = hex::encode(hash.finalize());
+        let checksum = self.out.join(format!("{file}.sha256"));
+        write(&checksum, format!("{digest}  {file}\n").as_bytes())?;
+        eprintln!(" Packaged {}\n   SHA256 {digest}", path.display());
+        Ok(Artifact {
+            path,
+            checksum,
+            digest,
+        })
+    }
+
     pub fn package(&mut self) -> Result<Artifact> {
+        if let Some(source) = &self.source {
+            return self.copy(source);
+        }
         if self.content.is_media() {
             let publisher = &self.manifest["publisher"];
             let key = signing_key(field(publisher, "id")?, false)?;

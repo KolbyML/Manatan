@@ -1,6 +1,6 @@
 # cargo manatan
 
-Build a Manatan extension or share a pronunciation library using Cargo. The CLI includes WebAssembly component tooling and uses your existing GitHub CLI login for publishing.
+Build a Manatan extension or share a pronunciation library or dictionary using Cargo. The CLI includes WebAssembly component tooling and uses your existing GitHub CLI login for publishing.
 
 ## Install
 
@@ -12,7 +12,7 @@ rustup target add wasm32-unknown-unknown
 cargo manatan doctor
 ```
 
-Audio-only projects can skip the WebAssembly target. Use `cargo manatan --help` or add `--help` to any command.
+Audio and dictionary projects can skip the WebAssembly target. Use `cargo manatan --help` or add `--help` to any command.
 
 ## Publish a shared project
 
@@ -36,13 +36,14 @@ Stores are hosted entirely on your GitHub account. Manatan doesn’t list or hos
 
 ## Publish a multi-project store
 
-Start in a directory containing your SDK projects. Each project can live in its own source repository. Use an empty public distribution repository for the catalog, or one already managed by these store commands.
+Start in a directory containing your projects. Each project can live in its own source repository. Use an empty public distribution repository for the catalog, or one already managed by these store commands.
 
 ```sh
 cargo manatan store init --name "My Library" --github OWNER/REPO
 cargo manatan store add ./my-extension
 cargo manatan store add ./my-flashcards
 cargo manatan store add ./my-audio --id voices
+cargo manatan store add ./my-dictionary
 cargo manatan store publish --dry-run
 cargo manatan store publish
 ```
@@ -150,6 +151,30 @@ cargo manatan publish --dry-run
 Choose `manga`, `video` or `novel`. Replace `org.example` with your own stable publisher ID. The first project creates an Ed25519 key in the user configuration directory under `manatan/keys`. Back up this private file securely. Set `MANATAN_KEY_DIR` to an absolute private directory to use an existing 32-byte key named `PUBLISHER.key`. Keep keys outside project directories.
 
 The CLI signs each `.manatanext` using the matching key. Only the manifest, component, declared assets, icon and optional filters and preferences enter the archive. Test in Manatan and increment both `version` and `versionCode` before each update. The app reads the signed extension listing from the same `store.mns` as Stores.
+
+## Share a dictionary
+
+Publish a dictionary in the Yomitan format with no code. It appears under **Dictionaries** in Stores, and updates keep each person’s dictionary order and settings.
+
+```sh
+cargo manatan new my-dictionary --kind dictionary --github OWNER/REPO
+cd my-dictionary
+# Add your Yomitan dictionary as dictionary.zip
+cargo manatan check
+cargo manatan publish --dry-run
+cargo manatan publish
+```
+
+The store shows the title in the dictionary’s own `index.json`. The archive is shared unchanged, needs format 3 with entries at its top level, and can be up to 1023 MiB. Increase `version` in `manifest.json` for each update.
+
+| Field in `manifest.json` | Purpose |
+| --- | --- |
+| `id`, `version` | Stable project ID and three-part release version |
+| `file` | The archive inside the project, `dictionary.zip` by default |
+| `description` | Optional. Replaces the description from the archive |
+| `license` | Optional. Shown on the project page when you state one |
+
+Only share dictionaries you have permission to distribute.
 
 ## Publish audio with one update link
 

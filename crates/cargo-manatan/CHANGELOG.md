@@ -2,6 +2,7 @@
 
 ## 0.1.1
 
+- Share Yomitan dictionaries from a store with `cargo manatan new NAME --kind dictionary`.
 - Add an optional Discord invite to stores with `discord` in `manatan-store.json`.
 
 ## 0.1.0

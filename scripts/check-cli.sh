@@ -18,6 +18,7 @@ types = {entry["id"]: entry for entry in catalog["types"]}
 assert types["deck"]["hosting"] == "central" and types["deck"]["sdk"] is None
 assert types["audio"]["releaseFile"] == "store.mns"
 assert types["flashcards"]["approval"] == "permissions"
+assert types["dictionary"]["hosting"] == "repository" and types["dictionary"]["sdk"] is None
 assert all(types[k]["approval"] == "publisher" for k in ("manga","video","novel"))
 PYTHON
 if cargo manatan new invalid --kind deck; then exit 1; fi
@@ -95,16 +96,28 @@ assert data["size"] <= entry["maxMiB"]*1024*1024
 archive=path.parent / (data["id"]+"-"+data["version"]+"."+suffix)
 assert args[2]==data["id"]+"-v"+data["version"]
 assert len(archive.read_bytes())==data["size"] and hashlib.sha256(archive.read_bytes()).hexdigest()==data["sha256"]
-if kind!="flashcards":
+if kind=="dictionary":
+    assert data["name"]=="Willow" and data["store"]["description"]=="Short definitions"
+    assert "license" not in data["store"]
+elif kind!="flashcards":
     assert len(data["publisherPublicKey"])==64
     assert json.loads((path.parent/"index.json").read_text())[0]["packageUrl"].endswith("/"+args[2]+"/"+archive.name)
 MOCK
 chmod +x mock/gh
 export PATH="$work/mock:$PATH"
-for kind in manga video novel flashcards; do
+for kind in manga video novel flashcards dictionary; do
   name="demo-$kind"
   if [[ $kind == flashcards ]]; then
     cargo manatan new "$name" --kind "$kind"
+  elif [[ $kind == dictionary ]]; then
+    cargo manatan new "$name" --kind "$kind" --github example/demo
+    if cargo manatan check --project "$name"; then exit 1; fi
+    python3 - "$name/dictionary.zip" <<'PY'
+import json, sys, zipfile
+with zipfile.ZipFile(sys.argv[1], "w") as z:
+    z.writestr("index.json", json.dumps(dict(title="Willow", revision="1", format=3, description="Short definitions")))
+    z.writestr("term_bank_1.json", json.dumps([["tree", "", "", "", 0, ["a plant"], 1, ""]]))
+PY
   else
     cargo manatan new "$name" --kind "$kind" --publisher org.example --github example/demo
   fi
@@ -122,6 +135,8 @@ for kind in manga video novel flashcards; do
     if command -v sha256sum >/dev/null; then sha256sum --check *.sha256; else shasum -a 256 -c *.sha256; fi
     if [[ $kind == flashcards ]]; then
       unzip -t *.manatancards
+    elif [[ $kind == dictionary ]]; then
+      cmp ./*.zip ../../dictionary.zip
     else
       unzip -t *.manatanext
       test -s index.json
@@ -252,7 +267,7 @@ else:
 MOCK
 chmod +x mock/gh
 cargo manatan store init --github example/library --name "Sky Library"
-for path in demo-manga demo-video demo-novel demo-flashcards voices; do
+for path in demo-manga demo-video demo-novel demo-flashcards demo-dictionary voices; do
   cargo manatan store add "./$path"
 done
 if cargo manatan store add voices; then exit 1; fi
@@ -267,7 +282,7 @@ test ! -f mock/site-library.json
 "${catalog[@]}" --resume | grep -F 'https://example.github.io/library/'
 site() { git --git-dir remotes/example/library.git "$@"; }
 site show gh-pages:index.html | grep -F 'manatan://add-repo?creation=example%2Flibrary' >/dev/null
-test "$(site show gh-pages:index.html | grep -o 'data-kind=' | wc -l | tr -d ' ')" = 5
+test "$(site show gh-pages:index.html | grep -o 'data-kind=' | wc -l | tr -d ' ')" = 6
 test "$(site log -1 --format=%ae gh-pages)" = example@users.noreply.github.com
 for file in .nojekyll 404.html share.png qr.svg projects/voices/index.html projects/voices/share.png; do
   site cat-file -e "gh-pages:$file"
@@ -277,7 +292,7 @@ import json
 state=json.load(open('mock/site-library.json'))
 assert state['repo']['homepage']=='https://example.github.io/library/'
 assert state['repo']['topics']==['books','manatan-store']
-assert state['readme'].count('/projects/')==5
+assert state['readme'].count('/projects/')==6
 PY
 # A custom domain added on GitHub survives the next deployment.
 git clone --quiet --branch gh-pages remotes/example/library.git domain
@@ -292,10 +307,10 @@ p=pathlib.Path('demo-flashcards/manifest.json')
 p.write_text(json.dumps(dict(json.loads(p.read_text()),version='0.2.0')))
 PY
 mv voices/clips.json voices/changed.json
-"${catalog[@]}" --project demo-flashcards | grep -F '5 projects, 1 changed'
+"${catalog[@]}" --project demo-flashcards | grep -F '6 projects, 1 changed'
 test "$prior" != "$(cat mock/latest)"
 test -s mock/demo-flashcards-v0.2.0/store.mns
-"${catalog[@]}" --project demo-flashcards | grep -F '5 projects, 0 changed'
+"${catalog[@]}" --project demo-flashcards | grep -F '6 projects, 0 changed'
 site show gh-pages:projects/demo-flashcards/index.html | grep -F '0.2.0' >/dev/null
 test "$(site show gh-pages:CNAME)" = books.example
 
@@ -328,9 +343,20 @@ before=$(site rev-parse gh-pages)
 "${catalog[@]}" --project demo-flashcards 2>&1 | grep -F 'already publishes a different GitHub Pages site'
 test "$before" = "$(site rev-parse gh-pages)"
 
+# A license is optional and appears only when the publisher states one.
+python3 - <<'PY'
+import json,pathlib
+p=pathlib.Path('demo-dictionary/manifest.json')
+p.write_text(json.dumps(dict(json.loads(p.read_text()),version='1.1.0',license='CC BY-SA 4.0')))
+PY
+if site show gh-pages:projects/demo-dictionary/index.html | grep -F 'License' >/dev/null; then exit 1; fi
+"${catalog[@]}" --project demo-dictionary | grep -F '6 projects, 1 changed'
+cmp mock/demo-dictionary-v1.1.0/*.zip demo-dictionary/dictionary.zip
+
 # Preview the same storefront offline, and allow a publisher to opt out.
 cargo manatan store preview --no-open
 test -s target/manatan/preview/projects/voices/index.html
+grep -F 'CC BY-SA 4.0' target/manatan/preview/projects/demo-dictionary/index.html >/dev/null
 python3 - <<'PY'
 import json
 c=json.load(open('manatan-store.json'));c['site']=False;json.dump(c,open('manatan-store.json','w'))

@@ -47,6 +47,30 @@ pub fn create(
         );
         return Ok(());
     }
+    if matches!(kind, Kind::Dictionary) {
+        ensure!(
+            publisher.is_none() && author.is_none(),
+            "Dictionaries use the repository owner. Omit --publisher and --author."
+        );
+        fs::create_dir(root)?;
+        fs::write(
+            root.join("manifest.json"),
+            serde_json::to_string_pretty(&json!({
+                "kind":"dictionary","id":name,"version":"1.0.0","file":"dictionary.zip"
+            }))? + "\n",
+        )?;
+        fs::write(root.join(".gitignore"), "/target/\n/dictionary.zip\n.env\n")?;
+        fs::write(
+            root.join("README.md"),
+            format!(
+                "# {name}\n\nPut your Yomitan dictionary here as `dictionary.zip`. Its own title appears in the store. Increase `version` in `manifest.json` before each update.\n\nYou can also add `description` and `license` to `manifest.json`. Both are optional.\n\n```sh\ncargo manatan check\ncargo manatan publish --dry-run\n```\n"
+            ),
+        )?;
+        println!(
+            "  Created {name}/manifest.json\n\n  cd {name}\n  Add your Yomitan dictionary as dictionary.zip, then run\n  cargo manatan check\n  cargo manatan publish --dry-run"
+        );
+        return Ok(());
+    }
     let flash = matches!(kind, Kind::Flashcards);
     let mut manifest: Value = serde_json::from_str(if flash {
         include_str!("../templates/flashcards.json")

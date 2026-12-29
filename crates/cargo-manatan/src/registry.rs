@@ -10,6 +10,7 @@ pub enum Kind {
     Novel,
     Flashcards,
     Audio,
+    Dictionary,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -17,6 +18,7 @@ pub enum Handler {
     Media,
     Flashcards,
     Audio,
+    Dictionary,
     Deck,
 }
 
@@ -36,17 +38,21 @@ impl Kind {
             Self::Novel => ("novel", "Novels", Media),
             Self::Flashcards => ("flashcards", "Flashcard extensions", Flashcards),
             Self::Audio => ("audio", "Word audio", Audio),
+            Self::Dictionary => ("dictionary", "Dictionaries", Dictionary),
         };
         Content { id, label, handler }
     }
 
     pub fn parse(id: &str) -> Result<Self> {
         Self::from_str(id, false).map_err(|_| {
-            anyhow::anyhow!("Unsupported SDK project type {id:?}. Run cargo manatan store types")
+            anyhow::anyhow!("Unsupported project type {id:?}. Run cargo manatan store types")
         })
     }
 
     pub fn from_manifest(m: &Value) -> Result<Self> {
+        if m["kind"] == "dictionary" {
+            return Ok(Self::Dictionary);
+        }
         let kind = match m["schemaVersion"].as_u64() {
             Some(2) => Self::parse(
                 m["contentType"]
@@ -73,6 +79,7 @@ impl Content {
             Handler::Media => "manatanext",
             Handler::Flashcards => "manatancards",
             Handler::Audio => "manatanaudio",
+            Handler::Dictionary => "zip",
             Handler::Deck => "apkg",
         }
     }
@@ -81,6 +88,8 @@ impl Content {
             Handler::Media => 64,
             Handler::Flashcards => 32,
             Handler::Audio => 8191,
+            // The app imports uploads of up to 1 GiB including their framing.
+            Handler::Dictionary => 1023,
             Handler::Deck => 100,
         }
     }
@@ -89,7 +98,7 @@ impl Content {
             Handler::Media => Some("manatan-sdk"),
             Handler::Flashcards => Some("manatan-flashcards-sdk"),
             Handler::Audio => Some("manatan-audio-sdk"),
-            Handler::Deck => None,
+            Handler::Dictionary | Handler::Deck => None,
         }
     }
     pub const fn release_file(self) -> Option<&'static str> {
@@ -100,7 +109,7 @@ impl Content {
     }
     pub const fn legacy_release_file(self) -> Option<&'static str> {
         match self.handler {
-            Handler::Media | Handler::Flashcards => Some("manatan.json"),
+            Handler::Media | Handler::Flashcards | Handler::Dictionary => Some("manatan.json"),
             Handler::Audio => Some("audio.json"),
             Handler::Deck => None,
         }
@@ -110,6 +119,7 @@ impl Content {
             Handler::Media => ("media", "screenshots", "publisher", "versionCode"),
             Handler::Flashcards => ("flashcards", "card", "permissions", "version"),
             Handler::Audio => ("audio", "clips", "replacePack", "version"),
+            Handler::Dictionary => ("dictionary", "card", "addDictionary", "version"),
             Handler::Deck => ("deck", "samples", "mergeCollection", "revision"),
         };
         json!({"id":self.id,"label":self.label,"handler":handler,"sdk":self.sdk(),
@@ -149,11 +159,14 @@ pub fn describe(machine: bool) -> Result<()> {
                 c.id,
                 c.label,
                 format!(".{}", c.suffix()),
-                c.sdk().unwrap_or("Manatan shared decks")
+                c.sdk().unwrap_or(match c.handler {
+                    Handler::Dictionary => "Existing dictionary file",
+                    _ => "Manatan shared decks",
+                })
             );
         }
         println!(
-            "\nUse cargo manatan new NAME --kind TYPE for SDK projects.\nShare decks at https://manatan.com/srs/shared-decks"
+            "\nUse cargo manatan new NAME --kind TYPE to start a project.\nShare decks at https://manatan.com/srs/shared-decks"
         );
     }
     Ok(())
@@ -172,13 +185,14 @@ mod tests {
                 assert!(c.release_file().is_none());
             } else {
                 assert_eq!(Kind::parse(c.id).unwrap().content().id, c.id);
-                assert!(c.sdk().is_some() && c.release_file().is_some());
+                assert!(c.release_file().is_some());
+                assert_eq!(c.sdk().is_none(), c.handler == Handler::Dictionary);
             }
         }
     }
     #[test]
     fn rejects_cross_format_dispatch() {
-        for id in ["audio", "flashcards", "deck", "unknown"] {
+        for id in ["audio", "flashcards", "dictionary", "deck", "unknown"] {
             assert!(Kind::from_manifest(&json!({"schemaVersion":2,"contentType":id})).is_err());
         }
     }

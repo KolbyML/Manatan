@@ -1,6 +1,7 @@
 mod art;
 mod audio;
 mod catalog;
+mod dictionary;
 mod package;
 mod pages;
 mod project;
@@ -17,7 +18,7 @@ use std::{env, fs, path::PathBuf, process::Command};
 
 const TARGET: &str = "wasm32-unknown-unknown";
 
-/// Build and share Manatan extensions and pronunciation packs.
+/// Build and share Manatan extensions, pronunciation packs and dictionaries.
 #[derive(Parser)]
 #[command(
     name = "cargo manatan",
@@ -52,7 +53,7 @@ enum Action {
         #[arg(long, required = true)]
         public: bool,
     },
-    /// Start a media extension, Flashcards panel or pronunciation pack.
+    /// Start a media extension, Flashcards panel, pronunciation pack or dictionary.
     New {
         name: String,
         #[arg(long, value_enum)]
@@ -68,7 +69,7 @@ enum Action {
     },
     /// Check the Rust toolchain, WebAssembly target and optional GitHub CLI.
     Doctor,
-    /// Check the project and validate its recordings or WebAssembly code.
+    /// Check the project and validate its recordings, dictionary or WebAssembly code.
     Check,
     /// Build a pronunciation pack or a release WebAssembly component.
     Build,

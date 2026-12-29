@@ -36,6 +36,8 @@ Use unique UTF-8 string keys. Values may be maps, arrays, UTF-8 strings, boolean
 
 **Media and flashcard extensions** carry `id`, `name` and `filename`. Media also carries `versionCode`, `publisherId`, `publisherPublicKey` and a single matching Browse entry in `catalog`. The entry includes sources and a versioned package URL. The release tag is `ID-vVERSION`.
 
+**Dictionaries** carry `id`, `name` and `filename` for one Yomitan archive. `name` is the title in the archive’s `index.json`. IDs only need to be unique within a store. `store.license` is optional display text. The release tag is `ID-vVERSION`.
+
 **Audio** carries `packId`, `clips` and ordered `parts`. Each part has a name, byte size and digest. The sizes must sum to the complete asset size. Standalone audio uses `audio-vVERSION`. Catalog audio uses `ID-vVERSION`.
 
 ## Links

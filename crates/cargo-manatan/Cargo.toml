@@ -23,6 +23,7 @@ qrcode = { version = "0.14", default-features = false, features = ["svg"] }
 rand_core = { version = "0.6", features = ["getrandom"] }
 resvg = "0.45"
 semver = "1"
+serde.workspace = true
 serde_json.workspace = true
 sha2 = "0.10"
 tempfile = "3"

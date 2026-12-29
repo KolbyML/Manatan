@@ -28,7 +28,7 @@ pub fn validate(project: &Project, repo: Option<&str>, gallery: bool, dry: bool)
     );
     ensure!(
         !gallery || project.content.handler == crate::Handler::Flashcards,
-        "The gallery accepts Flashcards packages. Use --github OWNER/REPO for media"
+        "The gallery accepts Flashcards packages. Use --github OWNER/REPO for other projects"
     );
     if let Some(repo) = repo {
         validate_repo(repo)?;
