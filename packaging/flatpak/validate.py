@@ -41,20 +41,15 @@ def manifest_module(text: str, name: str) -> str:
 
 def validate_packaged_runtimes(directory: Path, text: str) -> None:
     runtime = manifest_module(text, "manatan-runtimes")
-    if runtime.count("        strip-components: 0\n") != 4:
+    if runtime.count("        strip-components: 0\n") != 1:
         fail("every shared runtime archive must preserve its root directory layout")
     for fragment, expected_count in (
-        ("manatan-runtime-jre-linux-amd64-", 1),
-        ("manatan-runtime-jre-linux-arm64-", 1),
-        ("manatan-runtime-extension-server-", 1),
         ("manatan-runtime-webui-", 1),
     ):
         if runtime.count(fragment) != expected_count:
             fail(f"runtime module must contain exactly one {fragment} source")
 
     for required in (
-        "${FLATPAK_DEST}/lib/manatan-runtimes/jre",
-        "${FLATPAK_DEST}/lib/manatan-runtimes/extension-server",
         "${FLATPAK_DEST}/lib/manatan-runtimes/webui",
         "${FLATPAK_DEST}/share/manatan/flatpak-runtimes",
     ):
@@ -66,10 +61,6 @@ def validate_packaged_runtimes(directory: Path, text: str) -> None:
         fail("Flatpak runtime environment file is missing")
     config = config_path.read_text(encoding="utf-8")
     expected_assignments = {
-        "MANATAN_JRE_ROOT": "/app/lib/manatan-runtimes/jre",
-        "MANATAN_EXTENSION_SERVER_JAR": (
-            "/app/lib/manatan-runtimes/extension-server/Extension-Server.jar"
-        ),
         "MANATAN_WEBUI_ROOT": "/app/lib/manatan-runtimes/webui",
         "MANATAN_HELPER_BIN": "/app/bin/manatan-helper",
     }

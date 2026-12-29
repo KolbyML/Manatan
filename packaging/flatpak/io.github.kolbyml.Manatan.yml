@@ -198,40 +198,16 @@ modules:
   - name: manatan-runtimes
     buildsystem: simple
     build-commands:
-      - install -d ${FLATPAK_DEST}/lib/manatan-runtimes/jre ${FLATPAK_DEST}/lib/manatan-runtimes/extension-server ${FLATPAK_DEST}/lib/manatan-runtimes/webui
-      - cp -a jre/. ${FLATPAK_DEST}/lib/manatan-runtimes/jre/
-      - cp -a extension-server/. ${FLATPAK_DEST}/lib/manatan-runtimes/extension-server/
+      - install -d ${FLATPAK_DEST}/lib/manatan-runtimes/webui
       - cp -a webui/. ${FLATPAK_DEST}/lib/manatan-runtimes/webui/
-      - chmod 0755 ${FLATPAK_DEST}/lib/manatan-runtimes/jre/bin/java
-      - test -s ${FLATPAK_DEST}/lib/manatan-runtimes/jre/bin/java
-      - test -s ${FLATPAK_DEST}/lib/manatan-runtimes/extension-server/Extension-Server.jar
       - test -s ${FLATPAK_DEST}/lib/manatan-runtimes/webui/index.html
       - install -Dm0644 manatan-flatpak-runtimes.sh ${FLATPAK_DEST}/share/manatan/flatpak-runtimes
     sources:
       - type: archive
-        dest: jre
-        strip-components: 0
-        url: https://github.com/KolbyML/Manatan/releases/download/v6.0.79/manatan-runtime-jre-linux-amd64-2fd6caaad7d44184421be300e3d01408220424d318ebc783f776e063f3b14421.zip
-        sha256: a75e894ab58accb95007754c84a3787b28f53d03096b1250834523da4c95d5da
-        only-arches:
-          - x86_64
-      - type: archive
-        dest: jre
-        strip-components: 0
-        url: https://github.com/KolbyML/Manatan/releases/download/v6.0.79/manatan-runtime-jre-linux-arm64-62b6a773794922996815201ab82ad2315993a25a4664f5eae45999e8097bf79e.zip
-        sha256: a269efbf5cd35c76400ae2080b8c37677de7c0c78de9ea15489f10d90fe2c435
-        only-arches:
-          - aarch64
-      - type: archive
-        dest: extension-server
-        strip-components: 0
-        url: https://github.com/KolbyML/Manatan/releases/download/v6.0.79/manatan-runtime-extension-server-d10702d645c99a494e47eb018b3c7f19ab934ba10003d7dba257b052e1c3b4d8.zip
-        sha256: ddc5f69a6dc8207741a3e04bd454805c7041bdb91f6b305344ebd70fbc7cda81
-      - type: archive
         dest: webui
         strip-components: 0
-        url: https://github.com/KolbyML/Manatan/releases/download/v6.0.79/manatan-runtime-webui-4176345a5ded49699f426108ee5f74e7e3ad5361d19b72304d5d00885939d448.zip
-        sha256: 881cc134230157cdf35eeeaba8b1c8ce329e646bf8d1d156c9ff1b2971e15002
+        url: https://github.com/KolbyML/Manatan/releases/download/v6.4.29/manatan-runtime-webui-c7b5f7d85c1a6e1cea26f84903a33789abae8739e7881e6a5ed7c9559e650254.zip
+        sha256: 0548a65eb5990a1e176f051320681fee14154c611ce6001b915dff5dea9021c2
       - type: file
         path: manatan-flatpak-runtimes.sh
 
@@ -251,8 +227,8 @@ modules:
     sources:
       - type: archive
         dest: manatan
-        url: https://github.com/KolbyML/Manatan/releases/download/v6.0.18/manatan-app-linux-amd64-6.0.18.tar.gz
-        sha256: 37bea64291cb94ba12bfcbf20c1121aef7d8ffe0fdf700e7f205329773d6a252
+        url: https://github.com/KolbyML/Manatan/releases/download/v6.4.29/manatan-app-linux-amd64-6.4.29.tar.gz
+        sha256: bf32da63cd697767a52b446ed629559015d67f45bea6b1fba79d059d146ffb88
         only-arches:
           - x86_64
         x-checker-data:
@@ -264,8 +240,8 @@ modules:
           is-main-source: true
       - type: archive
         dest: manatan
-        url: https://github.com/KolbyML/Manatan/releases/download/v6.0.18/manatan-app-linux-arm64-6.0.18.tar.gz
-        sha256: 1beff3a35f69fc88a7a1ba5508d674a303253e17912e087ab41a3a053de8a15b
+        url: https://github.com/KolbyML/Manatan/releases/download/v6.4.29/manatan-app-linux-arm64-6.4.29.tar.gz
+        sha256: 2a4b5c992c870799df8c7b7f207766f56a69083c06bd9ae7bbf8ece27590585a
         only-arches:
           - aarch64
         x-checker-data:

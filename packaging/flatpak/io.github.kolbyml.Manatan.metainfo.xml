@@ -57,17 +57,13 @@
     </screenshot>
   </screenshots>
   <releases>
-    <release version="6.0.18" date="2026-07-10">
+    <release version="6.4.29" date="2026-12-29">
       <description>
         <ul>
-          <li>Update Launcher</li>
-          <li>Make Stable/beta stream more robust</li>
-          <li>Fix bug in launcher</li>
-          <li>Fix desktop transition archives</li>
-          <li>Add SRS stats</li>
+          <li>Updated Manatan to the latest stable release</li>
         </ul>
       </description>
-      <url>https://github.com/KolbyML/Manatan/releases/tag/v6.0.18</url>
+      <url>https://github.com/KolbyML/Manatan/releases/tag/v6.4.29</url>
     </release>
   </releases>
   <content_rating type="oars-1.1" />

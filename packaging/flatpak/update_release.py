@@ -18,8 +18,6 @@ REPOSITORY = "KolbyML/Manatan"
 USER_AGENT = "Manatan Flatpak release updater"
 UPDATE_MANIFEST = "manatan-desktop-update-manifest.json"
 RUNTIME_ENTRYPOINTS = {
-    "jre": "bin/java",
-    "extension-server": "Extension-Server.jar",
     "webui": "index.html",
 }
 
@@ -278,22 +276,12 @@ def main() -> int:
         runtime_assets_by_arch[release_arch] = runtime_assets
         old_fragment = f"manatan-app-linux-{release_arch}-"
         manifest = replace_source(manifest, old_fragment, name, assets[name], sums[name])
-        jre = runtime_assets["jre"]
-        jre_url = str(jre["URL"])
-        jre_name = Path(urllib.parse.urlparse(jre_url).path).name
-        manifest = replace_source(
-            manifest,
-            f"manatan-runtime-jre-linux-{release_arch}-",
-            jre_name,
-            jre_url,
-            str(jre["sha256"]),
-        )
         if f"only-arches:\n          - {flatpak_arch}" not in manifest:
             raise ValueError(f"manifest lost its {flatpak_arch} architecture guard")
 
     amd64_runtimes = runtime_assets_by_arch["amd64"]
     arm64_runtimes = runtime_assets_by_arch["arm64"]
-    for kind in ("extension-server", "webui"):
+    for kind in RUNTIME_ENTRYPOINTS:
         if amd64_runtimes[kind] != arm64_runtimes[kind]:
             raise ValueError(f"linux architectures disagree on the {kind} runtime")
         runtime = amd64_runtimes[kind]
