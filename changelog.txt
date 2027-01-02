@@ -1,3 +1,50 @@
+## Release v6.4.31
+
+### Reader & Media
+* Preserved manga zoom and pan settings when reader controls change the viewport.
+* Added review for manga flashcards with the option to omit screenshots before saving.
+* Kept subtitle dictionary popups open during kanji lookups.
+* Added six mobile streaming destinations with subtitle study controls and beta badges.
+* Fixed mobile streaming playback and flashcard media capture.
+* Added remote book streaming, selected volume opening, and audiobook caption loading.
+* Unified audio pack management with support for resumable offline downloads.
+
+### Navigation & Library
+* Enabled feed and short video language filters by default.
+* Allowed navigation back to Categories from any library grouping.
+* Integrated locked categories into existing search, displaying library covers and saved layouts while keeping library search in the toolbar.
+* Protected locked titles across search, history, updates, and playback.
+
+### Setup & Membership
+* Redesigned setup and membership screens to match website plans and feature comparisons.
+* Compacted the membership page on mobile devices to keep purchase actions accessible.
+
+### Downloads
+
+| System | Architecture | Download |
+|:---:|:---:|:---|
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg" width="50" alt="macOS"/> | aarch64 | [Manatan-v6.4.31-Mac-Silicon.dmg](https://github.com/KolbyML/Manatan/releases/download/v6.4.31/Manatan-v6.4.31-Mac-Silicon.dmg) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg" width="50" alt="macOS"/> | x86_64 | [Manatan-v6.4.31-Mac-Intel.dmg](https://github.com/KolbyML/Manatan/releases/download/v6.4.31/Manatan-v6.4.31-Mac-Intel.dmg) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows8/windows8-original.svg" width="50" alt="Windows"/> | x86_64 | [ManatanSetup-v6.4.31-Windows-x64.exe](https://github.com/KolbyML/Manatan/releases/download/v6.4.31/ManatanSetup-v6.4.31-Windows-x64.exe) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" width="50" alt="Linux"/> | x86_64 | [manatan_6.4.31_amd64.deb](https://github.com/KolbyML/Manatan/releases/download/v6.4.31/manatan_6.4.31_amd64.deb) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" width="50" alt="Linux"/> | aarch64 | [manatan_6.4.31_arm64.deb](https://github.com/KolbyML/Manatan/releases/download/v6.4.31/manatan_6.4.31_arm64.deb) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg" width="50" alt="Android"/> | ARM64 | [Manatan-Android-ARM64-v6.4.31.apk](https://github.com/KolbyML/Manatan/releases/download/v6.4.31/Manatan-Android-ARM64-v6.4.31.apk) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg" width="50" alt="Android"/> | ARM32 | [Manatan-Android-ARM32-v6.4.31.apk](https://github.com/KolbyML/Manatan/releases/download/v6.4.31/Manatan-Android-ARM32-v6.4.31.apk) |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg" width="50" alt="iOS"/> | arm64 | [Manatan-v6.4.31-iOS.ipa](https://github.com/KolbyML/Manatan/releases/download/v6.4.31/Manatan-v6.4.31-iOS.ipa) |
+| Chrome | all | [Manatan-v6.4.31-Chrome.zip](https://github.com/KolbyML/Manatan/releases/download/v6.4.31/Manatan-v6.4.31-Chrome.zip) |
+|Firefox|Desktop|[Install from Mozilla Add-ons](https://addons.mozilla.org/firefox/addon/manatan/)|
+
+- The manatan-app and manatan-launcher archives are updater payloads, not the normal manual install path.
+- The legacy Manatan archives are one-time migration assets for older clients.
+- Android requires Android 8.0 or newer. Choose ARM64 for a 64-bit Android system, or ARM32 for a 32-bit Android system.
+- ARM32 support is experimental.
+- Chrome extension updates are subject to Google review; a release ZIP does not mean the store update is live.
+- Firefox store updates require Mozilla validation/review. The Firefox ZIP is an unsigned submission package, not an installable signed XPI; use the AMO listing.
+- Checksums: [Checksums.sha256](https://github.com/KolbyML/Manatan/releases/download/v6.4.31/Checksums.sha256)
+
+<!-- manatan-approved-discord-v1 2a2a4d616e6174616e2076362e342e33312a2a0a0a2a2a5265616465722026204d656469612a2a0a2a20507265736572766564206d616e6761207a6f6f6d20616e642070616e2073657474696e6773207768656e2072656164657220636f6e74726f6c73206368616e6765207468652076696577706f72742e0a2a2041646465642072657669657720666f72206d616e676120666c6173686361726473207769746820746865206f7074696f6e20746f206f6d69742073637265656e73686f7473206265666f726520736176696e672e0a2a204b657074207375627469746c652064696374696f6e61727920706f70757073206f70656e20647572696e67206b616e6a69206c6f6f6b7570732e0a2a20416464656420736978206d6f62696c652073747265616d696e672064657374696e6174696f6e732077697468207375627469746c6520737475647920636f6e74726f6c7320616e642062657461206261646765732e0a2a204669786564206d6f62696c652073747265616d696e6720706c61796261636b20616e6420666c61736863617264206d6564696120636170747572652e0a2a2041646465642072656d6f746520626f6f6b2073747265616d696e672c2073656c656374656420766f6c756d65206f70656e696e672c20616e6420617564696f626f6f6b2063617074696f6e206c6f6164696e672e0a2a20556e696669656420617564696f207061636b206d616e6167656d656e74207769746820737570706f727420666f7220726573756d61626c65206f66666c696e6520646f776e6c6f6164732e0a0a2a2a4e617669676174696f6e2026204c6962726172792a2a0a2a20456e61626c6564206665656420616e642073686f727420766964656f206c616e67756167652066696c746572732062792064656661756c742e0a2a20416c6c6f776564206e617669676174696f6e206261636b20746f2043617465676f726965732066726f6d20616e79206c6962726172792067726f7570696e672e0a2a20496e7465677261746564206c6f636b65642063617465676f7269657320696e746f206578697374696e67207365617263682c20646973706c6179696e67206c69627261727920636f7665727320616e64207361766564206c61796f757473207768696c65206b656570696e67206c6962726172792073656172636820696e2074686520746f6f6c6261722e0a2a2050726f746563746564206c6f636b6564207469746c6573206163726f7373207365617263682c20686973746f72792c20757064617465732c20616e6420706c61796261636b2e0a0a2a2a53657475702026204d656d626572736869702a2a0a2a20526564657369676e656420736574757020616e64206d656d626572736869702073637265656e7320746f206d61746368207765627369746520706c616e7320616e64206665617475726520636f6d70617269736f6e732e0a2a20436f6d70616374656420746865206d656d626572736869702070616765206f6e206d6f62696c65206465766963657320746f206b65657020707572636861736520616374696f6e732061636365737369626c652e0a0a2a2a446f776e6c6f61643a2a2a2068747470733a2f2f6769746875622e636f6d2f4b6f6c62794d4c2f4d616e6174616e2f72656c65617365732f7461672f76362e342e33310a -->
+
+
 ## Release v6.4.30
 
 ### Media Details & Library
