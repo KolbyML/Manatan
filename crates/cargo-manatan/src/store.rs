@@ -30,6 +30,12 @@ pub enum Store {
         #[arg(long,default_value_t=1024,value_parser=clap::value_parser!(u64).range(1..=1900))]
         part_mib: u64,
     },
+    /// Write a forwarding store from a JSON descriptor, without copying packages.
+    Forward {
+        descriptor: PathBuf,
+        #[arg(long)]
+        out: PathBuf,
+    },
     /// List supported types, package limits and distribution channels.
     Types {
         #[arg(long)]
@@ -219,6 +225,7 @@ pub fn attach(
 pub fn run(action: Store) -> Result<()> {
     let no_open = match action {
         Store::Publish { .. } => unreachable!(),
+        Store::Forward { descriptor, out } => return crate::catalog::forward(&descriptor, &out),
         Store::Init { github, name } => return crate::catalog::init(github, name),
         Store::Add { path, id } => return crate::catalog::add(path, id),
         Store::Types { json } => return crate::registry::describe(json),

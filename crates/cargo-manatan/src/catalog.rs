@@ -49,6 +49,61 @@ fn discord(cfg: &Value) -> Result<Option<&str>> {
         "Set discord in manatan-store.json to an invite link such as https://discord.gg/CODE",
     )?))
 }
+/// Forward one external catalog, without granting it native package privileges.
+pub fn forward(path: &Path, out: &Path) -> Result<()> {
+    let cfg = read(path)?;
+    let name = field(&cfg, "name")?;
+    let media = field(&cfg, "media")?;
+    let key = field(&cfg, "signingKey")?;
+    let target = field(&cfg, "forward")?;
+    let site = field(&cfg, "site")?;
+    let invite = discord(&cfg)?.context("Missing discord invite")?;
+    ensure!(
+        name.len() <= 100 && matches!(media, "manga" | "video"),
+        "Invalid name or media"
+    );
+    ensure!(
+        key.len() == 64 && key.bytes().all(|b| b.is_ascii_hexdigit()),
+        "Expected a SHA-256 signing key fingerprint"
+    );
+    let home = url::Url::parse(site)?;
+    ensure!(
+        site.len() <= 300
+            && home.scheme() == "https"
+            && home.username().is_empty()
+            && home.password().is_none()
+            && site.ends_with('/')
+            && home.query().is_none()
+            && home.fragment().is_none(),
+        "Expected an HTTPS storefront URL ending in /"
+    );
+    let index = url::Url::parse(target)?;
+    ensure!(
+        target.len() <= 1024
+            && index.scheme() == "https"
+            && index.host_str() == Some("raw.githubusercontent.com")
+            && index.port().is_none()
+            && index.username().is_empty()
+            && index.password().is_none()
+            && index.query().is_none()
+            && index.fragment().is_none()
+            && index.path_segments().is_some_and(|p| p.count() >= 4)
+            && (index.path().ends_with("/index.pb") || index.path().ends_with("/index.json")),
+        "Expected a direct GitHub raw index.pb or index.json URL"
+    );
+    ensure!(
+        !out.join(wire::FILE).try_exists()?,
+        "Output already contains store.mns"
+    );
+    fs::create_dir_all(out)?;
+    let frame = json!({"schema":3,"media":media,"name":name,"signingKey":key,"forward":index.as_str(),"site":site,"discord":invite});
+    println!(
+        "    Forwarding store {}",
+        wire::publish(out, &frame)?.display()
+    );
+    Ok(())
+}
+
 fn valid_id(id: &str) -> bool {
     id.len() <= 192
         && id.as_bytes().first().is_some_and(u8::is_ascii_alphanumeric)
@@ -708,6 +763,37 @@ pub fn preview(out: &Path) -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn forwarding_writes_metadata_only_and_refuses_chains() -> Result<()> {
+        let root = tempfile::tempdir()?;
+        let file = root.path().join("forward.json");
+        let out = root.path().join("site");
+        let mut value = json!({"name":"Books","media":"manga","site":"https://example.org/library/",
+            "discord":"https://discord.gg/willow","signingKey":"a".repeat(64),
+            "forward":"https://raw.githubusercontent.com/example/books/repo/index.pb"});
+        for (field, bad) in [
+            (
+                "forward",
+                "https://raw.githubusercontent.com/example/books/repo/store.mns",
+            ),
+            ("forward", "https://example.org/index.json"),
+            ("signingKey", "bad"),
+            ("media", "audio"),
+            ("discord", "https://example.org/"),
+        ] {
+            let mut invalid = value.clone();
+            invalid[field] = json!(bad);
+            fs::write(&file, invalid.to_string())?;
+            assert!(forward(&file, &out).is_err());
+        }
+        fs::write(&file, value.to_string())?;
+        forward(&file, &out)?;
+        value["schema"] = json!(3);
+        assert_eq!(wire::read(&out.join(wire::FILE))?, value);
+        assert!(forward(&file, &out).is_err());
+        Ok(())
+    }
 
     #[test]
     fn discord_accepts_only_invites() {

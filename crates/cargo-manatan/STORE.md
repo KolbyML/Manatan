@@ -64,3 +64,36 @@ Set `additionalStores` in `manatan-store.json` to offer one combined setup link 
 ```
 
 Each of up to 12 additional stores needs a distinct HTTPS index URL, a name, an HTTPS icon URL and one or more of `manga`, `video` and `novel`. Browsers load the icons from the specified origins without a referrer. Use a direct image address. The combined link includes the primary store for all three media. Users can also copy each index separately. Individual project links and the signed catalog remain independent of this website setting. A mirror must serve its own contact metadata and preserve upstream signing keys and absolute package URLs.
+
+### Forward an existing manga or video catalog
+
+Run `cargo manatan store forward forward.json --out public/books` to create
+`public/books/store.mns` from a descriptor like this one. Replace the example
+fingerprint with the upstream repository's published `signingKey`.
+
+```json
+{
+  "name": "Books",
+  "media": "manga",
+  "forward": "https://raw.githubusercontent.com/example/books/repo/index.pb",
+  "signingKey": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "site": "https://example.org/library/",
+  "discord": "https://discord.gg/willow"
+}
+```
+
+Host each output in its own directory. Use its full HTTPS address as a
+`mangaUrl` or `videoUrl` in the combined setup link, or as the corresponding
+`additionalStores` URL. Keep the main store unchanged. Older readers do not
+understand this frame, so retain their original index links.
+
+Schema 3 is an MNS1 frame with exactly the six fields above and `schema: 3`.
+It references one GitHub raw `index.pb` or `index.json` with an inline list.
+Readers fetch it directly on refresh, without redirects or recursive forwarding.
+They check the declared upstream fingerprint before using entries. A matching
+index field alone does not authenticate packages. Existing package verification
+and platform restrictions still apply. Missing or changed fingerprints, an
+unavailable upstream and invalid frames fail the refresh. Relative resources
+resolve against the upstream index. Website and Discord come from the frame.
+Copy Link shares the address used to load the frame. The descriptor contains
+no packages, account credentials or private keys.
