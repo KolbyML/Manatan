@@ -419,6 +419,7 @@ pub fn publish(
         "Shorten the store name or description"
     );
     let discord = discord(&cfg)?;
+    let additional = site::additional_stores(&cfg)?;
     let out = root.join("target/manatan/catalog");
     fs::create_dir_all(&out)?;
     let previous = if dry { None } else { latest(repo)? };
@@ -578,6 +579,7 @@ pub fn publish(
                 name,
                 description,
                 discord,
+                additional: &additional,
                 icon: icon.is_file().then(|| icon.into()),
                 projects: &pages_list,
                 standalone: false,
@@ -694,6 +696,7 @@ pub fn preview(out: &Path) -> Result<()> {
         name: field(&cfg, "name")?,
         description: cfg["description"].as_str().unwrap_or(""),
         discord: discord(&cfg)?,
+        additional: &site::additional_stores(&cfg)?,
         icon: icon.is_file().then(|| icon.into()),
         projects: &projects,
         standalone: false,

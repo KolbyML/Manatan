@@ -375,6 +375,7 @@ pub fn standalone(repo: &str, project: site::Project, tag: &str, notes: &str) ->
         name: &title,
         description: &description,
         discord: None,
+        additional: &[],
         icon: None,
         projects: &projects,
         standalone: true,

@@ -49,3 +49,18 @@ Use unique UTF-8 string keys. Values may be maps, arrays, UTF-8 strings, boolean
 Add optional fields without changing the schema. Readers ignore unfamiliar optional fields. If ignoring a field would change installation, trust or update behavior, declare a required feature. Older readers must reject unsupported requirements. Change the schema for incompatible semantics and the magic for incompatible framing. Never repurpose an existing kind.
 
 Register new kinds in [the registry](src/registry.rs), implement their package checks and publishing path, and ship a corresponding reviewed app handler. Use `cargo manatan store types --json` for tooling. A repository cannot define its own installer or permissions. Decks remain centrally hosted.
+
+### Include other stores on the website
+
+Set `additionalStores` in `manatan-store.json` to offer one combined setup link on the front page. For example,
+
+```json
+{
+  "additionalStores": [
+    {"name":"Books", "url":"https://books.example.org/index.json", "media":["manga"], "iconUrl":"https://books.example.org/icon.png"},
+    {"name":"Shows", "url":"https://shows.example.org/index.json", "media":["video"], "iconUrl":"https://shows.example.org/icon.png"}
+  ]
+}
+```
+
+Each of up to 12 additional stores needs a distinct HTTPS index URL, a name, an HTTPS icon URL and one or more of `manga`, `video` and `novel`. Browsers load the icons from the specified origins without a referrer. Use a direct image address. The combined link includes the primary store for all three media. Users can also copy each index separately. Individual project links and the signed catalog remain independent of this website setting. A mirror must serve its own contact metadata and preserve upstream signing keys and absolute package URLs.

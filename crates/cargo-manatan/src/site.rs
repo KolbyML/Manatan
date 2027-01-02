@@ -10,6 +10,7 @@ use std::{
     fs,
     path::{Path, PathBuf},
 };
+use url::Url;
 
 pub const MARKER: &str = ".manatan-store";
 const APP: &str = "https://manatan.com/";
@@ -29,12 +30,76 @@ pub struct Site<'a> {
     pub name: &'a str,
     pub description: &'a str,
     pub discord: Option<&'a str>,
+    pub additional: &'a [AdditionalStore],
     pub icon: Option<PathBuf>,
     pub projects: &'a [Project],
     /// The repository contains one project, so its page is the front page.
     pub standalone: bool,
     /// Link to index files directly when opened from disk.
     pub local: bool,
+}
+
+pub struct AdditionalStore {
+    name: String,
+    index: Url,
+    icon: Url,
+    media: Vec<String>,
+}
+
+pub fn additional_stores(cfg: &Value) -> Result<Vec<AdditionalStore>> {
+    let Some(items) = cfg.get("additionalStores") else {
+        return Ok(Vec::new());
+    };
+    let items = items
+        .as_array()
+        .context("additionalStores must be an array")?;
+    ensure!(items.len() <= 12, "Too many additional stores");
+    let mut stores = Vec::<AdditionalStore>::new();
+    for item in items {
+        let address = |key: &str| -> Result<Url> {
+            let url = Url::parse(item[key].as_str().context("Missing store URL")?)?;
+            ensure!(
+                url.scheme() == "https"
+                    && url.host_str().is_some_and(|host| host
+                        .bytes()
+                        .all(|b| b.is_ascii_alphanumeric() || b".-:[]".contains(&b)))
+                    && url.username().is_empty()
+                    && url.password().is_none()
+                    && url.fragment().is_none(),
+                "Use an HTTPS store or icon URL without credentials or fragments"
+            );
+            Ok(url)
+        };
+        let index = address("url")?;
+        ensure!(
+            !stores.iter().any(|s| s.index == index)
+                && cfg["github"].as_str().is_none_or(|repo| index.as_str()
+                    != format!("https://github.com/{repo}/releases/latest/download/store.mns")),
+            "Duplicate store URL"
+        );
+        let name = item["name"].as_str().unwrap_or("").trim();
+        ensure!(!name.is_empty() && name.len() <= 100, "Invalid store name");
+        let mut media = Vec::new();
+        for value in item["media"]
+            .as_array()
+            .context("Expected store media array")?
+        {
+            let kind = value.as_str().unwrap_or("");
+            ensure!(
+                matches!(kind, "manga" | "video" | "novel") && !media.iter().any(|v| v == kind),
+                "Invalid or duplicate store medium"
+            );
+            media.push(kind.to_owned());
+        }
+        ensure!(!media.is_empty(), "Specify at least one medium");
+        stores.push(AdditionalStore {
+            name: name.to_owned(),
+            index,
+            icon: address("iconUrl")?,
+            media,
+        });
+    }
+    Ok(stores)
 }
 
 impl Project {
@@ -235,6 +300,16 @@ impl Site<'_> {
         } else {
             "<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'\">\n"
         };
+        let mut policy = policy.to_owned();
+        if page.path.is_empty() && !self.additional.is_empty() {
+            let origins = self
+                .additional
+                .iter()
+                .map(|s| s.icon.origin().ascii_serialization())
+                .collect::<Vec<_>>()
+                .join(" ");
+            policy = policy.replace("img-src 'self'", &format!("img-src 'self' {origins}"));
+        }
         let (title, description) = (escape(&page.title), escape(&page.description));
         let address = escape(&format!("{url}{}", page.path));
         format!(
@@ -310,7 +385,9 @@ impl Site<'_> {
         let discord = self.discord.map_or_else(String::new, |link| {
             format!("<a href=\"{}\">Discord</a> · ", escape(link))
         });
-        let action = if self.standalone {
+        let action = if !self.additional.is_empty() && root.is_empty() {
+            "Add all stores"
+        } else if self.standalone {
             "Install"
         } else {
             "Add store"
@@ -320,7 +397,55 @@ impl Site<'_> {
         )
     }
 
+    fn bundle(&self) -> (String, String, String) {
+        if self.additional.is_empty() {
+            return (
+                self.deep_link(None),
+                "Add store to Manatan".into(),
+                String::new(),
+            );
+        }
+        let main = format!(
+            "https://github.com/{}/releases/latest/download/store.mns",
+            self.repo
+        );
+        let mut link = Url::parse("manatan://add-repos").unwrap();
+        let mut rows = String::from("<ul class=\"included\" aria-label=\"Included stores\">");
+        let mut row = |title: &str, icon: &str, index: &str| {
+            let _ = write!(
+                rows,
+                r#"<li><img class="icon" width="42" height="42" alt="" referrerpolicy="no-referrer" src="{}"><strong>{}</strong><button class="copy" data-copy="{}">Copy URL</button></li>"#,
+                escape(icon),
+                escape(title),
+                escape(index)
+            );
+        };
+        row(self.name, &self.logo(), &main);
+        let mut query = link.query_pairs_mut();
+        query.append_pair("name", self.name);
+        for media in ["manga", "video", "novel"] {
+            let key = format!("{media}Url");
+            query.append_pair(&key, &main);
+            for store in self.additional {
+                if store.media.iter().any(|v| v == media) {
+                    query.append_pair(&key, store.index.as_str());
+                }
+            }
+        }
+        drop(query);
+        for store in self.additional {
+            row(&store.name, store.icon.as_str(), store.index.as_str());
+        }
+        rows.push_str("</ul>");
+        (
+            escape(link.as_str()),
+            format!("Add all {} stores", self.additional.len() + 1),
+            rows,
+        )
+    }
+
     fn storefront(&self, url: &str) -> String {
+        let (install, action, included) = self.bundle();
         let mut kinds: Vec<(&str, usize)> = Vec::new();
         for p in self.projects {
             match kinds.iter_mut().find(|(k, _)| *k == p.kind()) {
@@ -353,11 +478,11 @@ impl Site<'_> {
         let count = self.projects.len();
         let _ = write!(
             o,
-            "<header class=\"hero\">{}<div class=\"wrap shop\"><div><h1>{}</h1><p class=\"lede\">{}</p><div class=\"acts\"><a class=\"btn\" data-open href=\"{}\">{ADD}Add store to Manatan</a><a class=\"btn quiet\" href=\"{DOWNLOAD}\">Get the app</a></div><p class=\"by\">{} by <a href=\"https://github.com/{}\">{}</a></p></div><div class=\"fan\">{fan}</div></div></header>\n<main id=\"main\"><section class=\"shelf wrap\"><div class=\"tools\" data-tools><h2>In this store</h2>",
+            "<header class=\"hero\">{}<div class=\"wrap shop\"><div><h1>{}</h1><p class=\"lede\">{}</p><div class=\"acts\"><a class=\"btn\" data-open href=\"{}\">{ADD}{action}</a><a class=\"btn quiet\" href=\"{DOWNLOAD}\">Get the app</a></div><p class=\"by\">{} by <a href=\"https://github.com/{}\">{}</a></p></div><div class=\"fan\">{fan}</div></div></header>\n<main id=\"main\"><section class=\"shelf wrap\">{included}<div class=\"tools\" data-tools><h2>In this store</h2>",
             self.top(""),
             escape(self.name),
             escape(&description),
-            self.deep_link(None),
+            install,
             if count == 1 {
                 "1 project".into()
             } else {
@@ -727,6 +852,76 @@ mod tests {
     }
 
     #[test]
+    fn bundle_preserves_media_and_keeps_project_links_independent() -> Result<()> {
+        let temp = tempfile::tempdir()?;
+        let projects = [sample(temp.path(), "demo", "manga", json!({}))];
+        let additional = additional_stores(&json!({"additionalStores":[
+            {"name":"Books & more","url":"https://example.org/books/index.json?a=1&b=2","iconUrl":"https://icons.example.org/books.png","media":["manga"]},
+            {"name":"Shows","url":"https://example.org/shows/index.json","iconUrl":"https://icons.example.org/shows.png","media":["video"]}
+        ]}))?;
+        let mut site = Site {
+            repo: "example/library",
+            name: "Library",
+            description: "",
+            discord: None,
+            icon: None,
+            projects: &projects,
+            standalone: false,
+            local: false,
+            additional: &additional,
+        };
+        let (href, label, rows) = site.bundle();
+        assert_eq!(label, "Add all 3 stores");
+        assert!(rows.contains("Books &amp; more"));
+        assert_eq!(rows.matches("data-copy=").count(), 3);
+        let link = Url::parse(&href.replace("&amp;", "&"))?;
+        assert_eq!(link.host_str(), Some("add-repos"));
+        assert!(!link.query_pairs().any(|(key, _)| key == "creation"));
+        for (kind, count) in [("mangaUrl", 2), ("videoUrl", 2), ("novelUrl", 1)] {
+            let items = link
+                .query_pairs()
+                .filter(|(k, _)| k == kind)
+                .map(|(_, v)| v)
+                .collect::<Vec<_>>();
+            assert_eq!(items.len(), count);
+            assert!(items[0].ends_with("/library/releases/latest/download/store.mns"));
+            if count == 2 {
+                assert_eq!(
+                    items[1],
+                    additional[usize::from(kind == "videoUrl")].index.as_str()
+                );
+            }
+        }
+        let page = site.storefront("https://example.org/");
+        assert!(page.contains(&rows) && page.contains(&href));
+        assert!(page.contains("img-src 'self' https://icons.example.org"));
+        assert!(
+            site.deep_link(Some(&projects[0]))
+                .contains("creation=example%2Flibrary&amp;project=demo")
+        );
+        site.additional = &[];
+        assert_eq!(site.bundle().0, site.deep_link(None));
+        Ok(())
+    }
+
+    #[test]
+    fn invalid_extra_stores_are_rejected() {
+        let valid = json!({"name":"Extra","url":"https://example.org/index.json","iconUrl":"https://example.org/a.png","media":["video"]});
+        for (key, bad) in [
+            ("url", json!("http://example.org")),
+            ("iconUrl", json!("javascript:alert(1)")),
+            ("iconUrl", json!("https://*.example.org/avatar")),
+            ("media", json!(["other"])),
+            ("media", json!([])),
+        ] {
+            let mut item = valid.clone();
+            item[key] = bad;
+            assert!(additional_stores(&json!({"additionalStores":[item]})).is_err());
+        }
+        assert!(additional_stores(&json!({"additionalStores":[valid,valid]})).is_err());
+    }
+
+    #[test]
     fn publisher_text_cannot_inject_markup() -> Result<()> {
         let temp = tempfile::tempdir()?;
         let bad = "<script>alert(1)</script>\" onload='x'";
@@ -744,6 +939,7 @@ mod tests {
             name: bad,
             description: bad,
             discord: Some("https://discord.gg/willow"),
+            additional: &[],
             icon: None,
             projects: &projects,
             standalone: false,
@@ -791,6 +987,7 @@ mod tests {
             name: "Daily Voices",
             description: "",
             discord: None,
+            additional: &[],
             icon: None,
             projects: &projects,
             standalone: true,

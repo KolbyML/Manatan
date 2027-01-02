@@ -125,3 +125,7 @@ dialog::backdrop{background:#0009}dialog .steps{margin-block:14px 22px}dialog .a
 @media(prefers-reduced-motion:no-preference){
  .card .cover{transition:transform .25s ease}.card:hover .cover{transform:translateY(-3px)}
 }
+
+.included{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px;margin-bottom:32px}
+.included li{display:flex;align-items:center;gap:12px;padding:14px;background:var(--soft);border-radius:16px}
+.included .copy{margin-left:auto;flex:none}
